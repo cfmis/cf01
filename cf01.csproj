@@ -383,6 +383,12 @@
     <Compile Include="Forms\frmOcImport.Designer.cs">
       <DependentUpon>frmOcImport.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\frmOcImportS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+	<Compile Include="Forms\frmOcImportS.Designer.cs">
+      <DependentUpon>frmOcImportS.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\frmPlanCancel.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3212,6 +3218,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmOcImport.resx">
       <DependentUpon>frmOcImport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmOcImportS.resx">
+      <DependentUpon>frmOcImportS.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmPlanCancel.resx">
       <DependentUpon>frmPlanCancel.cs</DependentUpon>

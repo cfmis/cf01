@@ -13,85 +13,93 @@ namespace cf01.CLS
         private static string within_code = DBUtility.within_code;
         private static clsPublicOfGEO clsPublicOfGEO = new clsPublicOfGEO();
         public static DataTable LoadOcData(string mo_id,string date_from,string date_to,string mo_group,string sel_id
-            ,string goods_id,string po_no,string cust_item,string cust_code,string brand_id,string season
-            ,string recNumber)
+            ,string goods_id,string po_no,string cust_item,string cust_color,string cust_code,string brand_id,string season
+            ,string mat,string prd_type,string artwork,string size,string color
+            ,int part_flag,string recNumber)
         {
             string strSql = "";
-            string wh_str = "", wh_str1 = "";
-            string sl_str = "";
-            string jo_str = "";
             strSql += " Select ";
             if (recNumber != "")
                 strSql += " Top " + recNumber;
-            strSql += " aa.* From ( ";
-            sl_str += " Select ";
-            if (recNumber != "")
-                sl_str += " Top " + recNumber;
-            sl_str += " 'M' As MFlag" + ",b.mo_id,Convert(Varchar(50),a.order_date,111) AS order_date" +
+            strSql += " 'M' As MFlag" + ",b.mo_id,Convert(Varchar(50),a.order_date,111) AS order_date" +
                 ",b.sequence_id,b.goods_id,b.goods_name,Convert(int,b.order_qty) As order_qty,b.goods_unit" +
                 ",Convert(decimal(18,2),b.unit_price) As unit_price" +
-                ",b.p_unit,a.m_id,b.total_sum,'0' As primary_key "+
-                ",a.it_customer,e.name As cust_cname,a.contract_id,b.brand_id"+
-                ",b.add_remark,b.plate_remark,b.customer_goods,b.customer_color_id,a.seller_id"+
-                ",Convert(Varchar(10),b.arrive_date,111) AS arrive_date,a.season";
-            jo_str += " From so_order_manage a " +
+                ",b.p_unit,a.m_id,b.total_sum,c.primary_key " +
+                ",a.it_customer,e.name As cust_cname,a.contract_id,b.brand_id" +
+                ",b.add_remark,b.plate_remark,b.customer_goods,b.customer_color_id,a.seller_id" +
+                ",Convert(Varchar(10),b.arrive_date,111) AS arrive_date,a.season" +
+                ",c.goods_id As goods_part,d.name As goods_part_name,d.do_color As goods_part_color";
+            strSql += " From so_order_manage a " +
                 " Inner Join so_order_details b On a.within_code=b.within_code And a.id=b.id And a.ver=b.ver " +
-                " Left Join it_customer e On a.within_code=e.within_code And a.it_customer=e.id";
-            wh_str = " Where a.within_code='" + within_code + "' And a.state<>'2' And a.state<>'V' And b.state<>'2' And b.state<>'V' ";
+                " Inner Join so_order_bom c On b.within_code=c.within_code And b.id=c.id And b.ver=c.ver And b.sequence_id=c.upper_sequence " +
+                " Inner Join it_goods d On c.within_code=d.within_code And c.goods_id=d.id " +
+                " Inner Join it_customer e On a.within_code=e.within_code And a.it_customer=e.id";
+            if(mat!="")
+                strSql += " Inner Join cd_datum tb_mat On d.within_code=tb_mat.within_code And d.datum=tb_mat.id";
+            if (prd_type != "")
+                strSql += " Inner Join cd_goods_class tb_prd On d.within_code=tb_prd.within_code And d.base_class=tb_prd.id";
+            if (artwork != "")
+                strSql += " Inner Join cd_pattern tb_art On d.within_code=tb_art.within_code And d.blueprint_id=tb_art.id";
+            if (size != "")
+                strSql += " Inner Join cd_size tb_size On d.within_code=tb_size.within_code And d.size_id=tb_size.id";
+            if (color != "")
+                strSql += " Inner Join cd_color tb_clr On d.within_code=tb_clr.within_code And d.color=tb_clr.id";
+            strSql += " Where a.within_code='" + within_code + "' And a.state<>'2' And a.state<>'V' And b.state<>'2' And b.state<>'V' ";
+            if (part_flag == 0)
+                strSql += " And c.primary_key='1'";
             if (date_from != "" && date_to != "")
             {
                 string date_to1 = Convert.ToDateTime(date_to).AddDays(1).ToString("yyyy/MM/dd");
-                wh_str += " And a.order_date >= '" + date_from + "' And a.order_date < '" + date_to1 + "'";
+                strSql += " And a.order_date >= '" + date_from + "' And a.order_date < '" + date_to1 + "'";
             }
             else
             {
                 string date_to1 = System.DateTime.Now.AddDays(-180).ToString("yyyy/MM/dd");
-                wh_str += " And a.order_date >= '" + date_to1 + "'";
+                strSql += " And a.order_date >= '" + date_to1 + "'";
             }
             if (cust_code != "")
-                wh_str += " And a.it_customer = '" + cust_code + "'";
+                strSql += " And a.it_customer = '" + cust_code + "'";
             if (po_no != "")
-                wh_str += " And a.contract_id Like '%" + po_no + "%'";
+                strSql += " And a.contract_id Like '%" + po_no + "%'";
             if (sel_id != "")
-                wh_str += " And a.selller_id = '" + sel_id + "'";
+                strSql += " And a.selller_id = '" + sel_id + "'";
             if (mo_id != "")
-                wh_str += " And b.mo_id = '" + mo_id + "'";
-            if (goods_id != "")
-                wh_str1 += " And ( b.goods_id Like '%" + goods_id + "%'" + " Or b.goods_name Like '%" + goods_id + "%'" + " )";
-            if (mo_group != "")
-                wh_str += " And b.mo_group = '" + mo_group + "'";
-
-            if (brand_id != "")
-                wh_str += " And b.brand_id = '" + brand_id + "'";
-            if (cust_item != "")
-                wh_str += " And b.customer_goods Like '%" + cust_item + "%'" + " Or b.customer_color_id Like '%" + cust_code + "%'" + " )";
-            if (season != "")
-                wh_str += " And a.season = '" + season + "'";
-            strSql += sl_str + jo_str + wh_str + wh_str1;
-
+                strSql += " And b.mo_id = '" + mo_id + "'";
             if (goods_id != "")
             {
-                sl_str = "";
-                wh_str1 = "";
-                strSql += " Union ";
-                sl_str += " Select ";
-                if (recNumber != "")
-                    sl_str += " Top " + recNumber;
-                sl_str += " ' ' As MFlag" + ",b.mo_id,Convert(Varchar(50),a.order_date,111) AS order_date" +
-                    ",c.sequence_id,c.goods_id,d.name As goods_name,Convert(int,b.order_qty) As order_qty,b.goods_unit" +
-                    ",Convert(decimal(18,2),b.unit_price) As unit_price" +
-                    ",b.p_unit,a.m_id,b.total_sum,c.primary_key " +
-                    ",a.it_customer,e.name As cust_cname,a.contract_id,b.brand_id" +
-                    ",b.add_remark,b.plate_remark,b.customer_goods,b.customer_color_id,a.seller_id" +
-                    ",Convert(Varchar(10),b.arrive_date,111) AS arrive_date,a.season";
-                jo_str += " Inner Join so_order_bom c On b.within_code=c.within_code And b.id=c.id And b.ver=c.ver And b.sequence_id=c.upper_sequence ";
-                jo_str += " Inner Join it_goods d On c.within_code=d.within_code And c.goods_id=d.id ";
-                if (goods_id != "")
-                    wh_str1 += " And ( c.goods_id Like '%" + goods_id + "%'"+ " Or d.name Like '%" + goods_id + "%'"+" )";
-                strSql += sl_str + jo_str + wh_str + wh_str1;
+                strSql += " And ( ";
+                strSql += " b.goods_id Like '%" + goods_id + "%'" + " Or b.goods_name Like '%" + goods_id + "%'" +
+                    " Or c.goods_id Like '%" + goods_id + "%'" + " Or d.name Like '%" + goods_id + "%'" +
+                    " Or d.english_name Like '%" + goods_id + "%'";
+                //if (part_flag == 1)
+                //    strSql += " Or c.goods_id Like '%" + goods_id + "%'" + " Or d.name Like '%" + goods_id + "%'";
+                strSql +=  " )";
             }
-            strSql += " ) aa ";
-            strSql += " Order By aa.mo_id,aa.MFlag Desc,aa.primary_key,aa.sequence_id ";
+            
+            if (mo_group != "")
+                strSql += " And b.mo_group = '" + mo_group + "'";
+
+            if (brand_id != "")
+                strSql += " And b.brand_id Like '%" + brand_id + "%'";
+            if (cust_item != "")
+                strSql += " And b.customer_goods Like '%" + cust_item + "%'";
+            if (cust_color != "")
+                strSql += " And b.customer_color_id Like '%" + cust_color + "%'";
+            if (season != "")
+                strSql += " And a.season ='" + season + "'";
+            if (mat != "")
+                strSql += " And ( d.datum='" + mat + "'" + " Or tb_mat.name Like '%" + mat + "%'" + " Or tb_mat.english_name Like '%" + mat + "%'" + ")";
+            if (prd_type != "")
+                strSql += " And ( d.base_class='" + prd_type + "'" + " Or tb_prd.name Like '%" + prd_type + "%'" + " Or tb_prd.english_name Like '%" + prd_type + "%'" + ")";
+            if (artwork != "")
+                strSql += " And ( d.blueprint_id='" + artwork + "'" + " Or tb_art.name Like '%" + artwork + "%'" + " Or tb_art.englishname Like '%" + artwork + "%'" + ")";
+            if (size != "")
+                strSql += " And ( d.size_id='" + size + "'" + " Or tb_size.name Like '%" + size + "%'" + " Or tb_size.englishname Like '%" + size + "%'" + ")";
+            if (color != "")
+                strSql += " And ( d.color='" + color + "'" + " Or tb_clr.name Like '%" + color + "%'" + " Or tb_clr.english_name Like '%" + color + "%'" +
+                    " Or tb_clr.do_color Like '%" + color + "%'" + ")";
+
+            strSql += " Order By b.goods_id,a.order_date Desc,b.mo_id ";
             DataTable dtOcDetails = clsPublicOfGEO.GetDataTable(strSql);
             dtOcDetails.Columns.Add("SelectFlag", typeof(bool));
             return dtOcDetails;

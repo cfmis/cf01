@@ -143,7 +143,6 @@
             this.dataGridViewTextBoxColumn38 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn39 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn40 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.button1 = new System.Windows.Forms.Button();
             this.toolstrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetails)).BeginInit();
             this.panel1.SuspendLayout();
@@ -168,7 +167,7 @@
             this.toolStripSeparator1});
             this.toolstrip1.Location = new System.Drawing.Point(0, 0);
             this.toolstrip1.Name = "toolstrip1";
-            this.toolstrip1.Size = new System.Drawing.Size(1103, 38);
+            this.toolstrip1.Size = new System.Drawing.Size(1397, 38);
             this.toolstrip1.TabIndex = 9;
             this.toolstrip1.Text = "toolStrip1";
             // 
@@ -301,7 +300,7 @@
             this.dgvDetails.Location = new System.Drawing.Point(0, 192);
             this.dgvDetails.Name = "dgvDetails";
             this.dgvDetails.RowTemplate.Height = 24;
-            this.dgvDetails.Size = new System.Drawing.Size(1103, 462);
+            this.dgvDetails.Size = new System.Drawing.Size(1397, 481);
             this.dgvDetails.TabIndex = 10;
             this.dgvDetails.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvDetails_RowPostPaint);
             // 
@@ -554,7 +553,6 @@
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.txtDocId);
             this.panel1.Controls.Add(this.txtOrderDate);
             this.panel1.Controls.Add(this.lblOrderDate);
@@ -575,7 +573,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 38);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1103, 89);
+            this.panel1.Size = new System.Drawing.Size(1397, 89);
             this.panel1.TabIndex = 11;
             // 
             // txtDocId
@@ -779,7 +777,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 127);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1103, 65);
+            this.panel2.Size = new System.Drawing.Size(1397, 65);
             this.panel2.TabIndex = 12;
             this.panel2.Visible = false;
             // 
@@ -1028,21 +1026,11 @@
             this.dataGridViewTextBoxColumn40.HeaderText = "要求回港日期";
             this.dataGridViewTextBoxColumn40.Name = "dataGridViewTextBoxColumn40";
             // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(891, 29);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 12;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
             // frmOcImport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1103, 654);
+            this.ClientSize = new System.Drawing.Size(1397, 673);
             this.Controls.Add(this.dgvDetails);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
@@ -1180,6 +1168,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colHkReqDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn39;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn40;
-        private System.Windows.Forms.Button button1;
     }
 }

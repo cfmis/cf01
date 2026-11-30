@@ -552,14 +552,5 @@ namespace cf01.Forms
             txtDateFind.Text = txtOrderDate.Text;
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            if (frmOrderHistory == null)
-            {
-                frmOrderHistory = new frmOrderHistory();
-            }
-
-            frmOrderHistory.ShowDialog();
-        }
     }
 }
