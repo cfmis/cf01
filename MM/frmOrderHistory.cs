@@ -45,34 +45,39 @@ namespace cf01.MM
             int progressBar_Cnt2 = 0;
             int Coun = 100;
             int slp = xtc1.SelectedTabPageIndex;
-            frmProcessBarWindows processBarWindows = new frmProcessBarWindows(0, Coun, "正在查詢數據，請稍候。。。");
-            //processBarWindows.Text = "正在查詢數據，請稍候。。。";
-            processBarWindows.Show(this);//设置父窗体
-            int pausCnt = 20;
-            for (int i = 0; i <= pausCnt; i++)
+            //frmProcessBarWindows processBarWindows = new frmProcessBarWindows(0, Coun, "正在查詢數據，請稍候。。。");
+            ////processBarWindows.Text = "正在查詢數據，請稍候。。。";
+            //processBarWindows.Show(this);//设置父窗体
+            //int pausCnt = 20;
+            //for (int i = 0; i <= pausCnt; i++)
+            //{
+            //    progressBar_Cnt2++;
+            //    processBarWindows.setPos(progressBar_Cnt2);//设置进度条位置
+            //    Thread.Sleep(100);
+            //}
+            frmProgress wForm = new frmProgress();
+            new Thread((ThreadStart)delegate
             {
-                progressBar_Cnt2++;
-                processBarWindows.setPos(progressBar_Cnt2);//设置进度条位置
-                Thread.Sleep(100);
-            }
+                wForm.TopMost = true;
+                wForm.ShowDialog();
+            }).Start();
 
-            
             if (slp == 0)
 
                 dtOc = LoadOcData(); //数据处理
             else
                 dtWip = LoadWipData();
 
-            for (int i = pausCnt; i < Coun; i++)
-            {
-                progressBar_Cnt2++;
-                processBarWindows.setPos(progressBar_Cnt2);//设置进度条位置
-                if (progressBar_Cnt2 >= Coun)
-                {
-                    processBarWindows.Close();
-                }
-                Thread.Sleep(10);
-            }
+            //for (int i = pausCnt; i < Coun; i++)
+            //{
+            //    progressBar_Cnt2++;
+            //    processBarWindows.setPos(progressBar_Cnt2);//设置进度条位置
+            //    if (progressBar_Cnt2 >= Coun)
+            //    {
+            //        processBarWindows.Close();
+            //    }
+            //    Thread.Sleep(10);
+            //}
             int rows = 0;
             if (slp == 0)
             {
@@ -84,6 +89,8 @@ namespace cf01.MM
                 dgvWip.DataSource = dtWip;
                 rows = dgvWip.RowCount;
             }
+
+            wForm.Invoke((EventHandler)delegate { wForm.Close(); });
             if (rows == 0)
                 MessageBox.Show("沒有找到符合條件的記錄!");
 
@@ -92,12 +99,15 @@ namespace cf01.MM
         {
             string moGroup = lueMoGroup.EditValue != null ? lueMoGroup.EditValue.ToString() : "";
             string recNumber = "";
+            int part_flag = 0;
+            if (chkPart.Checked == true)
+                part_flag = 1;
             recNumber = this.cmbBefRec.SelectedValue.ToString() == "99" ? "" : cmbBefRec.Text.Trim();
             DataTable dtOc1 = clsOrderHistory.LoadOcData(txtMoID.Text.Trim(), txtDateFrom.Text, txtDateTo.Text
-                , moGroup, txtSales.Text, txtGoodsID.Text, txtGoodsName.Text, txtPo.Text, txtMat.Text, txtPrdType.Text
-                , txtArt.Text, txtSize.Text, txtClr.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
+                , moGroup, txtSales.Text, txtGoodsID.Text, txtPo.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
                 , txtBrand.Text, txtSeason.Text
-                , recNumber);
+                , txtMat.Text, txtPrdType.Text, txtArtCode.Text, txtSize.Text, txtColor.Text
+                ,part_flag, recNumber);
             LoadOcDataDetails("ZZZZZZZZZ");//填充各種控件
             return dtOc1;
         }
@@ -108,16 +118,17 @@ namespace cf01.MM
         }
         private DataTable LoadWipData()
         {
-            string moGroup = lueMoGroup.EditValue != null ? lueMoGroup.EditValue.ToString() : "";
-            string recNumber = "";
-            recNumber = cmbBefRec.SelectedValue.ToString() == "99" ? "" : cmbBefRec.Text.Trim();
-            DataTable dtWip = clsOrderHistory.LoadWipData(txtMoID.Text.Trim(), txtDateFrom.Text, txtDateTo.Text
-                , moGroup, txtSales.Text, txtGoodsID.Text, txtGoodsName.Text, txtPo.Text, txtMat.Text, txtPrdType.Text
-                , txtArt.Text, txtSize.Text, txtClr.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
-                , txtBrand.Text, txtSeason.Text
-                , recNumber);
-            LoadWipDataDetails("ZZZZZZZZZ");
-            LoadWipMatData("ZZZZZZZZZ", "ZZZZ");
+            //string moGroup = lueMoGroup.EditValue != null ? lueMoGroup.EditValue.ToString() : "";
+            //string recNumber = "";
+            //recNumber = cmbBefRec.SelectedValue.ToString() == "99" ? "" : cmbBefRec.Text.Trim();
+            //DataTable dtWip = clsOrderHistory.LoadWipData(txtMoID.Text.Trim(), txtDateFrom.Text, txtDateTo.Text
+            //    , moGroup, txtSales.Text, txtGoodsID.Text, txtGoodsName.Text, txtPo.Text, txtMat.Text, txtPrdType.Text
+            //    , txtArt.Text, txtSize.Text, txtClr.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
+            //    , txtBrand.Text, txtSeason.Text
+            //    , recNumber);
+            //LoadWipDataDetails("ZZZZZZZZZ");
+            //LoadWipMatData("ZZZZZZZZZ", "ZZZZ");
+            DataTable dtWip = new DataTable();
             return dtWip;
         }
         private void LoadWipDataDetails(string mo_id)
@@ -267,12 +278,15 @@ namespace cf01.MM
             string moGroup = lueMoGroup.EditValue != null ? lueMoGroup.EditValue.ToString() : "";
             string recNumber = "";
             var dt = txtDateFrom.Text;
+            int part_flag = 0;
+            if (chkPart.Checked == true)
+                part_flag = 1;
             recNumber = cmbBefRec.SelectedValue.ToString() == "99" ? "" : cmbBefRec.Text.Trim();
             DataTable dtOc = clsOrderHistory.LoadOcData(txtMoID.Text.Trim(), txtDateFrom.Text, txtDateTo.Text
-                , moGroup, txtSales.Text, txtGoodsID.Text, txtGoodsName.Text, txtPo.Text, txtMat.Text, txtPrdType.Text
-                , txtArt.Text, txtSize.Text, txtClr.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
+                , moGroup, txtSales.Text, txtGoodsID.Text, txtPo.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
                 , txtBrand.Text, txtSeason.Text
-                , recNumber);
+                , txtMat.Text, txtPrdType.Text, txtArtCode.Text, txtSize.Text, txtColor.Text
+                , part_flag, recNumber);
             dgvOc.DataSource = dtOc;
             //LoadOcDataDetails("ZZZZZZZZZ");//填充各種控件
             return dtOc;
