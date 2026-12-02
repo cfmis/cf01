@@ -833,7 +833,7 @@
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.toolStrip1.Size = new System.Drawing.Size(1367, 38);
+            this.toolStrip1.Size = new System.Drawing.Size(1351, 38);
             this.toolStrip1.TabIndex = 7;
             this.toolStrip1.Text = "toolStrip1";
             this.toolStrip1.Click += new System.EventHandler(this.toolStrip1_Click);
@@ -1165,7 +1165,7 @@
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.RightToLeftLayout = true;
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1358, 233);
+            this.tabControl1.Size = new System.Drawing.Size(1342, 232);
             this.tabControl1.TabIndex = 15;
             // 
             // tabPage1
@@ -1176,7 +1176,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 4);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1350, 207);
+            this.tabPage1.Size = new System.Drawing.Size(1334, 206);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "資料錄入";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -1342,7 +1342,7 @@
             this.dgvDetails.Location = new System.Drawing.Point(-2, -2);
             this.dgvDetails.Name = "dgvDetails";
             this.dgvDetails.RowTemplate.Height = 24;
-            this.dgvDetails.Size = new System.Drawing.Size(1347, 228);
+            this.dgvDetails.Size = new System.Drawing.Size(1331, 228);
             this.dgvDetails.TabIndex = 13;
             this.dgvDetails.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDetails_CellDoubleClick);
             this.dgvDetails.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvDetails_RowPostPaint);
@@ -2402,7 +2402,7 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 4);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1350, 207);
+            this.tabPage2.Size = new System.Drawing.Size(1350, 206);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "新版本";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -4067,7 +4067,7 @@
             // 
             // lblCrtim
             // 
-            this.lblCrtim.Location = new System.Drawing.Point(947, 378);
+            this.lblCrtim.Location = new System.Drawing.Point(947, 379);
             this.lblCrtim.Name = "lblCrtim";
             this.lblCrtim.Size = new System.Drawing.Size(61, 13);
             this.lblCrtim.TabIndex = 13;
@@ -4076,7 +4076,7 @@
             // 
             // lblAmtim
             // 
-            this.lblAmtim.Location = new System.Drawing.Point(1304, 378);
+            this.lblAmtim.Location = new System.Drawing.Point(1304, 379);
             this.lblAmtim.Name = "lblAmtim";
             this.lblAmtim.Size = new System.Drawing.Size(64, 13);
             this.lblAmtim.TabIndex = 15;
@@ -5093,7 +5093,7 @@
             // lblCrusr
             // 
             this.lblCrusr.Font = new System.Drawing.Font("PMingLiU", 9F);
-            this.lblCrusr.Location = new System.Drawing.Point(778, 379);
+            this.lblCrusr.Location = new System.Drawing.Point(778, 380);
             this.lblCrusr.Name = "lblCrusr";
             this.lblCrusr.Size = new System.Drawing.Size(60, 13);
             this.lblCrusr.TabIndex = 12;
@@ -5139,7 +5139,7 @@
             // 
             this.txtCrusr.EditValue = "";
             this.txtCrusr.Enabled = false;
-            this.txtCrusr.Location = new System.Drawing.Point(837, 376);
+            this.txtCrusr.Location = new System.Drawing.Point(837, 377);
             this.txtCrusr.Name = "txtCrusr";
             this.txtCrusr.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8F);
             this.txtCrusr.Properties.Appearance.Options.UseFont = true;
@@ -5152,7 +5152,7 @@
             // 
             // lblAmusr
             // 
-            this.lblAmusr.Location = new System.Drawing.Point(1161, 378);
+            this.lblAmusr.Location = new System.Drawing.Point(1161, 379);
             this.lblAmusr.Name = "lblAmusr";
             this.lblAmusr.Size = new System.Drawing.Size(62, 13);
             this.lblAmusr.TabIndex = 14;
@@ -5184,7 +5184,7 @@
             // 
             this.txtCrtim.EditValue = "";
             this.txtCrtim.Enabled = false;
-            this.txtCrtim.Location = new System.Drawing.Point(1006, 376);
+            this.txtCrtim.Location = new System.Drawing.Point(1006, 377);
             this.txtCrtim.Name = "txtCrtim";
             this.txtCrtim.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCrtim.Properties.Appearance.Options.UseFont = true;
@@ -5199,7 +5199,7 @@
             // 
             this.txtAmusr.EditValue = "";
             this.txtAmusr.Enabled = false;
-            this.txtAmusr.Location = new System.Drawing.Point(1223, 376);
+            this.txtAmusr.Location = new System.Drawing.Point(1223, 377);
             this.txtAmusr.Name = "txtAmusr";
             this.txtAmusr.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(31)))), ((int)(((byte)(53)))));
             this.txtAmusr.Properties.AppearanceDisabled.Options.UseForeColor = true;
@@ -5212,7 +5212,7 @@
             // 
             this.txtAmtim.EditValue = "";
             this.txtAmtim.Enabled = false;
-            this.txtAmtim.Location = new System.Drawing.Point(1366, 376);
+            this.txtAmtim.Location = new System.Drawing.Point(1366, 377);
             this.txtAmtim.Name = "txtAmtim";
             this.txtAmtim.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAmtim.Properties.Appearance.Options.UseFont = true;
@@ -6616,14 +6616,14 @@
             this.pnlHead.Controls.Add(this.lblCf_code18);
             this.pnlHead.Location = new System.Drawing.Point(4, 6);
             this.pnlHead.Name = "pnlHead";
-            this.pnlHead.Size = new System.Drawing.Size(1353, 470);
+            this.pnlHead.Size = new System.Drawing.Size(1337, 470);
             this.pnlHead.TabIndex = 11;
             // 
             // txtQuotation_id
             // 
             this.txtQuotation_id.EditValue = "";
             this.txtQuotation_id.EnterMoveNextControl = true;
-            this.txtQuotation_id.Location = new System.Drawing.Point(664, 376);
+            this.txtQuotation_id.Location = new System.Drawing.Point(664, 377);
             this.txtQuotation_id.Name = "txtQuotation_id";
             this.txtQuotation_id.Properties.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtQuotation_id.Properties.MaxLength = 30;
@@ -6634,7 +6634,7 @@
             // 
             // lblQuotation_id
             // 
-            this.lblQuotation_id.Location = new System.Drawing.Point(572, 381);
+            this.lblQuotation_id.Location = new System.Drawing.Point(572, 382);
             this.lblQuotation_id.Name = "lblQuotation_id";
             this.lblQuotation_id.Size = new System.Drawing.Size(91, 13);
             this.lblQuotation_id.TabIndex = 238;
@@ -7364,7 +7364,7 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.tabControl1);
-            this.splitContainer1.Size = new System.Drawing.Size(1364, 763);
+            this.splitContainer1.Size = new System.Drawing.Size(1348, 763);
             this.splitContainer1.SplitterDistance = 480;
             this.splitContainer1.SplitterWidth = 5;
             this.splitContainer1.TabIndex = 236;
@@ -7374,7 +7374,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1367, 808);
+            this.ClientSize = new System.Drawing.Size(1351, 808);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.progressBar1);
             this.Controls.Add(this.chkConvert);
