@@ -293,6 +293,7 @@
             this.die_mould_usd_vn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.usd_remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.hkd_remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.quotation_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.panel1 = new System.Windows.Forms.Panel();
             this.BTNFORMULA = new System.Windows.Forms.Button();
@@ -601,6 +602,8 @@
             this.lbldgRmkPdd = new System.Windows.Forms.Label();
             this.pic_artwork = new System.Windows.Forms.PictureBox();
             this.pnlHead = new System.Windows.Forms.Panel();
+            this.txtQuotation_id = new DevExpress.XtraEditors.TextEdit();
+            this.lblQuotation_id = new System.Windows.Forms.Label();
             this.txtCf_code18 = new DevExpress.XtraEditors.TextEdit();
             this.btnPriceDisc = new DevExpress.XtraEditors.SimpleButton();
             this.dgvPriceDisc = new System.Windows.Forms.DataGridView();
@@ -770,6 +773,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.memDgRmkPdd.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pic_artwork)).BeginInit();
             this.pnlHead.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.txtQuotation_id.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCf_code18.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPriceDisc)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtDie_mould_usd_vn.Properties)).BeginInit();
@@ -829,7 +833,7 @@
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.toolStrip1.Size = new System.Drawing.Size(1366, 38);
+            this.toolStrip1.Size = new System.Drawing.Size(1367, 38);
             this.toolStrip1.TabIndex = 7;
             this.toolStrip1.Text = "toolStrip1";
             this.toolStrip1.Click += new System.EventHandler(this.toolStrip1_Click);
@@ -1161,7 +1165,7 @@
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.RightToLeftLayout = true;
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1357, 236);
+            this.tabControl1.Size = new System.Drawing.Size(1358, 233);
             this.tabControl1.TabIndex = 15;
             // 
             // tabPage1
@@ -1172,7 +1176,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 4);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1349, 210);
+            this.tabPage1.Size = new System.Drawing.Size(1350, 207);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "資料錄入";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -1325,7 +1329,8 @@
             this.md_charge_vn,
             this.die_mould_usd_vn,
             this.usd_remark,
-            this.hkd_remark});
+            this.hkd_remark,
+            this.quotation_id});
             dataGridViewCellStyle44.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle44.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle44.Font = new System.Drawing.Font("PMingLiU", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
@@ -1337,7 +1342,7 @@
             this.dgvDetails.Location = new System.Drawing.Point(-2, -2);
             this.dgvDetails.Name = "dgvDetails";
             this.dgvDetails.RowTemplate.Height = 24;
-            this.dgvDetails.Size = new System.Drawing.Size(1346, 228);
+            this.dgvDetails.Size = new System.Drawing.Size(1347, 228);
             this.dgvDetails.TabIndex = 13;
             this.dgvDetails.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDetails_CellDoubleClick);
             this.dgvDetails.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvDetails_RowPostPaint);
@@ -2379,6 +2384,14 @@
             this.hkd_remark.Name = "hkd_remark";
             this.hkd_remark.ReadOnly = true;
             // 
+            // quotation_id
+            // 
+            this.quotation_id.DataPropertyName = "quotation_id";
+            this.quotation_id.HeaderText = "Quotation_id";
+            this.quotation_id.Name = "quotation_id";
+            this.quotation_id.ReadOnly = true;
+            this.quotation_id.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
             // tabPage2
             // 
             this.tabPage2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
@@ -2389,7 +2402,7 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 4);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1349, 210);
+            this.tabPage2.Size = new System.Drawing.Size(1350, 207);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "新版本";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -2404,7 +2417,7 @@
             this.panel1.Controls.Add(this.chkRmb);
             this.panel1.Location = new System.Drawing.Point(659, 1);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(679, 38);
+            this.panel1.Size = new System.Drawing.Size(680, 38);
             this.panel1.TabIndex = 145;
             // 
             // BTNFORMULA
@@ -2459,7 +2472,7 @@
             this.toolStrip2.Location = new System.Drawing.Point(3, 3);
             this.toolStrip2.Name = "toolStrip2";
             this.toolStrip2.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.toolStrip2.Size = new System.Drawing.Size(1339, 33);
+            this.toolStrip2.Size = new System.Drawing.Size(1340, 33);
             this.toolStrip2.TabIndex = 140;
             this.toolStrip2.Text = "toolStrip2";
             // 
@@ -2508,7 +2521,7 @@
             this.cl_discount,
             this.clFlag_vnd,
             this.clVnd});
-            this.gridControl1.Size = new System.Drawing.Size(1342, 154);
+            this.gridControl1.Size = new System.Drawing.Size(1343, 154);
             this.gridControl1.TabIndex = 139;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -4337,7 +4350,7 @@
             // txtMo_id
             // 
             this.txtMo_id.EditValue = "";
-            this.txtMo_id.Location = new System.Drawing.Point(76, 222);
+            this.txtMo_id.Location = new System.Drawing.Point(76, 223);
             this.txtMo_id.Name = "txtMo_id";
             this.txtMo_id.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Ellipsis, "", 15, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, null, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject5, "", null, null, true)});
@@ -5171,7 +5184,7 @@
             // 
             this.txtCrtim.EditValue = "";
             this.txtCrtim.Enabled = false;
-            this.txtCrtim.Location = new System.Drawing.Point(1006, 375);
+            this.txtCrtim.Location = new System.Drawing.Point(1006, 376);
             this.txtCrtim.Name = "txtCrtim";
             this.txtCrtim.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCrtim.Properties.Appearance.Options.UseFont = true;
@@ -5186,7 +5199,7 @@
             // 
             this.txtAmusr.EditValue = "";
             this.txtAmusr.Enabled = false;
-            this.txtAmusr.Location = new System.Drawing.Point(1223, 375);
+            this.txtAmusr.Location = new System.Drawing.Point(1223, 376);
             this.txtAmusr.Name = "txtAmusr";
             this.txtAmusr.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(31)))), ((int)(((byte)(53)))));
             this.txtAmusr.Properties.AppearanceDisabled.Options.UseForeColor = true;
@@ -5199,7 +5212,7 @@
             // 
             this.txtAmtim.EditValue = "";
             this.txtAmtim.Enabled = false;
-            this.txtAmtim.Location = new System.Drawing.Point(1366, 375);
+            this.txtAmtim.Location = new System.Drawing.Point(1366, 376);
             this.txtAmtim.Name = "txtAmtim";
             this.txtAmtim.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAmtim.Properties.Appearance.Options.UseFont = true;
@@ -6289,7 +6302,7 @@
             // 
             this.txtTermremark.EditValue = "";
             this.txtTermremark.EnterMoveNextControl = true;
-            this.txtTermremark.Location = new System.Drawing.Point(270, 222);
+            this.txtTermremark.Location = new System.Drawing.Point(270, 223);
             this.txtTermremark.Name = "txtTermremark";
             this.txtTermremark.Properties.MaxLength = 100;
             this.txtTermremark.Properties.ReadOnly = true;
@@ -6407,6 +6420,8 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlHead.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pnlHead.Controls.Add(this.txtQuotation_id);
+            this.pnlHead.Controls.Add(this.lblQuotation_id);
             this.pnlHead.Controls.Add(this.txtCf_code18);
             this.pnlHead.Controls.Add(this.btnPriceDisc);
             this.pnlHead.Controls.Add(this.dgvPriceDisc);
@@ -6601,8 +6616,30 @@
             this.pnlHead.Controls.Add(this.lblCf_code18);
             this.pnlHead.Location = new System.Drawing.Point(4, 6);
             this.pnlHead.Name = "pnlHead";
-            this.pnlHead.Size = new System.Drawing.Size(1352, 470);
+            this.pnlHead.Size = new System.Drawing.Size(1353, 470);
             this.pnlHead.TabIndex = 11;
+            // 
+            // txtQuotation_id
+            // 
+            this.txtQuotation_id.EditValue = "";
+            this.txtQuotation_id.EnterMoveNextControl = true;
+            this.txtQuotation_id.Location = new System.Drawing.Point(664, 376);
+            this.txtQuotation_id.Name = "txtQuotation_id";
+            this.txtQuotation_id.Properties.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtQuotation_id.Properties.MaxLength = 30;
+            this.txtQuotation_id.Properties.ReadOnly = true;
+            this.txtQuotation_id.Size = new System.Drawing.Size(112, 20);
+            this.txtQuotation_id.TabIndex = 239;
+            this.txtQuotation_id.Tag = "2";
+            // 
+            // lblQuotation_id
+            // 
+            this.lblQuotation_id.Location = new System.Drawing.Point(572, 381);
+            this.lblQuotation_id.Name = "lblQuotation_id";
+            this.lblQuotation_id.Size = new System.Drawing.Size(91, 13);
+            this.lblQuotation_id.TabIndex = 238;
+            this.lblQuotation_id.Text = "參考報價單編號";
+            this.lblQuotation_id.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtCf_code18
             // 
@@ -7023,7 +7060,7 @@
             this.pnlFlagVnd.Controls.Add(this.label8);
             this.pnlFlagVnd.Location = new System.Drawing.Point(432, 109);
             this.pnlFlagVnd.Name = "pnlFlagVnd";
-            this.pnlFlagVnd.Size = new System.Drawing.Size(143, 135);
+            this.pnlFlagVnd.Size = new System.Drawing.Size(143, 136);
             this.pnlFlagVnd.TabIndex = 223;
             // 
             // txtFlag_vnd_date
@@ -7079,7 +7116,7 @@
             // 
             this.txtPrice_vnd_pcs.EditValue = "";
             this.txtPrice_vnd_pcs.EnterMoveNextControl = true;
-            this.txtPrice_vnd_pcs.Location = new System.Drawing.Point(57, 113);
+            this.txtPrice_vnd_pcs.Location = new System.Drawing.Point(57, 114);
             this.txtPrice_vnd_pcs.Name = "txtPrice_vnd_pcs";
             this.txtPrice_vnd_pcs.Properties.Appearance.ForeColor = System.Drawing.Color.Green;
             this.txtPrice_vnd_pcs.Properties.Appearance.Options.UseForeColor = true;
@@ -7128,7 +7165,7 @@
             // 
             this.txtPrice_vnd_usd.EditValue = "";
             this.txtPrice_vnd_usd.EnterMoveNextControl = true;
-            this.txtPrice_vnd_usd.Location = new System.Drawing.Point(57, 49);
+            this.txtPrice_vnd_usd.Location = new System.Drawing.Point(98, 291);
             this.txtPrice_vnd_usd.Name = "txtPrice_vnd_usd";
             this.txtPrice_vnd_usd.Properties.Appearance.ForeColor = System.Drawing.Color.Green;
             this.txtPrice_vnd_usd.Properties.Appearance.Options.UseForeColor = true;
@@ -7327,7 +7364,7 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.tabControl1);
-            this.splitContainer1.Size = new System.Drawing.Size(1363, 763);
+            this.splitContainer1.Size = new System.Drawing.Size(1364, 763);
             this.splitContainer1.SplitterDistance = 480;
             this.splitContainer1.SplitterWidth = 5;
             this.splitContainer1.TabIndex = 236;
@@ -7337,7 +7374,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1366, 808);
+            this.ClientSize = new System.Drawing.Size(1367, 808);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.progressBar1);
             this.Controls.Add(this.chkConvert);
@@ -7469,6 +7506,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pic_artwork)).EndInit();
             this.pnlHead.ResumeLayout(false);
             this.pnlHead.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.txtQuotation_id.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCf_code18.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPriceDisc)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtDie_mould_usd_vn.Properties)).EndInit();
@@ -7901,6 +7939,8 @@
         private System.Windows.Forms.Label lblCf_code18;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn60;
         private System.Windows.Forms.DataGridViewTextBoxColumn group_id;
+        private DevExpress.XtraEditors.TextEdit txtQuotation_id;
+        private System.Windows.Forms.Label lblQuotation_id;
         private System.Windows.Forms.DataGridViewCheckBoxColumn flagSelect;
         private System.Windows.Forms.DataGridViewTextBoxColumn ver;
         private System.Windows.Forms.DataGridViewTextBoxColumn sales_group;
@@ -8021,5 +8061,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn die_mould_usd_vn;
         private System.Windows.Forms.DataGridViewTextBoxColumn usd_remark;
         private System.Windows.Forms.DataGridViewTextBoxColumn hkd_remark;
+        private System.Windows.Forms.DataGridViewTextBoxColumn quotation_id;
     }
 }

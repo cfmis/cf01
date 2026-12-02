@@ -1144,7 +1144,7 @@ namespace cf01.CLS
             A.sub_1,A.sub_2,A.sub_3,A.sub_4,A.sub_5,A.sub_6,A.sub_7,A.reason_edit,A.price_salesperson,A.price_kind,A.remark_salesperson,A.rmb_remark,A.special_price,
             A.cust_artwork,A.cost_price,A.labtest_prod_type,A.termremark,A.remark_pdd_dg,A.Ver AS temp_ver,A.ref_temp_code,'' as flag_new,
             A.flag_vnd,A.flag_vnd_date,A.vnd_bp,A.price_vnd_usd,A.price_vnd,A.price_vnd_grs,A.price_vnd_pcs,A.cf_color_id,A.material_type,A.product_type,
-            A.md_charge_vn,A.die_mould_usd_vn,A.usd_remark,A.hkd_remark
+            A.md_charge_vn,A.die_mould_usd_vn,A.usd_remark,A.hkd_remark,A.quotation_id
             FROM dbo.quotation A with(nolock),dbo.sy_user_group B with(nolock) 
             WHERE 1=0";
             DataTable dt = clsPublicOfCF01.GetDataTable(strsql);

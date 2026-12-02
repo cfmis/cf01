@@ -90,7 +90,7 @@ namespace cf01.Forms
           
             dtDetail = clsQuotation.GetQuotationStrutre();//空的表結構
             bds1.DataSource = dtDetail;
-            dgvDetails.DataSource = bds1;// dtDetail;
+            dgvDetails.DataSource = bds1;
             dtPermiss = clsQuotation.GetPermissions(DBUtility._user_id);//暫存折扣單價表權限
         }
 
@@ -237,7 +237,7 @@ namespace cf01.Forms
             }
 
             dgvDetails.AutoGenerateColumns = false;
-            Init_Column_isEnable();
+            InitColumnIsEnable();
 
             //判斷開啟當前程序Host所處的IP地址段
             string ls_ip_address = clsApp.GetLocalIP();
@@ -381,7 +381,9 @@ namespace cf01.Forms
             lueMaterial_type.DataBindings.Add("EditValue", bds1, "material_type");
             lueProduct_type.DataBindings.Add("EditValue", bds1, "product_type");
             txtMd_charge_vn.DataBindings.Add("Text", bds1, "md_charge_vn");
-            txtDie_mould_usd_vn.DataBindings.Add("Text", bds1, "die_mould_usd_vn");            
+            txtDie_mould_usd_vn.DataBindings.Add("Text", bds1, "die_mould_usd_vn");
+            txtQuotation_id.DataBindings.Add("Text", bds1, "quotation_id");
+            
 
             //復選框的綁定
             //Binding bind = new Binding("Checked", bds1, "flag_vnd");
@@ -400,7 +402,7 @@ namespace cf01.Forms
             chkSpecialPrice.DataBindings.Add(bind_special);
         }
 
-        private void Init_Column_isEnable()
+        private void InitColumnIsEnable()
         {
             dgvDetails.Columns[0].ReadOnly = false;//Flag_select column
             for (int i = 1; i < dgvDetails.ColumnCount; i++)
@@ -744,7 +746,7 @@ namespace cf01.Forms
             txtID.Enabled = true;
             txtSales_group.Properties.ReadOnly = false;
             dgvDetails.Enabled = true;
-            Init_Column_isEnable();            
+            InitColumnIsEnable();            
 
             editState= "";
             editStateCopy = "";
@@ -828,7 +830,7 @@ namespace cf01.Forms
                     polo_care,moq_for_test,plm_code,trim_color_code,test_sample_hk,sms,sample_card,meeting_recap,usd_dap,usd_lab_test_prx,ex_fty_hkd,ex_fty_usd,
                     discount,disc_price_usd,disc_price_hkd,disc_price_rmb,disc_hkd_ex_fty, usd_ex_fty,reason_edit,rmb_remark,special_price,cust_artwork,cost_price,
                     labtest_prod_type,termremark,pending,remark_pdd_dg,ref_temp_code,price_vnd,disc_price_vnd, flag_vnd_date,flag_vnd,vnd_bp,price_vnd_usd,
-                    price_vnd_grs,price_vnd_pcs,cf_color_id,material_type,product_type,md_charge_vn,die_mould_usd_vn,usd_remark,hkd_remark)
+                    price_vnd_grs,price_vnd_pcs,cf_color_id,material_type,product_type,md_charge_vn,die_mould_usd_vn,usd_remark,hkd_remark,quotation_id)
             VALUES(@sales_group,@temp_code,CASE LEN(@date) WHEN 0 THEN null ELSE @date END,@brand,@brand_desc,@formula_id,@season,@season_desc,@division,@contact,
                     @material,@size,@product_desc, @cust_code,@cf_code,@cf_code18,@cust_color,@cf_color,@price_usd,@price_hkd,@price_rmb,@price_unit,@salesman,@moq_below_over,
                     @moq,@moq_desc,@moq_unit,@mwq,@mwq_unit,@lead_time_min,@lead_time_max,@lead_time_unit,@md_charge,@md_charge_cny,@md_charge_unit,@remark,@remark_other,
@@ -838,7 +840,7 @@ namespace cf01.Forms
                     @disc_price_rmb,@disc_hkd_ex_fty,@usd_ex_fty,@reason_edit,@rmb_remark,@special_price,@cust_artwork,@cost_price,@labtest_prod_type,@termremark,
                     @pending,@remark_pdd_dg,@ref_temp_code,@price_vnd,@disc_price_vnd, CASE LEN(@flag_vnd_date) WHEN 0 THEN null ELSE @flag_vnd_date END,
                     @flag_vnd,@vnd_bp,@price_vnd_usd,@price_vnd_grs,@price_vnd_pcs,@cf_color_id,@material_type,@product_type,@md_charge_vn,@die_mould_usd_vn,
-                    @usd_remark,@hkd_remark)";
+                    @usd_remark,@hkd_remark,@quotation_id)";
             const string sql_update =
             @"UPDATE quotation 
             SET sales_group=@sales_group,date=CASE LEN(@date) WHEN 0 THEN null ELSE @date END,brand=@brand,brand_desc=@brand_desc,formula_id=@formula_id,
@@ -858,7 +860,7 @@ namespace cf01.Forms
                 flag_vnd_date= CASE LEN(@flag_vnd_date) WHEN 0 THEN null ELSE @flag_vnd_date END, flag_vnd=@flag_vnd,vnd_bp=@vnd_bp,
                 price_vnd_usd=@price_vnd_usd,price_vnd_grs=@price_vnd_grs,price_vnd_pcs=@price_vnd_pcs,cf_color_id=@cf_color_id,
                 material_type=@material_type,product_type=@product_type,md_charge_vn=@md_charge_vn,die_mould_usd_vn=@die_mould_usd_vn,
-                usd_remark=@usd_remark,hkd_remark=@hkd_remark
+                usd_remark=@usd_remark,hkd_remark=@hkd_remark,quotation_id=@quotation_id
             WHERE temp_code=@temp_code";
 
             //組別設置
@@ -989,6 +991,8 @@ namespace cf01.Forms
                     myCommand.Parameters.AddWithValue("@product_type", lueProduct_type.EditValue);
                     myCommand.Parameters.AddWithValue("@md_charge_vn", clsApp.Return_Float_Value(txtMd_charge_vn.Text));
                     myCommand.Parameters.AddWithValue("@die_mould_usd_vn", clsApp.Return_Float_Value(txtDie_mould_usd_vn.Text));
+                    myCommand.Parameters.AddWithValue("@quotation_id", txtQuotation_id.Text);
+                    
                     myCommand.ExecuteNonQuery();
                     
                     //設置組別
@@ -1081,7 +1085,7 @@ namespace cf01.Forms
             SetObjValue.SetEditBackColor(pnlHead.Controls, false);
             chkSelectAll.Enabled = true;
             dgvDetails.Enabled = true;
-            Init_Column_isEnable();           
+            InitColumnIsEnable();           
             
             //Set_Row_Position(txtID.Text.Trim());           
             tabPage2.Parent = null;
@@ -1403,7 +1407,8 @@ namespace cf01.Forms
             txtPrice_salesperson.EditValue = pdr.Cells["price_salesperson"].Value;
             txtPrice_kind.Text = pdr.Cells["price_kind"].Value.ToString();
             txtRemark_salesperson.Text = pdr.Cells["remark_salesperson"].Value.ToString();
-            
+            txtQuotation_id.Text = pdr.Cells["quotation_id"].Value.ToString();
+
             //顯示是否存在已計价
             if (clsMmCalculatePrice.getIdByQuotationId(txtTemp_code.Text) != "")
             {
