@@ -2718,7 +2718,7 @@ namespace cf01.MM
 
             if (frmOrderHistory == null)
             {
-                frmOrderHistory = new frmOrderHistory();
+                frmOrderHistory = new frmOrderHistory("","","","","");
             }
 
             frmOrderHistory.ShowDialog();

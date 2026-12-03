@@ -13,7 +13,7 @@ namespace cf01.CLS
         private static string within_code = DBUtility.within_code;
         private static clsPublicOfGEO clsPublicOfGEO = new clsPublicOfGEO();
         public static DataTable LoadOcData(string mo_id,string date_from,string date_to,string mo_group,string sel_id
-            ,string goods_id,string po_no,string cust_item,string cust_color,string cust_code,string brand_id,string season
+            ,string goods_id,string po_no,string cust_item,string cust_color,string cust_code,string cust_style,string brand_id,string season
             ,string mat,string prd_type,string artwork,string size,string color
             ,int part_flag,string recNumber)
         {
@@ -22,7 +22,7 @@ namespace cf01.CLS
             if (recNumber != "")
                 strSql += " Top " + recNumber;
             strSql += " 'M' As MFlag" + ",b.mo_id,Convert(Varchar(50),a.order_date,111) AS order_date" +
-                ",b.sequence_id,b.goods_id,b.goods_name,Convert(int,b.order_qty) As order_qty,b.goods_unit" +
+                ",b.id As oc_id,b.ver As oc_ver,b.sequence_id As oc_seq,b.goods_id,b.goods_name,Convert(int,b.order_qty) As order_qty,b.goods_unit" +
                 ",Convert(decimal(18,2),b.unit_price) As unit_price" +
                 ",b.p_unit,a.m_id,b.total_sum,c.primary_key " +
                 ",a.it_customer,e.name As cust_cname,a.contract_id,b.brand_id" +
@@ -83,6 +83,8 @@ namespace cf01.CLS
                 strSql += " And b.brand_id Like '%" + brand_id + "%'";
             if (cust_item != "")
                 strSql += " And b.customer_goods Like '%" + cust_item + "%'";
+            if (cust_style != "")
+                strSql += " And b.table_head Like '%" + cust_style + "%'";
             if (cust_color != "")
                 strSql += " And b.customer_color_id Like '%" + cust_color + "%'";
             if (season != "")
@@ -105,7 +107,91 @@ namespace cf01.CLS
             return dtOcDetails;
         }
 
+        public static DataTable LoadOcDataTop(string md_flag, string cust_item, string cust_code, string cust_style, string size, string color)
+        {
+            string strSql = "";
+            strSql += " Select Top 1 ";
+            strSql += " 'M' As MFlag" + ",b.mo_id,Convert(Varchar(50),a.order_date,111) AS order_date" +
+                ",b.sequence_id,b.goods_id,b.goods_name,Convert(int,b.order_qty) As order_qty,b.goods_unit" +
+                ",Convert(decimal(18,2),b.unit_price) As unit_price" +
+                ",b.p_unit,a.m_id,a.id,b.sequence_id,a.ver " ;
+            strSql += " From so_order_manage a " +
+                " Inner Join so_order_details b On a.within_code=b.within_code And a.id=b.id And a.ver=b.ver " +
+                " Inner Join so_order_bom c On b.within_code=c.within_code And b.id=c.id And b.ver=c.ver And b.sequence_id=c.upper_sequence " +
+                " Inner Join it_goods d On c.within_code=d.within_code And c.goods_id=d.id " +
+                " Inner Join it_customer e On a.within_code=e.within_code And a.it_customer=e.id";
+            if (size != "")
+                strSql += " Inner Join cd_size tb_size On d.within_code=tb_size.within_code And d.size_id=tb_size.id";
+            if (color != "")
+                strSql += " Inner Join cd_color tb_clr On d.within_code=tb_clr.within_code And d.color=tb_clr.id";
+            strSql += " Where a.within_code='" + within_code + "' And a.state<>'2' And a.state<>'V' And b.state<>'2' And b.state<>'V' ";
+            strSql += " And c.primary_key='1'";
+            if (md_flag == "0")
+            {
+                strSql += " And d.datum<>'DM' ";
+            }
+            else
+            {
+                strSql += " And d.datum='DM' ";
+            }
+            string date_to1 = System.DateTime.Now.AddDays(-180).ToString("yyyy/MM/dd");
+            strSql += " And a.order_date >= '" + date_to1 + "'";
+            if (cust_code != "")
+                strSql += " And a.it_customer = '" + cust_code + "'";
+            if (cust_item != "")
+            {
+                strSql += " And ( ";
+                strSql += " b.goods_id Like '%" + cust_item + "%'" + " Or b.goods_name Like '%" + cust_item + "%'" +
+                    " Or c.goods_id Like '%" + cust_item + "%'" + " Or d.name Like '%" + cust_item + "%'" +
+                    " Or d.english_name Like '%" + cust_item + "%'" +
+                    " Or b.customer_goods Like '%" + cust_item + "%'";
+                strSql += " )";
+            }
 
+            if (cust_style != "")
+                strSql += " And b.table_head Like '%" + cust_style + "%'";
+
+            if (size != "")
+            {
+                strSql += " And ( d.size_id='" + size + "'" + " Or tb_size.name Like '%" + size + "%'" + " Or tb_size.englishname Like '%" + size + "%'" + ")";
+                strSql += " And b.goods_name Like '%" + size + "%'";
+            }
+            //if (color != "")
+            //{
+            //    strSql += " And b.customer_color_id Like '%" + color + "%'";
+            //    strSql += " And ( d.color='" + color + "'" + " Or tb_clr.name Like '%" + color + "%'" + " Or tb_clr.english_name Like '%" + color + "%'" +
+            //        " Or tb_clr.do_color Like '%" + color + "%'" + ")";
+            //}
+                
+
+            strSql += " Order By b.goods_id,a.order_date Desc,b.mo_id ";
+            DataTable dtOcDetails = clsPublicOfGEO.GetDataTable(strSql);
+            dtOcDetails.Columns.Add("SelectFlag", typeof(bool));
+            return dtOcDetails;
+        }
+
+        public static DataTable LoadOcDataBom(string id, string sequence_id, int ver)
+        {
+            string strSql = "";
+            strSql += " Select a.goods_id,b.name As goods_name,b.do_color,a.primary_key,a.sequence_id,a.dosage " +
+                " From so_order_bom a " +
+                " Inner Join it_goods b On a.within_code=b.within_code And a.goods_id=b.id ";
+            strSql += " Where a.within_code='" + within_code + "' And a.id='" + id + "' And a.ver='" + ver + "' And a.upper_sequence='" + sequence_id + "' ";
+
+            strSql += " Order By a.sequence_id ";
+            DataTable dtOcDetails = clsPublicOfGEO.GetDataTable(strSql);
+            return dtOcDetails;
+        }
+        public static DataTable LoadOcDataById(string id, string sequence_id, int ver)
+        {
+            string strSql = "";
+            strSql += " Select a.goods_id,a.goods_name,b.do_color " +
+                " From so_order_details a " +
+                " Inner Join it_goods b On a.within_code=b.within_code And a.goods_id=b.id ";
+            strSql += " Where a.within_code='" + within_code + "' And a.id='" + id + "' And a.ver='" + ver + "' And a.sequence_id='" + sequence_id + "' ";
+            DataTable dtOcDetails = clsPublicOfGEO.GetDataTable(strSql);
+            return dtOcDetails;
+        }
 
         public static DataTable LoadOcDataDetails(string mo_id)
         {

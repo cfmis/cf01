@@ -17,12 +17,14 @@ namespace cf01.Forms
 {
     public partial class frmOcImportS : Form
     {
-        public DataTable dtOcImport;
+        private DataTable dtOcImport;
+        public static DataTable dtOcDetails;
+        public static DataTable dtOcBom;
+        private frmOcImportS1 frmOcImportS1;
         frmProcessBarWindows processBarWindows;
         int progressBar_Cnt2 = 0;
         int Coun = 100;
         int pausCnt = 20;
-        private frmOrderHistory frmOrderHistory;
 
         public frmOcImportS()
         {
@@ -31,9 +33,11 @@ namespace cf01.Forms
 
         private void btnImputExcel_Click(object sender, EventArgs e)
         {
-            if (!ValidImport())
-                return;
+            //if (!ValidImport())
+            //    return;
             dtOcImport.Clear();
+            dtOcDetails.Clear();
+            dtOcBom.Clear();
             txtDocId.Text = "";
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = "Excel 文件|*.xlsx;*.xls";
@@ -42,15 +46,24 @@ namespace cf01.Forms
             if (ofd.ShowDialog() == DialogResult.OK)
             {
                 string filePath = ofd.FileName;
+                txtDocId.Text = Path.GetFileName(filePath);
+                if (filePath.Contains("Metal Item"))
+                {
+                    txtCust.Text = "DC-A0184";
+                    cmbOcType.SelectedValue = "L";
+                    cmbMoGroup.SelectedValue = "F";
+                }
                 ImportExcelToDataTable(filePath);
                 if (dtOcImport != null)
                 {
-                    dgvDetails.DataSource = dtOcImport; // 显示到 DataGridView
+                    gcOcDetails.DataSource = dtOcImport; // 显示到 DataGridView
                 }
                 else
                 {
                     MessageBox.Show("Excel 文件中没有工作表！");
                 }
+                //string fileName = Path.GetFileName(ofd.FileName);
+                
             }
         }
 
@@ -151,7 +164,7 @@ namespace cf01.Forms
                     {
                         colName = ws.Cells[row, col].Text.Trim();
                         //newRow[col - 1] = ws.Cells[row, col].Text;
-                        if (colName == "QTY")
+                        if (colName == "Qty Grs")
                         {
                             qtyCol = col;
                             rowTittle = row;
@@ -169,7 +182,7 @@ namespace cf01.Forms
                                 
                                 if (fName != "")
                                 {
-                                    if (fName == "unit_price" || fName == "qty" || fName == "amt")
+                                    if (fName == "qty")
                                         newRow[fName] = Convert.ToDecimal(colVal);
                                     else
                                         newRow[fName] = colVal;
@@ -208,85 +221,34 @@ namespace cf01.Forms
         private string SetFieldName(string colName)
         {
             string fName = "";
-            if (colName == "SEASON")
-                fName = "season";
-            else if (colName == "M/S")
+            if (colName == "Master Style #")
                 fName = "m_s";
-            else if (colName == "BUYER")
-                fName = "buyer";
-            else if (colName == "ORDER")
-                fName = "cs_order";
-            else if (colName == "ITEM CODE")
+            else if (colName == "Item")
+                fName = "table_head";
+            else if (colName == "RD")
                 fName = "item_code";
-            else if (colName == "ITEM NAME")
+            else if (colName == "Item description")
                 fName = "item_name";
-            else if (colName == "COLOR")
+            else if (colName == "Size")
+                fName = "size_name";
+            else if (colName == "Color")
                 fName = "color";
-            else if (colName == "CANCEL")
-                fName = "cancel";
-            else if (colName == "UNIT\nPRICE")
-                fName = "unit_price";
-            else if (colName == "CURR")
-                fName = "curr";
-            else if (colName == "QTY")
+            else if (colName == "Qty Grs")
                 fName = "qty";
-            else if (colName == "UNIT")
-                fName = "unit";
-            else if (colName == "AMT")
-                fName = "amt";
-            else if (colName == "PRODUCT")
-                fName = "product_date";
-            else if (colName == "PO")
-                fName = "po";
-            else if (colName == "PO\nBatch")
-                fName = "po_batch";
-            else if (colName == "PO Date")
-                fName = "po_date";
-            else if (colName == "SHIP TO")
-                fName = "ship_to";
-            else if (colName == "DELIVERY")
-                fName = "delivery";
-            else if (colName == "Color Confirm")
-                fName = "color_confirm";
-            else if (colName == "RM NO")
+            else if (colName == "Mould")
                 fName = "rm_no";
-            else if (colName == "Revise Date")
-                fName = "revise_date";
-            else if (colName == "REMARKS")
-                fName = "remarks";
-            else if (colName == "SEASON1")
-                fName = "season1";
-            else if (colName == "DIVISION")
-                fName = "division";
-            else if (colName == "ORDER\nPURPOSE")
-                fName = "order_purpose";
             return fName;
         }
 
         private void frmOcImput_Load(object sender, EventArgs e)
         {
-            dgvDetails.AutoGenerateColumns = false;
             InitData();
             GetOcData("1");
-
-            // 让 "Code" 和 "Name" 列单击即可编辑，其他列只读
-            string[] filed_group = new string[] {
-                "colCustCode", "colBrand", "colMoType", "colMoDep", "colMoGroup","colHkReqDate","colOrderDate" };
-            EnableSingleClickEditByColumnName(dgvDetails, filed_group);
-
-            ForceUpperCaseByColumnName(dgvDetails, filed_group);
-
-            // 数据绑定完成后调用
-            ForceDateFormatByColumnName(dgvDetails, new string[] { "colOrderDate", "colHkReqDate" });
 
         }
         private void InitData()
         {
-            int fixedCount = 6; // 要固定的列数
-            for (int i = 0; i < fixedCount; i++)
-            {
-                dgvDetails.Columns[i].Frozen = true;
-            }
+
             DataTable dtSeason = clsBaseData.LoadSeason();
             cmbSeason.DataSource = dtSeason;
             cmbSeason.DisplayMember = "id";
@@ -306,22 +268,27 @@ namespace cf01.Forms
             txtMoType.Text = "G";
             cmbMoDep.Text = "B";
             cmbMoGroup.SelectedValue = clsBaseData.GetUserGroup();
-            if (cmbMoGroup.SelectedValue.ToString() == "")
-                cmbMoGroup.SelectedValue = "L";
-            if (cmbMoGroup.SelectedValue.ToString() == "L")
+            if (cmbMoGroup.SelectedValue.ToString().Trim() == "")
+                cmbMoGroup.SelectedValue = "S";
+            if (cmbMoGroup.SelectedValue.ToString() == "S")
             {
-                txtCust.Text = "DO-S0487";
-                txtBrand.Text = "MICH-05";
+                
             }
             txtOrderDate.Text = System.DateTime.Now.ToString("yyyy/MM/dd");
-            txtDateFind.Text = txtOrderDate.Text;
             cmbOcType.SelectedValue = "E";
 
         }
         private void GetOcData(string select_flag)
         {
-            dtOcImport = clsOcImport.GetOcData(select_flag,txtDocId.Text.Trim(),txtDateFind.Text);
-            dgvDetails.DataSource = dtOcImport;
+            dtOcImport = clsOcImport.GetOcData(select_flag,txtDocId.Text.Trim(),"2026/12/02");
+            gcOcDetails.DataSource = dtOcImport;
+            dtOcDetails = clsOcImport.GetOcData(select_flag, txtDocId.Text.Trim(), "2026/12/02");
+            dtOcBom = clsOcImport.GetOcBom();
+            //for (int i=0;i<frmOcImportS.dtOcImport.Rows.Count;i++)
+            //{
+
+            //}
+            gcOcDetails.DataSource = dtOcDetails;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -481,85 +448,174 @@ namespace cf01.Forms
 
         private void btnConfirm_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("確認生成OC資料嗎?", "系統信息", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
-                return;
-            if (!ValidConfirm())
-                return;
-            progressBar_Cnt2 = 0;
-            processBarWindows = new frmProcessBarWindows(0, Coun, "正在生成OC記錄，請稍候。。。");
-
-            ShowProcessBar();
-            int Result=clsOcImport.GenOC();
-
-            HideProcessBar();
-
-            if (Result > 0)
+            if (dtOcDetails.Rows.Count == 0)
             {
-                GetOcData("2");
-                MessageBox.Show("已成功生成OC記錄!");
-            }
-            else
-                MessageBox.Show("生成OC記錄失敗!");
-        }
-
-        private bool ValidConfirm()
-        {
-            for (int i = 0; i < dtOcImport.Rows.Count; i++)
-            {
-                if (dtOcImport.Rows[i]["doc_id"].ToString().Trim() == "")
+                frmProgress wForm = new frmProgress();
+                new Thread((ThreadStart)delegate
                 {
-                    MessageBox.Show("存在未儲存的記錄,不能執行此操作!");
-                    return false;
-                }
+                    wForm.TopMost = true;
+                    wForm.ShowDialog();
+                }).Start();
+                GenOc();
+                wForm.Invoke((EventHandler)delegate { wForm.Close(); });
             }
-            return true;
+            if (frmOcImportS1 == null)
+            {
+                frmOcImportS1 = new frmOcImportS1();
+            }
+            frmOcImportS1.ShowDialog();
         }
+        private void GenOc()
+        {
+            int rows = dtOcImport.Rows.Count;
+            string create_time = System.DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
+            string doc_id = "FD-" + create_time.Substring(0, 4) + create_time.Substring(5, 2) + create_time.Substring(8, 2)
+                   + create_time.Substring(11, 2) + create_time.Substring(14, 2) + create_time.Substring(17, 2);
+            //rows = 3;
+            int rec_id = 1;
+            for (int i=0;i< rows; i++)
+            {
+                DataRow drOc = dtOcImport.Rows[i];
+                string cust_item = drOc["item_code"].ToString().Trim();
+                string cust_style = drOc["m_s"].ToString().Trim();
+                string size = drOc["size_name"].ToString().Trim();
+                string color = drOc["color"].ToString().Trim();
+                string cust_code = txtCust.Text.Trim();
+                if(cust_code== "DC-A0184")
+                {
+                    size = "";
+                    color = "";
+                }
+                string md_flag = "0";
+                DataTable dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size, color);
+                dtOcDetails.ImportRow(drOc);
+                DataRow newRow = dtOcDetails.Rows[dtOcDetails.Rows.Count - 1];
+                newRow["doc_id"] = doc_id;
+                string sequence_id = rec_id.ToString().Trim();
+                newRow["sequence_id"] = sequence_id;
+                newRow["unit"] = "GRS";
 
+                if (dtOcOrg.Rows.Count > 0)
+                {
+                    DataRow drOrg = dtOcOrg.Rows[0];
+                    FillRowData(newRow, drOrg);
+                    InsertOcBom(doc_id,sequence_id,drOrg);
+                }
+                
+                if (drOc["rm_no"].ToString().Trim() != "")
+                {
+                    dtOcDetails.ImportRow(drOc);
+                    DataRow mdRow = dtOcDetails.Rows[dtOcDetails.Rows.Count - 1];
+                    md_flag = "1";
+                    dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size, color);
+                    mdRow["doc_id"] = doc_id;
+                    rec_id++;
+                    sequence_id = rec_id.ToString().Trim();
+
+                    mdRow["sequence_id"] = sequence_id;
+                    mdRow["qty"] = 1;
+                    mdRow["unit_price"] = 30;
+                    mdRow["unit"] = "SET";
+                    if (dtOcOrg.Rows.Count > 0)
+                    {
+                        DataRow drOrg = dtOcOrg.Rows[0];
+                        FillRowData(mdRow, drOrg);
+                        InsertOcBom(doc_id, sequence_id, drOrg);
+                    }
+                    
+                }
+                rec_id++;
+            }
+            //MessageBox.Show("記錄已儲存成功!");
+        }
+        private void FillRowData(DataRow newRow, DataRow drOrg)
+        {
+            newRow["ref_mo_id"] = drOrg["mo_id"].ToString().Trim();
+            newRow["goods_id"] = drOrg["goods_id"].ToString().Trim();
+            newRow["goods_name"] = drOrg["goods_name"].ToString().Trim();
+            newRow["unit_price"] = drOrg["unit_price"].ToString().Trim();
+            newRow["p_unit"] = drOrg["p_unit"].ToString().Trim();
+            newRow["curr"] = drOrg["m_id"].ToString().Trim();
+        }
+        private void InsertOcBom(string doc_id,string upper_sequence,DataRow drOrg)
+        {
+            string id = drOrg["id"].ToString();
+            string sequence_id=drOrg["sequence_id"].ToString();
+            int ver = Convert.ToInt32(drOrg["ver"]);
+            DataTable dtBom = clsOrderHistory.LoadOcDataBom(id, sequence_id, ver);
+            for (int i = 0; i < dtBom.Rows.Count; i++)
+            {
+                DataRow newRow = dtOcBom.NewRow();
+                DataRow drOc = dtBom.Rows[i];
+                newRow["doc_id"] = doc_id;
+                newRow["upper_sequence"] = upper_sequence;
+                newRow["sequence_id"] = drOc["sequence_id"];
+                newRow["goods_id"] = drOc["goods_id"];
+                newRow["goods_name"] = drOc["goods_name"];
+                newRow["do_color"] = drOc["do_color"];
+                newRow["qty"] = drOc["dosage"];
+                newRow["primary_key"] = drOc["primary_key"];
+                dtOcBom.Rows.Add(newRow);
+            }
+        }
         private void btnFind_Click(object sender, EventArgs e)
         {
             GetOcData("3");
         }
 
-        private void dgvDetails_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
-        {
-            System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(e.RowBounds.Location.X,
-                e.RowBounds.Location.Y,
-                dgvDetails.RowHeadersWidth - 4,
-                e.RowBounds.Height);
-
-            TextRenderer.DrawText(e.Graphics, (e.RowIndex + 1).ToString(),
-                dgvDetails.RowHeadersDefaultCellStyle.Font,
-                rectangle,
-                dgvDetails.RowHeadersDefaultCellStyle.ForeColor,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Right);
-        }
-
         private void btnShow_Click(object sender, EventArgs e)
         {
-            if(btnShow.Text==">>")
-            {
-                panel2.Visible = true;
-                btnShow.Text = "<<";
-            }else
-            {
-                panel2.Visible = false;
-                btnShow.Text = ">>";
-            }
+
         }
 
-        private void txtOrderDate_Leave(object sender, EventArgs e)
+        private void gvOcDetails_CustomDrawRowIndicator(object sender, DevExpress.XtraGrid.Views.Grid.RowIndicatorCustomDrawEventArgs e)
         {
-            txtDateFind.Text = txtOrderDate.Text;
+            e.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            if (e.Info.IsRowIndicator)
+            {
+                if (e.RowHandle >= 0)
+                {
+                    e.Info.DisplayText = (e.RowHandle + 1).ToString();
+                }
+                else if (e.RowHandle < 0 && e.RowHandle > -1000)
+                {
+                    e.Info.Appearance.BackColor = System.Drawing.Color.AntiqueWhite;
+                    e.Info.DisplayText = (e.RowHandle + 1).ToString();// "G" + 
+                }
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (frmOrderHistory == null)
+            textBox2.Text = GetNextCode(textBox1.Text.Trim());
+        }
+
+        public static string GetNextCode(string code)
+        {
+            const string chars = "0123456789ABCDEFGHIJKLMNPQRSTUVWXYZ";
+
+            char[] arr = code.ToUpper().ToCharArray();
+
+            for (int i = arr.Length - 1; i >= 0; i--)
             {
-                frmOrderHistory = new frmOrderHistory();
+                int pos = chars.IndexOf(arr[i]);
+
+                if (pos < 0)
+                    throw new Exception("存在非法字符：" + arr[i]);
+
+                // 当前位还能加1
+                if (pos < chars.Length - 1)
+                {
+                    arr[i] = chars[pos + 1];
+                    return new string(arr);
+                }
+
+                // 当前位进位
+                arr[i] = chars[0];
             }
 
-            frmOrderHistory.ShowDialog();
+            throw new Exception("已超过最大值");
         }
+
     }
 }

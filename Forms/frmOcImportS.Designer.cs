@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOcImportS));
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode2 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode3 = new DevExpress.XtraGrid.GridLevelNode();
             this.toolstrip1 = new System.Windows.Forms.ToolStrip();
             this.btnExit = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
@@ -40,49 +43,7 @@
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.btnShow = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.dgvDetails = new System.Windows.Forms.DataGridView();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.unit_price = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.unit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column14 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column15 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column16 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column17 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column18 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column19 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column20 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column24 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column21 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column22 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column23 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column25 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column26 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCustCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colBrand = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column31 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMoType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMoDep = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMoGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column28 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column29 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column27 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOcType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colHkReqDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
             this.txtDocId = new System.Windows.Forms.TextBox();
             this.txtOrderDate = new DevExpress.XtraEditors.TextEdit();
             this.lblOrderDate = new System.Windows.Forms.Label();
@@ -100,10 +61,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.txtDateFind = new DevExpress.XtraEditors.TextEdit();
-            this.btnFind = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -144,12 +101,63 @@
             this.dataGridViewTextBoxColumn38 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn39 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn40 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gcOcDetails = new DevExpress.XtraGrid.GridControl();
+            this.gvOcDetails = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.m_s = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclmo_id = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclgoos_id = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclgoods_cname = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gcltran_qty = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclunit = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gcltran_weg = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclsec_unit = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.repositoryItemLookUpEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.repositoryItemTextEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemLookUpEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.cmbGvStatus = new DevExpress.XtraEditors.Repository.RepositoryItemComboBox();
+            this.lueGvStatus = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.lueGvUrgentFlag = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.repositoryItemImageEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemImageEdit();
+            this.imgArtWork = new DevExpress.XtraEditors.Repository.RepositoryItemImageEdit();
+            this.repositoryItemPictureEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemPictureEdit();
+            this.btnScheduleMachine = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
+            this.repositoryItemDateEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemDateEdit();
+            this.repositoryItemTextEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit5 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.lueModuleType = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.luePrdGroup = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.repositoryItemTextEdit11 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.btnPrdItemFind = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.toolstrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDetails)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderDate.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtDateFind.Properties)).BeginInit();
-            this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gvOcDetails)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbGvStatus)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lueGvStatus)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lueGvUrgentFlag)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemImageEdit1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imgArtWork)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemPictureEdit1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnScheduleMachine)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEdit1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEdit1.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lueModuleType)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.luePrdGroup)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit11)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnPrdItemFind)).BeginInit();
             this.SuspendLayout();
             // 
             // toolstrip1
@@ -252,309 +260,12 @@
             this.toolStripSeparator1.Name = "toolStripSeparator1";
             this.toolStripSeparator1.Size = new System.Drawing.Size(6, 38);
             // 
-            // dgvDetails
-            // 
-            this.dgvDetails.AllowUserToAddRows = false;
-            this.dgvDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column4,
-            this.Column5,
-            this.Column6,
-            this.Column7,
-            this.Column8,
-            this.unit_price,
-            this.unit,
-            this.Column11,
-            this.Column12,
-            this.Column13,
-            this.Column9,
-            this.Column10,
-            this.Column14,
-            this.Column15,
-            this.Column16,
-            this.Column17,
-            this.Column18,
-            this.Column19,
-            this.Column20,
-            this.Column24,
-            this.Column21,
-            this.Column22,
-            this.Column23,
-            this.Column25,
-            this.Column26,
-            this.colCustCode,
-            this.colBrand,
-            this.Column31,
-            this.colMoType,
-            this.colMoDep,
-            this.colMoGroup,
-            this.Column28,
-            this.Column29,
-            this.Column27,
-            this.colOcType,
-            this.colOrderDate,
-            this.colHkReqDate});
-            this.dgvDetails.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvDetails.Location = new System.Drawing.Point(0, 192);
-            this.dgvDetails.Name = "dgvDetails";
-            this.dgvDetails.RowTemplate.Height = 24;
-            this.dgvDetails.Size = new System.Drawing.Size(1397, 481);
-            this.dgvDetails.TabIndex = 10;
-            this.dgvDetails.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvDetails_RowPostPaint);
-            // 
-            // Column1
-            // 
-            this.Column1.DataPropertyName = "season";
-            this.Column1.HeaderText = "SEASON";
-            this.Column1.Name = "Column1";
-            // 
-            // Column2
-            // 
-            this.Column2.DataPropertyName = "m_s";
-            this.Column2.HeaderText = "M/S";
-            this.Column2.Name = "Column2";
-            // 
-            // Column3
-            // 
-            this.Column3.DataPropertyName = "buyer";
-            this.Column3.HeaderText = "BUYER";
-            this.Column3.Name = "Column3";
-            // 
-            // Column4
-            // 
-            this.Column4.DataPropertyName = "cs_order";
-            this.Column4.HeaderText = "ORDER";
-            this.Column4.Name = "Column4";
-            // 
-            // Column5
-            // 
-            this.Column5.DataPropertyName = "item_code";
-            this.Column5.HeaderText = "ITEM CODE";
-            this.Column5.Name = "Column5";
-            // 
-            // Column6
-            // 
-            this.Column6.DataPropertyName = "item_name";
-            this.Column6.HeaderText = "ITEM NAME";
-            this.Column6.Name = "Column6";
-            // 
-            // Column7
-            // 
-            this.Column7.DataPropertyName = "color";
-            this.Column7.HeaderText = "COLOR";
-            this.Column7.Name = "Column7";
-            // 
-            // Column8
-            // 
-            this.Column8.DataPropertyName = "cancel";
-            this.Column8.HeaderText = "CANCEL";
-            this.Column8.Name = "Column8";
-            // 
-            // unit_price
-            // 
-            this.unit_price.DataPropertyName = "unit_price";
-            this.unit_price.HeaderText = "UNIT PRICE";
-            this.unit_price.Name = "unit_price";
-            // 
-            // unit
-            // 
-            this.unit.DataPropertyName = "curr";
-            this.unit.HeaderText = "CURR";
-            this.unit.Name = "unit";
-            // 
-            // Column11
-            // 
-            this.Column11.DataPropertyName = "qty";
-            this.Column11.HeaderText = "QTY";
-            this.Column11.Name = "Column11";
-            // 
-            // Column12
-            // 
-            this.Column12.DataPropertyName = "unit";
-            this.Column12.HeaderText = "UNIT";
-            this.Column12.Name = "Column12";
-            // 
-            // Column13
-            // 
-            this.Column13.DataPropertyName = "amt";
-            this.Column13.HeaderText = "AMT";
-            this.Column13.Name = "Column13";
-            // 
-            // Column9
-            // 
-            this.Column9.DataPropertyName = "product_date";
-            this.Column9.HeaderText = "PRODUCT";
-            this.Column9.Name = "Column9";
-            // 
-            // Column10
-            // 
-            this.Column10.DataPropertyName = "po";
-            this.Column10.HeaderText = "PO";
-            this.Column10.Name = "Column10";
-            // 
-            // Column14
-            // 
-            this.Column14.DataPropertyName = "po_batch";
-            this.Column14.HeaderText = "PO Batch";
-            this.Column14.Name = "Column14";
-            // 
-            // Column15
-            // 
-            this.Column15.DataPropertyName = "po_date";
-            this.Column15.HeaderText = "PO Date";
-            this.Column15.Name = "Column15";
-            // 
-            // Column16
-            // 
-            this.Column16.DataPropertyName = "ship_to";
-            this.Column16.HeaderText = "SHIP TO";
-            this.Column16.Name = "Column16";
-            // 
-            // Column17
-            // 
-            this.Column17.DataPropertyName = "delivery";
-            this.Column17.HeaderText = "DELIVERY";
-            this.Column17.Name = "Column17";
-            // 
-            // Column18
-            // 
-            this.Column18.DataPropertyName = "color_confirm";
-            this.Column18.HeaderText = "Color Confirm";
-            this.Column18.Name = "Column18";
-            // 
-            // Column19
-            // 
-            this.Column19.DataPropertyName = "rm_no";
-            this.Column19.HeaderText = "RM NO";
-            this.Column19.Name = "Column19";
-            // 
-            // Column20
-            // 
-            this.Column20.DataPropertyName = "revise_date";
-            this.Column20.HeaderText = "Revise Date";
-            this.Column20.Name = "Column20";
-            // 
-            // Column24
-            // 
-            this.Column24.DataPropertyName = "remarks";
-            this.Column24.HeaderText = "REMARKS";
-            this.Column24.Name = "Column24";
-            // 
-            // Column21
-            // 
-            this.Column21.DataPropertyName = "season1";
-            this.Column21.HeaderText = "SEASON1";
-            this.Column21.Name = "Column21";
-            // 
-            // Column22
-            // 
-            this.Column22.DataPropertyName = "division";
-            this.Column22.HeaderText = "DIVISION";
-            this.Column22.Name = "Column22";
-            // 
-            // Column23
-            // 
-            this.Column23.DataPropertyName = "order_purpose";
-            this.Column23.HeaderText = "RDER PURPOSE";
-            this.Column23.Name = "Column23";
-            // 
-            // Column25
-            // 
-            this.Column25.DataPropertyName = "size_name";
-            this.Column25.HeaderText = "Customer Size";
-            this.Column25.Name = "Column25";
-            // 
-            // Column26
-            // 
-            this.Column26.DataPropertyName = "table_head";
-            this.Column26.HeaderText = "Style";
-            this.Column26.Name = "Column26";
-            // 
-            // colCustCode
-            // 
-            this.colCustCode.DataPropertyName = "cust_code";
-            this.colCustCode.HeaderText = "客戶編號";
-            this.colCustCode.MaxInputLength = 8;
-            this.colCustCode.Name = "colCustCode";
-            // 
-            // colBrand
-            // 
-            this.colBrand.DataPropertyName = "brand_id";
-            this.colBrand.HeaderText = "牌子編號";
-            this.colBrand.MaxInputLength = 8;
-            this.colBrand.Name = "colBrand";
-            // 
-            // Column31
-            // 
-            this.Column31.DataPropertyName = "season_id";
-            this.Column31.HeaderText = "季度";
-            this.Column31.Name = "Column31";
-            // 
-            // colMoType
-            // 
-            this.colMoType.DataPropertyName = "mo_type";
-            this.colMoType.HeaderText = "制單類型";
-            this.colMoType.MaxInputLength = 1;
-            this.colMoType.Name = "colMoType";
-            // 
-            // colMoDep
-            // 
-            this.colMoDep.DataPropertyName = "mo_dep";
-            this.colMoDep.HeaderText = "所屬部門";
-            this.colMoDep.MaxInputLength = 1;
-            this.colMoDep.Name = "colMoDep";
-            // 
-            // colMoGroup
-            // 
-            this.colMoGroup.DataPropertyName = "mo_group";
-            this.colMoGroup.HeaderText = "組別";
-            this.colMoGroup.MaxInputLength = 1;
-            this.colMoGroup.Name = "colMoGroup";
-            // 
-            // Column28
-            // 
-            this.Column28.DataPropertyName = "doc_id";
-            this.Column28.HeaderText = "文件編號";
-            this.Column28.Name = "Column28";
-            this.Column28.Width = 120;
-            // 
-            // Column29
-            // 
-            this.Column29.DataPropertyName = "ref_oc_id";
-            this.Column29.HeaderText = "參考OC編號";
-            this.Column29.Name = "Column29";
-            // 
-            // Column27
-            // 
-            this.Column27.DataPropertyName = "oc_id";
-            this.Column27.HeaderText = "新OC編號";
-            this.Column27.Name = "Column27";
-            // 
-            // colOcType
-            // 
-            this.colOcType.DataPropertyName = "oc_type";
-            this.colOcType.HeaderText = "OC類型";
-            this.colOcType.Name = "colOcType";
-            // 
-            // colOrderDate
-            // 
-            this.colOrderDate.DataPropertyName = "order_date";
-            this.colOrderDate.HeaderText = "接單日期";
-            this.colOrderDate.Name = "colOrderDate";
-            // 
-            // colHkReqDate
-            // 
-            this.colHkReqDate.DataPropertyName = "hk_req_date";
-            this.colHkReqDate.HeaderText = "要求回港日期";
-            this.colHkReqDate.Name = "colHkReqDate";
-            // 
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.panel1.Controls.Add(this.button1);
+            this.panel1.Controls.Add(this.textBox2);
+            this.panel1.Controls.Add(this.textBox1);
             this.panel1.Controls.Add(this.txtDocId);
             this.panel1.Controls.Add(this.txtOrderDate);
             this.panel1.Controls.Add(this.lblOrderDate);
@@ -578,23 +289,13 @@
             this.panel1.Size = new System.Drawing.Size(1397, 89);
             this.panel1.TabIndex = 11;
             // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(863, 25);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 12;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
             // txtDocId
             // 
             this.txtDocId.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtDocId.Location = new System.Drawing.Point(632, 19);
             this.txtDocId.MaxLength = 50;
             this.txtDocId.Name = "txtDocId";
-            this.txtDocId.Size = new System.Drawing.Size(166, 22);
+            this.txtDocId.Size = new System.Drawing.Size(381, 22);
             this.txtDocId.TabIndex = 11;
             // 
             // txtOrderDate
@@ -605,7 +306,6 @@
             this.txtOrderDate.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
             this.txtOrderDate.Size = new System.Drawing.Size(96, 20);
             this.txtOrderDate.TabIndex = 9;
-            this.txtOrderDate.Leave += new System.EventHandler(this.txtOrderDate_Leave);
             // 
             // lblOrderDate
             // 
@@ -751,47 +451,6 @@
             this.label1.Size = new System.Drawing.Size(56, 12);
             this.label1.TabIndex = 0;
             this.label1.Text = "制單類型:";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(33, 28);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(56, 12);
-            this.label7.TabIndex = 10;
-            this.label7.Text = "接單日期:";
-            // 
-            // txtDateFind
-            // 
-            this.txtDateFind.Location = new System.Drawing.Point(95, 24);
-            this.txtDateFind.Name = "txtDateFind";
-            this.txtDateFind.Properties.Mask.EditMask = "9999/99/99";
-            this.txtDateFind.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
-            this.txtDateFind.Size = new System.Drawing.Size(96, 20);
-            this.txtDateFind.TabIndex = 9;
-            // 
-            // btnFind
-            // 
-            this.btnFind.Location = new System.Drawing.Point(233, 22);
-            this.btnFind.Name = "btnFind";
-            this.btnFind.Size = new System.Drawing.Size(75, 23);
-            this.btnFind.TabIndex = 12;
-            this.btnFind.Text = "查找(&F)";
-            this.btnFind.UseVisualStyleBackColor = true;
-            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
-            // 
-            // panel2
-            // 
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.panel2.Controls.Add(this.btnFind);
-            this.panel2.Controls.Add(this.txtDateFind);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(0, 127);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1397, 65);
-            this.panel2.TabIndex = 12;
-            this.panel2.Visible = false;
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -1038,13 +697,341 @@
             this.dataGridViewTextBoxColumn40.HeaderText = "要求回港日期";
             this.dataGridViewTextBoxColumn40.Name = "dataGridViewTextBoxColumn40";
             // 
+            // gcOcDetails
+            // 
+            this.gcOcDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            gridLevelNode1.RelationName = "Level1";
+            gridLevelNode2.RelationName = "Level2";
+            gridLevelNode3.RelationName = "Level3";
+            this.gcOcDetails.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
+            gridLevelNode1,
+            gridLevelNode2,
+            gridLevelNode3});
+            this.gcOcDetails.Location = new System.Drawing.Point(0, 127);
+            this.gcOcDetails.MainView = this.gvOcDetails;
+            this.gcOcDetails.Name = "gcOcDetails";
+            this.gcOcDetails.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
+            this.repositoryItemLookUpEdit4,
+            this.repositoryItemTextEdit2,
+            this.repositoryItemLookUpEdit3,
+            this.cmbGvStatus,
+            this.lueGvStatus,
+            this.lueGvUrgentFlag,
+            this.repositoryItemImageEdit1,
+            this.imgArtWork,
+            this.repositoryItemPictureEdit1,
+            this.btnScheduleMachine,
+            this.repositoryItemDateEdit1,
+            this.repositoryItemTextEdit1,
+            this.repositoryItemTextEdit3,
+            this.repositoryItemTextEdit4,
+            this.repositoryItemTextEdit5,
+            this.lueModuleType,
+            this.luePrdGroup,
+            this.repositoryItemTextEdit11,
+            this.btnPrdItemFind});
+            this.gcOcDetails.Size = new System.Drawing.Size(1397, 546);
+            this.gcOcDetails.TabIndex = 39;
+            this.gcOcDetails.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.gvOcDetails});
+            // 
+            // gvOcDetails
+            // 
+            this.gvOcDetails.ColumnPanelRowHeight = 35;
+            this.gvOcDetails.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.m_s,
+            this.gclmo_id,
+            this.gclgoos_id,
+            this.gclgoods_cname,
+            this.gcltran_qty,
+            this.gclunit,
+            this.gcltran_weg,
+            this.gclsec_unit});
+            this.gvOcDetails.FooterPanelHeight = 30;
+            this.gvOcDetails.GridControl = this.gcOcDetails;
+            this.gvOcDetails.IndicatorWidth = 40;
+            this.gvOcDetails.Name = "gvOcDetails";
+            this.gvOcDetails.OptionsBehavior.AutoPopulateColumns = false;
+            this.gvOcDetails.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.MouseDownFocused;
+            this.gvOcDetails.OptionsCustomization.AllowSort = false;
+            this.gvOcDetails.OptionsFilter.DefaultFilterEditorView = DevExpress.XtraEditors.FilterEditorViewMode.Text;
+            this.gvOcDetails.OptionsSelection.MultiSelect = true;
+            this.gvOcDetails.OptionsSelection.MultiSelectMode = DevExpress.XtraGrid.Views.Grid.GridMultiSelectMode.CellSelect;
+            this.gvOcDetails.OptionsView.ColumnAutoWidth = false;
+            this.gvOcDetails.OptionsView.ShowFooter = true;
+            this.gvOcDetails.OptionsView.ShowGroupPanel = false;
+            this.gvOcDetails.RowHeight = 30;
+            this.gvOcDetails.CustomDrawRowIndicator += new DevExpress.XtraGrid.Views.Grid.RowIndicatorCustomDrawEventHandler(this.gvOcDetails_CustomDrawRowIndicator);
+            // 
+            // m_s
+            // 
+            this.m_s.Caption = "Master Style #";
+            this.m_s.FieldName = "m_s";
+            this.m_s.Name = "m_s";
+            this.m_s.Visible = true;
+            this.m_s.VisibleIndex = 0;
+            this.m_s.Width = 123;
+            // 
+            // gclmo_id
+            // 
+            this.gclmo_id.Caption = "Item";
+            this.gclmo_id.FieldName = "table_head";
+            this.gclmo_id.Name = "gclmo_id";
+            this.gclmo_id.Visible = true;
+            this.gclmo_id.VisibleIndex = 1;
+            this.gclmo_id.Width = 100;
+            // 
+            // gclgoos_id
+            // 
+            this.gclgoos_id.Caption = "RD";
+            this.gclgoos_id.FieldName = "item_code";
+            this.gclgoos_id.Name = "gclgoos_id";
+            this.gclgoos_id.OptionsColumn.ReadOnly = true;
+            this.gclgoos_id.Visible = true;
+            this.gclgoos_id.VisibleIndex = 2;
+            this.gclgoos_id.Width = 177;
+            // 
+            // gclgoods_cname
+            // 
+            this.gclgoods_cname.Caption = "Item description";
+            this.gclgoods_cname.FieldName = "item_name";
+            this.gclgoods_cname.Name = "gclgoods_cname";
+            this.gclgoods_cname.OptionsColumn.ReadOnly = true;
+            this.gclgoods_cname.Visible = true;
+            this.gclgoods_cname.VisibleIndex = 3;
+            this.gclgoods_cname.Width = 380;
+            // 
+            // gcltran_qty
+            // 
+            this.gcltran_qty.Caption = "Size";
+            this.gcltran_qty.DisplayFormat.FormatString = "#,##0";
+            this.gcltran_qty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gcltran_qty.FieldName = "size_name";
+            this.gcltran_qty.Name = "gcltran_qty";
+            this.gcltran_qty.Visible = true;
+            this.gcltran_qty.VisibleIndex = 4;
+            this.gcltran_qty.Width = 90;
+            // 
+            // gclunit
+            // 
+            this.gclunit.Caption = "Color";
+            this.gclunit.FieldName = "color";
+            this.gclunit.Name = "gclunit";
+            this.gclunit.Visible = true;
+            this.gclunit.VisibleIndex = 5;
+            this.gclunit.Width = 211;
+            // 
+            // gcltran_weg
+            // 
+            this.gcltran_weg.AppearanceHeader.Options.UseTextOptions = true;
+            this.gcltran_weg.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.gcltran_weg.Caption = "Qty Grs";
+            this.gcltran_weg.DisplayFormat.FormatString = "#,##0.00";
+            this.gcltran_weg.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gcltran_weg.FieldName = "qty";
+            this.gcltran_weg.Name = "gcltran_weg";
+            this.gcltran_weg.Visible = true;
+            this.gcltran_weg.VisibleIndex = 6;
+            // 
+            // gclsec_unit
+            // 
+            this.gclsec_unit.Caption = "Mould";
+            this.gclsec_unit.FieldName = "rm_no";
+            this.gclsec_unit.Name = "gclsec_unit";
+            this.gclsec_unit.Visible = true;
+            this.gclsec_unit.VisibleIndex = 7;
+            // 
+            // repositoryItemLookUpEdit4
+            // 
+            this.repositoryItemLookUpEdit4.AutoHeight = false;
+            this.repositoryItemLookUpEdit4.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemLookUpEdit4.Name = "repositoryItemLookUpEdit4";
+            this.repositoryItemLookUpEdit4.NullText = "";
+            // 
+            // repositoryItemTextEdit2
+            // 
+            this.repositoryItemTextEdit2.AutoHeight = false;
+            this.repositoryItemTextEdit2.Name = "repositoryItemTextEdit2";
+            // 
+            // repositoryItemLookUpEdit3
+            // 
+            this.repositoryItemLookUpEdit3.AutoHeight = false;
+            this.repositoryItemLookUpEdit3.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemLookUpEdit3.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("unit_id", "代號"),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("unit_cdesc", "單位描述")});
+            this.repositoryItemLookUpEdit3.Name = "repositoryItemLookUpEdit3";
+            this.repositoryItemLookUpEdit3.NullText = "";
+            // 
+            // cmbGvStatus
+            // 
+            this.cmbGvStatus.AutoHeight = false;
+            this.cmbGvStatus.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.cmbGvStatus.Name = "cmbGvStatus";
+            // 
+            // lueGvStatus
+            // 
+            this.lueGvStatus.AutoHeight = false;
+            this.lueGvStatus.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.lueGvStatus.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("flag_id", 40, "代號"),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("flag_cdesc", 80, "描述")});
+            this.lueGvStatus.Name = "lueGvStatus";
+            this.lueGvStatus.NullText = "";
+            // 
+            // lueGvUrgentFlag
+            // 
+            this.lueGvUrgentFlag.AutoHeight = false;
+            this.lueGvUrgentFlag.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.lueGvUrgentFlag.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("flag_id", 40, "代號"),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("flag_cdesc", 60, "描述")});
+            this.lueGvUrgentFlag.Name = "lueGvUrgentFlag";
+            this.lueGvUrgentFlag.NullText = "";
+            // 
+            // repositoryItemImageEdit1
+            // 
+            this.repositoryItemImageEdit1.AutoHeight = false;
+            this.repositoryItemImageEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemImageEdit1.Name = "repositoryItemImageEdit1";
+            // 
+            // imgArtWork
+            // 
+            this.imgArtWork.AutoHeight = false;
+            this.imgArtWork.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.imgArtWork.Name = "imgArtWork";
+            // 
+            // repositoryItemPictureEdit1
+            // 
+            this.repositoryItemPictureEdit1.Name = "repositoryItemPictureEdit1";
+            this.repositoryItemPictureEdit1.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
+            // 
+            // btnScheduleMachine
+            // 
+            this.btnScheduleMachine.AutoHeight = false;
+            this.btnScheduleMachine.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton()});
+            this.btnScheduleMachine.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.btnScheduleMachine.Name = "btnScheduleMachine";
+            // 
+            // repositoryItemDateEdit1
+            // 
+            this.repositoryItemDateEdit1.AutoHeight = false;
+            this.repositoryItemDateEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEdit1.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEdit1.DisplayFormat.FormatString = "yyyy/mm/dd";
+            this.repositoryItemDateEdit1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Custom;
+            this.repositoryItemDateEdit1.EditFormat.FormatString = "yyyy/mm/dd";
+            this.repositoryItemDateEdit1.EditFormat.FormatType = DevExpress.Utils.FormatType.Custom;
+            this.repositoryItemDateEdit1.Name = "repositoryItemDateEdit1";
+            // 
+            // repositoryItemTextEdit1
+            // 
+            this.repositoryItemTextEdit1.AutoHeight = false;
+            this.repositoryItemTextEdit1.Mask.EditMask = "9999/99/99";
+            this.repositoryItemTextEdit1.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
+            this.repositoryItemTextEdit1.Mask.UseMaskAsDisplayFormat = true;
+            this.repositoryItemTextEdit1.Name = "repositoryItemTextEdit1";
+            // 
+            // repositoryItemTextEdit3
+            // 
+            this.repositoryItemTextEdit3.AutoHeight = false;
+            this.repositoryItemTextEdit3.Mask.EditMask = "9999/99/99";
+            this.repositoryItemTextEdit3.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
+            this.repositoryItemTextEdit3.Mask.UseMaskAsDisplayFormat = true;
+            this.repositoryItemTextEdit3.Name = "repositoryItemTextEdit3";
+            // 
+            // repositoryItemTextEdit4
+            // 
+            this.repositoryItemTextEdit4.AutoHeight = false;
+            this.repositoryItemTextEdit4.Mask.EditMask = "9999/99/99";
+            this.repositoryItemTextEdit4.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
+            this.repositoryItemTextEdit4.Mask.UseMaskAsDisplayFormat = true;
+            this.repositoryItemTextEdit4.Name = "repositoryItemTextEdit4";
+            // 
+            // repositoryItemTextEdit5
+            // 
+            this.repositoryItemTextEdit5.AutoHeight = false;
+            this.repositoryItemTextEdit5.Mask.EditMask = "9999/99/99 99:99";
+            this.repositoryItemTextEdit5.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
+            this.repositoryItemTextEdit5.Mask.UseMaskAsDisplayFormat = true;
+            this.repositoryItemTextEdit5.Name = "repositoryItemTextEdit5";
+            // 
+            // lueModuleType
+            // 
+            this.lueModuleType.AutoHeight = false;
+            this.lueModuleType.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.lueModuleType.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("flag_id", "序號"),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("flag_cdesc", 40, "描述")});
+            this.lueModuleType.Name = "lueModuleType";
+            this.lueModuleType.NullText = "";
+            // 
+            // luePrdGroup
+            // 
+            this.luePrdGroup.AutoHeight = false;
+            this.luePrdGroup.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.luePrdGroup.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("grp_code", 40, "組別代號"),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("grp_cdesc", 60, "描述")});
+            this.luePrdGroup.Name = "luePrdGroup";
+            this.luePrdGroup.NullText = "";
+            // 
+            // repositoryItemTextEdit11
+            // 
+            this.repositoryItemTextEdit11.AutoHeight = false;
+            this.repositoryItemTextEdit11.Mask.EditMask = "9999/99/99";
+            this.repositoryItemTextEdit11.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
+            this.repositoryItemTextEdit11.Name = "repositoryItemTextEdit11";
+            // 
+            // btnPrdItemFind
+            // 
+            this.btnPrdItemFind.AutoHeight = false;
+            this.btnPrdItemFind.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton()});
+            this.btnPrdItemFind.Name = "btnPrdItemFind";
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(621, 59);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(100, 22);
+            this.textBox1.TabIndex = 12;
+            // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(767, 59);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(100, 22);
+            this.textBox2.TabIndex = 12;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(941, 54);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 13;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // frmOcImportS
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1397, 673);
-            this.Controls.Add(this.dgvDetails);
-            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.gcOcDetails);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.toolstrip1);
             this.Name = "frmOcImportS";
@@ -1053,13 +1040,31 @@
             this.Load += new System.EventHandler(this.frmOcImput_Load);
             this.toolstrip1.ResumeLayout(false);
             this.toolstrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDetails)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderDate.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtDateFind.Properties)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gvOcDetails)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cmbGvStatus)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lueGvStatus)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lueGvUrgentFlag)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemImageEdit1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imgArtWork)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemPictureEdit1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnScheduleMachine)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEdit1.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEdit1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lueModuleType)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.luePrdGroup)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit11)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.btnPrdItemFind)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1073,7 +1078,6 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.ToolStripButton btnImputExcel;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-        private System.Windows.Forms.DataGridView dgvDetails;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
@@ -1130,56 +1134,43 @@
         private System.Windows.Forms.ToolStripButton btnConfirm;
         private System.Windows.Forms.TextBox txtDocId;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private System.Windows.Forms.Label label7;
-        private DevExpress.XtraEditors.TextEdit txtDateFind;
-        private System.Windows.Forms.Button btnFind;
-        private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.ToolStripButton btnShow;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ComboBox cmbMoGroup;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column8;
-        private System.Windows.Forms.DataGridViewTextBoxColumn unit_price;
-        private System.Windows.Forms.DataGridViewTextBoxColumn unit;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column12;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column13;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column14;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column15;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column16;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column17;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column18;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column19;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column20;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column24;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column21;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column22;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column23;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column25;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column26;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCustCode;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colBrand;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column31;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colMoType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colMoDep;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colMoGroup;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column28;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column29;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column27;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colOcType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colHkReqDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn39;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn40;
+        private DevExpress.XtraGrid.GridControl gcOcDetails;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvOcDetails;
+        private DevExpress.XtraGrid.Columns.GridColumn m_s;
+        private DevExpress.XtraGrid.Columns.GridColumn gclmo_id;
+        private DevExpress.XtraGrid.Columns.GridColumn gclgoos_id;
+        private DevExpress.XtraGrid.Columns.GridColumn gclgoods_cname;
+        private DevExpress.XtraGrid.Columns.GridColumn gcltran_qty;
+        private DevExpress.XtraGrid.Columns.GridColumn gclunit;
+        private DevExpress.XtraGrid.Columns.GridColumn gcltran_weg;
+        private DevExpress.XtraGrid.Columns.GridColumn gclsec_unit;
+        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit4;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit2;
+        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit3;
+        private DevExpress.XtraEditors.Repository.RepositoryItemComboBox cmbGvStatus;
+        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit lueGvStatus;
+        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit lueGvUrgentFlag;
+        private DevExpress.XtraEditors.Repository.RepositoryItemImageEdit repositoryItemImageEdit1;
+        private DevExpress.XtraEditors.Repository.RepositoryItemImageEdit imgArtWork;
+        private DevExpress.XtraEditors.Repository.RepositoryItemPictureEdit repositoryItemPictureEdit1;
+        private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit btnScheduleMachine;
+        private DevExpress.XtraEditors.Repository.RepositoryItemDateEdit repositoryItemDateEdit1;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit1;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit3;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit4;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit5;
+        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit lueModuleType;
+        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit luePrdGroup;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit11;
+        private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit btnPrdItemFind;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox textBox1;
     }
 }

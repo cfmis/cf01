@@ -22,7 +22,6 @@ namespace cf01.Forms
         int progressBar_Cnt2 = 0;
         int Coun = 100;
         int pausCnt = 20;
-        private frmOrderHistory frmOrderHistory;
 
         public frmOcImport()
         {

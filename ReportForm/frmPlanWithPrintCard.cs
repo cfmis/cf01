@@ -247,7 +247,7 @@ namespace cf01.ReportForm
                 zero_qty = 1;
             DataTable dt = commUse.getDataProcedure("usp_LoadPlanNew",
                 new object[] { f_type, show_ver,isprint, "JX", txtDep.Text,"", cmpDat1, cmpDat2, planDat1, planDat2, chkDat1, chkDat2, txtMo1.Text, txtMo2.Text
-                    ,txtPrd_item1.Text,txtPrd_item2.Text,zero_qty,0});          
+                    ,txtPrd_item1.Text,txtPrd_item2.Text,zero_qty,0});
             if (chkSimplePlan.Checked == false)
             {
                 dtMoPlan = dt;
