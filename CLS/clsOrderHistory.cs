@@ -113,7 +113,7 @@ namespace cf01.CLS
             strSql += " Select Top 1 ";
             strSql += " 'M' As MFlag" + ",b.mo_id,Convert(Varchar(50),a.order_date,111) AS order_date" +
                 ",b.sequence_id,b.goods_id,b.goods_name,Convert(int,b.order_qty) As order_qty,b.goods_unit" +
-                ",Convert(decimal(18,2),b.unit_price) As unit_price" +
+                ",Convert(decimal(18,4),b.unit_price) As unit_price" +
                 ",b.p_unit,a.m_id,a.id,b.sequence_id,a.ver " ;
             strSql += " From so_order_manage a " +
                 " Inner Join so_order_details b On a.within_code=b.within_code And a.id=b.id And a.ver=b.ver " +
@@ -185,9 +185,10 @@ namespace cf01.CLS
         public static DataTable LoadOcDataById(string id, string sequence_id, int ver)
         {
             string strSql = "";
-            strSql += " Select a.goods_id,a.goods_name,b.do_color " +
+            strSql += " Select a.goods_id,a.goods_name,c.do_color,a.mo_id,Convert(decimal(18,4),a.unit_price) As unit_price,a.p_unit,b.m_id " +
                 " From so_order_details a " +
-                " Inner Join it_goods b On a.within_code=b.within_code And a.goods_id=b.id ";
+                " Inner Join so_order_manage b On a.within_code=b.within_code And a.id=b.id And a.ver=b.ver " +
+                " Inner Join it_goods c On a.within_code=c.within_code And a.goods_id=c.id ";
             strSql += " Where a.within_code='" + within_code + "' And a.id='" + id + "' And a.ver='" + ver + "' And a.sequence_id='" + sequence_id + "' ";
             DataTable dtOcDetails = clsPublicOfGEO.GetDataTable(strSql);
             return dtOcDetails;

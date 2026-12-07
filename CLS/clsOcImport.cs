@@ -177,6 +177,7 @@ namespace cf01.CLS
                 " Left Join geo_it_goods b On a.goods_id=b.id " +
                 " Where a.doc_id='' ";
             DataTable dtBom = clsPublicOfCF01.GetDataTable(strSql);
+            dtBom.Columns.Add("p_key", typeof(bool));
             return dtBom;
         }
     }

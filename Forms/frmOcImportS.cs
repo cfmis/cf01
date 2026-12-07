@@ -456,7 +456,7 @@ namespace cf01.Forms
                     wForm.TopMost = true;
                     wForm.ShowDialog();
                 }).Start();
-                GenOc();
+                GenOc();//生成OC
                 wForm.Invoke((EventHandler)delegate { wForm.Close(); });
             }
             if (frmOcImportS1 == null)
@@ -471,7 +471,7 @@ namespace cf01.Forms
             string create_time = System.DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string doc_id = "FD-" + create_time.Substring(0, 4) + create_time.Substring(5, 2) + create_time.Substring(8, 2)
                    + create_time.Substring(11, 2) + create_time.Substring(14, 2) + create_time.Substring(17, 2);
-            //rows = 3;
+            rows = 3;
             int rec_id = 1;
             for (int i=0;i< rows; i++)
             {
@@ -516,6 +516,7 @@ namespace cf01.Forms
                     mdRow["qty"] = 1;
                     mdRow["unit_price"] = 30;
                     mdRow["unit"] = "SET";
+                    mdRow["rm_no"] = "Y";
                     if (dtOcOrg.Rows.Count > 0)
                     {
                         DataRow drOrg = dtOcOrg.Rows[0];
@@ -555,6 +556,8 @@ namespace cf01.Forms
                 newRow["do_color"] = drOc["do_color"];
                 newRow["qty"] = drOc["dosage"];
                 newRow["primary_key"] = drOc["primary_key"];
+                if (newRow["primary_key"].ToString().Trim() == "1")
+                    newRow["p_key"] = true;
                 dtOcBom.Rows.Add(newRow);
             }
         }

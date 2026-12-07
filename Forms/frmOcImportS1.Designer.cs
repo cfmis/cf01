@@ -155,6 +155,10 @@
             this.repositoryItemTextEdit6 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.toolstrip1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).BeginInit();
@@ -202,6 +206,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).BeginInit();
+            this.panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit1)).BeginInit();
             this.SuspendLayout();
             // 
             // toolstrip1
@@ -644,6 +650,7 @@
             this.gvOcDetails.RowHeight = 30;
             this.gvOcDetails.CustomDrawRowIndicator += new DevExpress.XtraGrid.Views.Grid.RowIndicatorCustomDrawEventHandler(this.gvOcDetails_CustomDrawRowIndicator);
             this.gvOcDetails.SelectionChanged += new DevExpress.Data.SelectionChangedEventHandler(this.gvOcDetails_SelectionChanged);
+            this.gvOcDetails.CellValueChanged += new DevExpress.XtraGrid.Views.Base.CellValueChangedEventHandler(this.gvOcDetails_CellValueChanged);
             // 
             // gclGoods_id
             // 
@@ -983,7 +990,7 @@
             gridLevelNode4,
             gridLevelNode5,
             gridLevelNode6});
-            this.gcOcBom.Location = new System.Drawing.Point(0, 41);
+            this.gcOcBom.Location = new System.Drawing.Point(0, 35);
             this.gcOcBom.MainView = this.gvOcBom;
             this.gcOcBom.Name = "gcOcBom";
             this.gcOcBom.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
@@ -1005,8 +1012,9 @@
             this.repositoryItemLookUpEdit8,
             this.repositoryItemLookUpEdit1,
             this.repositoryItemTextEdit6,
-            this.repositoryItemButtonEdit1});
-            this.gcOcBom.Size = new System.Drawing.Size(1397, 202);
+            this.repositoryItemButtonEdit1,
+            this.repositoryItemCheckEdit1});
+            this.gcOcBom.Size = new System.Drawing.Size(1397, 208);
             this.gcOcBom.TabIndex = 40;
             this.gcOcBom.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvOcBom});
@@ -1015,6 +1023,7 @@
             // 
             this.gvOcBom.ColumnPanelRowHeight = 35;
             this.gvOcBom.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.gridColumn6,
             this.gridColumn9,
             this.gridColumn11,
             this.gridColumn5,
@@ -1035,16 +1044,16 @@
             this.gvOcBom.OptionsView.ShowGroupPanel = false;
             this.gvOcBom.RowHeight = 30;
             this.gvOcBom.CustomDrawRowIndicator += new DevExpress.XtraGrid.Views.Grid.RowIndicatorCustomDrawEventHandler(this.gvOcBom_CustomDrawRowIndicator);
+            this.gvOcBom.CellValueChanged += new DevExpress.XtraGrid.Views.Base.CellValueChangedEventHandler(this.gvOcBom_CellValueChanged);
             // 
             // gridColumn9
             // 
             this.gridColumn9.Caption = "物料編號";
             this.gridColumn9.FieldName = "goods_id";
             this.gridColumn9.Name = "gridColumn9";
-            this.gridColumn9.OptionsColumn.ReadOnly = true;
             this.gridColumn9.Visible = true;
-            this.gridColumn9.VisibleIndex = 0;
-            this.gridColumn9.Width = 181;
+            this.gridColumn9.VisibleIndex = 1;
+            this.gridColumn9.Width = 176;
             // 
             // gridColumn11
             // 
@@ -1053,8 +1062,8 @@
             this.gridColumn11.Name = "gridColumn11";
             this.gridColumn11.OptionsColumn.ReadOnly = true;
             this.gridColumn11.Visible = true;
-            this.gridColumn11.VisibleIndex = 1;
-            this.gridColumn11.Width = 304;
+            this.gridColumn11.VisibleIndex = 2;
+            this.gridColumn11.Width = 321;
             // 
             // gridColumn5
             // 
@@ -1062,7 +1071,7 @@
             this.gridColumn5.FieldName = "do_color";
             this.gridColumn5.Name = "gridColumn5";
             this.gridColumn5.Visible = true;
-            this.gridColumn5.VisibleIndex = 2;
+            this.gridColumn5.VisibleIndex = 3;
             this.gridColumn5.Width = 203;
             // 
             // gridColumn13
@@ -1075,7 +1084,7 @@
             this.gridColumn13.FieldName = "qty";
             this.gridColumn13.Name = "gridColumn13";
             this.gridColumn13.Visible = true;
-            this.gridColumn13.VisibleIndex = 3;
+            this.gridColumn13.VisibleIndex = 4;
             this.gridColumn13.Width = 83;
             // 
             // gridColumn2
@@ -1084,7 +1093,7 @@
             this.gridColumn2.FieldName = "primary_key";
             this.gridColumn2.Name = "gridColumn2";
             this.gridColumn2.Visible = true;
-            this.gridColumn2.VisibleIndex = 4;
+            this.gridColumn2.VisibleIndex = 5;
             this.gridColumn2.Width = 40;
             // 
             // gridColumn4
@@ -1093,7 +1102,7 @@
             this.gridColumn4.FieldName = "sequence_id";
             this.gridColumn4.Name = "gridColumn4";
             this.gridColumn4.Visible = true;
-            this.gridColumn4.VisibleIndex = 5;
+            this.gridColumn4.VisibleIndex = 6;
             // 
             // repositoryItemLookUpEdit5
             // 
@@ -1258,11 +1267,46 @@
             // 
             // panel4
             // 
+            this.panel4.Controls.Add(this.btnDelete);
+            this.panel4.Controls.Add(this.btnAdd);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1397, 41);
+            this.panel4.Size = new System.Drawing.Size(1397, 35);
             this.panel4.TabIndex = 0;
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.Location = new System.Drawing.Point(133, 6);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(82, 23);
+            this.btnDelete.TabIndex = 1;
+            this.btnDelete.Text = "刪除條目(&D)";
+            this.btnDelete.UseVisualStyleBackColor = true;
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.Location = new System.Drawing.Point(31, 6);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(82, 23);
+            this.btnAdd.TabIndex = 0;
+            this.btnAdd.Text = "新增條目(&A)";
+            this.btnAdd.UseVisualStyleBackColor = true;
+            // 
+            // gridColumn6
+            // 
+            this.gridColumn6.Caption = "主件";
+            this.gridColumn6.ColumnEdit = this.repositoryItemCheckEdit1;
+            this.gridColumn6.FieldName = "p_key";
+            this.gridColumn6.Name = "gridColumn6";
+            this.gridColumn6.Visible = true;
+            this.gridColumn6.VisibleIndex = 0;
+            this.gridColumn6.Width = 40;
+            // 
+            // repositoryItemCheckEdit1
+            // 
+            this.repositoryItemCheckEdit1.AutoHeight = false;
+            this.repositoryItemCheckEdit1.Name = "repositoryItemCheckEdit1";
             // 
             // frmOcImportS1
             // 
@@ -1325,6 +1369,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).EndInit();
+            this.panel4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1451,5 +1497,9 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn4;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn5;
         private DevExpress.XtraGrid.Columns.GridColumn gclRef_mo_id;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnAdd;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn6;
+        private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
     }
 }

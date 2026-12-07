@@ -12,6 +12,7 @@ using cf01.CLS;
 using System.Text.RegularExpressions;
 using System.Threading;
 using cf01.MM;
+using DevExpress.XtraEditors.Repository;
 
 namespace cf01.Forms
 {
@@ -25,6 +26,7 @@ namespace cf01.Forms
         int Coun = 100;
         int pausCnt = 20;
         private frmOrderHistory frmOrderHistory;
+        
 
         public frmOcImportS1()
         {
@@ -48,7 +50,17 @@ namespace cf01.Forms
         private void InitData()
         {
             //gcOcBom.DataSource = dtOcBomView;
-
+            RepositoryItemTextEdit txtEditGoods = new RepositoryItemTextEdit();
+            RepositoryItemTextEdit txtEditQty = new RepositoryItemTextEdit();
+            txtEditGoods.CharacterCasing = CharacterCasing.Upper;
+            // 最大长度18位
+            txtEditGoods.MaxLength = 18;
+            gvOcBom.Columns["goods_id"].ColumnEdit = txtEditGoods;
+            txtEditQty.Mask.EditMask = "[0-9]";
+            gvOcBom.Columns["qty"].ColumnEdit = txtEditGoods;
+            //gvOcDetails.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.MouseDownFocused;
+            //gvOcDetails.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.Click;
+            //gvOcBom.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.MouseDownFocused;
         }
         private void GetOcData(string select_flag)
         {
@@ -213,13 +225,51 @@ namespace cf01.Forms
 
                 string doc_id = dtOcDetails.Rows[rowIndex]["doc_id"].ToString().Trim();
                 string sequence_id = dtOcDetails.Rows[rowIndex]["sequence_id"].ToString().Trim();
+                //刪除舊的BOMrm_no
                 DataRow[] rows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
-
                 foreach (DataRow row in rows)
                 {
                     dtOcBom.Rows.Remove(row);
                 }
+                //重新加入新的BOM
                 FillOcBomRec(doc_id,sequence_id,frmOrderHistory.oc_id, frmOrderHistory.oc_seq, frmOrderHistory.oc_ver);
+                //如果本記錄有Mould的，重新配置打模的Bom
+                if (dtOcDetails.Rows[rowIndex]["rm_no"].ToString().Trim() != "")
+                {
+                    DataRow[] newRows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
+
+                    int nextRowIndex = rowIndex + 1;
+                    string next_sequence_id = dtOcDetails.Rows[nextRowIndex]["sequence_id"].ToString().Trim();
+                    
+                    //刪除舊的打模BOM
+                    rows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + next_sequence_id + "'");
+                    foreach (DataRow row in rows)
+                    {
+                        dtOcBom.Rows.Remove(row);
+                    }
+                    dtOcDetails.Rows[nextRowIndex]["goods_id"] = "F0-?????????";
+                    int seq = 1;
+                    foreach (DataRow row in newRows)
+                    {
+                        DataRow newRow = dtOcBom.NewRow();
+                        newRow["doc_id"] = doc_id;
+                        newRow["upper_sequence"] = next_sequence_id;
+                        newRow["sequence_id"] = seq.ToString().Trim();
+                        newRow["goods_id"] = "DM" + row["goods_id"].ToString().Substring(2, 12) + "NEP0";
+                        newRow["goods_name"] = "";
+                        newRow["do_color"] = "";
+                        newRow["qty"] = 1;
+                        if (row["primary_key"].ToString().Trim() == "1")
+                        {
+                            newRow["primary_key"] = "1";
+                            newRow["p_key"] = true;
+                        }
+                            
+                        dtOcBom.Rows.Add(newRow);
+                        seq++;
+                    }
+                }
+                ShowOcBom(doc_id, sequence_id);
             }
         }
 
@@ -229,10 +279,14 @@ namespace cf01.Forms
             if (dtOc1.Rows.Count > 0)
             {
                 int rowIndex = gvOcDetails.FocusedRowHandle;
-                DataRow drOc = dtOcDetails.Rows[rowIndex];
-                DataRow drOcOrg = dtOc1.Rows[0];
-                drOc["goods_id"] = drOcOrg["goods_id"];
-                drOc["goods_name"] = drOcOrg["goods_name"];
+                DataRow newRow = dtOcDetails.Rows[rowIndex];
+                DataRow drOrg = dtOc1.Rows[0];
+                newRow["ref_mo_id"] = drOrg["mo_id"].ToString().Trim();
+                newRow["goods_id"] = drOrg["goods_id"].ToString().Trim();
+                newRow["goods_name"] = drOrg["goods_name"].ToString().Trim();
+                newRow["unit_price"] = drOrg["unit_price"].ToString().Trim();
+                newRow["p_unit"] = drOrg["p_unit"].ToString().Trim();
+                newRow["curr"] = drOrg["m_id"].ToString().Trim();
             }
             
         }
@@ -252,6 +306,8 @@ namespace cf01.Forms
                 newRow["do_color"] = drOc["do_color"];
                 newRow["qty"] = drOc["dosage"];
                 newRow["primary_key"] = drOc["primary_key"];
+                if (newRow["primary_key"].ToString().Trim() == "1")
+                    newRow["p_key"] = true;
                 dtOcBom.Rows.Add(newRow);
             }
 
@@ -301,6 +357,23 @@ namespace cf01.Forms
                     e.Info.Appearance.BackColor = System.Drawing.Color.AntiqueWhite;
                     e.Info.DisplayText = (e.RowHandle + 1).ToString();// "G" + 
                 }
+            }
+        }
+
+        private void gvOcDetails_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
+        {
+
+        }
+
+        private void gvOcBom_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
+        {
+            string fname = e.Column.FieldName.ToString();
+            int rowIndex = gvOcDetails.FocusedRowHandle;
+            
+            if (fname == "goods_id")
+            {
+                dtOcDetails.Rows[rowIndex]["goods_id"] = "F0-??????????";
+
             }
         }
     }
