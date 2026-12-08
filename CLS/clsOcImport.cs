@@ -169,6 +169,16 @@ namespace cf01.CLS
             
             return Result;
         }
-
+        public static DataTable GetOcBom()
+        {
+            string strSql = "";
+            strSql += " Select a.doc_id,a.upper_sequence,a.sequence_id,a.goods_id,b.name As goods_name,b.do_color,a.qty,a.primary_key" +
+                " From so_oc_import_bom a " +
+                " Left Join geo_it_goods b On a.goods_id=b.id " +
+                " Where a.doc_id='' ";
+            DataTable dtBom = clsPublicOfCF01.GetDataTable(strSql);
+            dtBom.Columns.Add("p_key", typeof(bool));
+            return dtBom;
+        }
     }
 }

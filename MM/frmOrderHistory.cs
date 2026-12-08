@@ -16,7 +16,9 @@ namespace cf01.MM
     {
         private DataTable dtOc = new DataTable();
         private DataTable dtWip = new DataTable();
-
+        public string oc_id { get; set; }
+        public string oc_seq { get; set; }
+        public int oc_ver { get; set; }
         //private Int32 Coun = 100;
         //private Int32 progressBar_Cnt2 = 0;
         //private Int32 progressBar_all2 = 0;
@@ -24,10 +26,21 @@ namespace cf01.MM
         //Form form2;
         //创建BackgroundWorker的对象
         //BackgroundWorker bw = new BackgroundWorker();
-        public frmOrderHistory()
+        public frmOrderHistory(string cust_code,string cust_item,string cust_style,string size,string color)
         {
             InitializeComponent();
             //InitializeBackgroundWorker();
+            txtCust.Text = cust_code;
+            txtGoodsID.Text = cust_item;
+            txtCustStyle.Text = cust_style;
+            txtSize.Text = size;
+            txtColor.Text = color;
+            
+        }
+        // ////這個可以在另一個From中調用，賦值 如：frmOcImportS1中調用
+        public void SetQueryValue(string cust_code)
+        {
+            txtGoodsID.Text = cust_code;
         }
         //private void InitializeBackgroundWorker()
         //{
@@ -42,8 +55,8 @@ namespace cf01.MM
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-            int progressBar_Cnt2 = 0;
-            int Coun = 100;
+            //int progressBar_Cnt2 = 0;
+            //int Coun = 100;
             int slp = xtc1.SelectedTabPageIndex;
             //frmProcessBarWindows processBarWindows = new frmProcessBarWindows(0, Coun, "正在查詢數據，請稍候。。。");
             ////processBarWindows.Text = "正在查詢數據，請稍候。。。";
@@ -105,9 +118,9 @@ namespace cf01.MM
             recNumber = this.cmbBefRec.SelectedValue.ToString() == "99" ? "" : cmbBefRec.Text.Trim();
             DataTable dtOc1 = clsOrderHistory.LoadOcData(txtMoID.Text.Trim(), txtDateFrom.Text, txtDateTo.Text
                 , moGroup, txtSales.Text, txtGoodsID.Text, txtPo.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
-                , txtBrand.Text, txtSeason.Text
+                , txtCustStyle.Text, txtBrand.Text, txtSeason.Text
                 , txtMat.Text, txtPrdType.Text, txtArtCode.Text, txtSize.Text, txtColor.Text
-                ,part_flag, recNumber);
+                , part_flag, recNumber);
             LoadOcDataDetails("ZZZZZZZZZ");//填充各種控件
             return dtOc1;
         }
@@ -284,7 +297,7 @@ namespace cf01.MM
             recNumber = cmbBefRec.SelectedValue.ToString() == "99" ? "" : cmbBefRec.Text.Trim();
             DataTable dtOc = clsOrderHistory.LoadOcData(txtMoID.Text.Trim(), txtDateFrom.Text, txtDateTo.Text
                 , moGroup, txtSales.Text, txtGoodsID.Text, txtPo.Text, txtCustItem.Text, txtCustColor.Text, txtCust.Text
-                , txtBrand.Text, txtSeason.Text
+                , txtCustStyle.Text, txtBrand.Text, txtSeason.Text
                 , txtMat.Text, txtPrdType.Text, txtArtCode.Text, txtSize.Text, txtColor.Text
                 , part_flag, recNumber);
             dgvOc.DataSource = dtOc;
@@ -329,6 +342,31 @@ namespace cf01.MM
                 return;
             }
             frmCountGoodsCost.copyMode = 1;//改為複製模式
+            this.Close();
+        }
+
+        private void dgvOc_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
+        {
+            System.Drawing.Rectangle rectangle = new System.Drawing.Rectangle(e.RowBounds.Location.X,
+                e.RowBounds.Location.Y,
+                dgvOc.RowHeadersWidth - 4,
+                e.RowBounds.Height);
+
+            TextRenderer.DrawText(e.Graphics, (e.RowIndex + 1).ToString(),
+                dgvOc.RowHeadersDefaultCellStyle.Font,
+                rectangle,
+                dgvOc.RowHeadersDefaultCellStyle.ForeColor,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Right);
+        }
+
+        private void btnAddOc_Click(object sender, EventArgs e)
+        {
+            int i = dgvOc.CurrentRow.Index;
+            DataGridViewRow Row = dgvOc.Rows[i];
+            oc_id = Row.Cells["colOc_id"].Value.ToString();
+            oc_seq = Row.Cells["colOc_seq"].Value.ToString();
+            oc_ver = Convert.ToInt32(Row.Cells["colOc_ver"].Value);
+            this.DialogResult = DialogResult.OK;
             this.Close();
         }
     }

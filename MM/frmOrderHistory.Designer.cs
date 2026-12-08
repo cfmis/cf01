@@ -63,6 +63,10 @@
             this.lblCust = new DevExpress.XtraEditors.LabelControl();
             this.xtc1 = new DevExpress.XtraTab.XtraTabControl();
             this.xtp1 = new DevExpress.XtraTab.XtraTabPage();
+            this.dgvOc = new System.Windows.Forms.DataGridView();
+            this.panelControl2 = new DevExpress.XtraEditors.PanelControl();
+            this.btnAddOc = new DevExpress.XtraEditors.SimpleButton();
+            this.btnAddCost = new DevExpress.XtraEditors.SimpleButton();
             this.dgvOcDetails = new System.Windows.Forms.DataGridView();
             this.colSelectFlagOc = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.colMoIdOc = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -80,9 +84,6 @@
             this.dataGridViewTextBoxColumn19 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column20 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panelControl2 = new DevExpress.XtraEditors.PanelControl();
-            this.btnAddCost = new DevExpress.XtraEditors.SimpleButton();
-            this.dgvOc = new System.Windows.Forms.DataGridView();
             this.xtp2 = new DevExpress.XtraTab.XtraTabPage();
             this.dgvWip = new System.Windows.Forms.DataGridView();
             this.colWipMoID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -128,7 +129,9 @@
             this.Column22 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelControl4 = new DevExpress.XtraEditors.PanelControl();
             this.chkPart = new System.Windows.Forms.CheckBox();
+            this.txtCustStyle = new DevExpress.XtraEditors.TextEdit();
             this.txtCustColor = new DevExpress.XtraEditors.TextEdit();
+            this.labelControl8 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl7 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
@@ -164,8 +167,10 @@
             this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column18 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column19 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOc_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOc_ver = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOc_seq = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
@@ -185,10 +190,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.xtc1)).BeginInit();
             this.xtc1.SuspendLayout();
             this.xtp1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvOcDetails)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOc)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).BeginInit();
             this.panelControl2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvOc)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOcDetails)).BeginInit();
             this.xtp2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvWip)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).BeginInit();
@@ -198,6 +203,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvMatData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl4)).BeginInit();
             this.panelControl4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCustStyle.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCustColor.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtColor.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtSize.Properties)).BeginInit();
@@ -532,6 +538,79 @@
             this.xtp1.Size = new System.Drawing.Size(1350, 715);
             this.xtp1.Text = "訂單記錄";
             // 
+            // dgvOc
+            // 
+            this.dgvOc.AllowUserToAddRows = false;
+            this.dgvOc.ColumnHeadersHeight = 25;
+            this.dgvOc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvOc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colMoID,
+            this.colProductId,
+            this.colProductName,
+            this.Column23,
+            this.Column24,
+            this.Column25,
+            this.Column6,
+            this.Column1,
+            this.Column13,
+            this.colProdQty,
+            this.Column3,
+            this.Column2,
+            this.Column14,
+            this.dataGridViewTextBoxColumn35,
+            this.Column16,
+            this.colProductCosting,
+            this.Column5,
+            this.Column7,
+            this.colDoColor,
+            this.Column4,
+            this.Column9,
+            this.Column10,
+            this.Column11,
+            this.Column12,
+            this.Column19,
+            this.colOc_id,
+            this.colOc_ver,
+            this.colOc_seq});
+            this.dgvOc.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvOc.Location = new System.Drawing.Point(0, 0);
+            this.dgvOc.Name = "dgvOc";
+            this.dgvOc.RowHeadersWidth = 30;
+            this.dgvOc.RowTemplate.Height = 24;
+            this.dgvOc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
+            this.dgvOc.Size = new System.Drawing.Size(1350, 505);
+            this.dgvOc.TabIndex = 1;
+            this.dgvOc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOc_CellClick);
+            this.dgvOc.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvOc_RowPostPaint);
+            // 
+            // panelControl2
+            // 
+            this.panelControl2.Controls.Add(this.btnAddOc);
+            this.panelControl2.Controls.Add(this.btnAddCost);
+            this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelControl2.Location = new System.Drawing.Point(0, 505);
+            this.panelControl2.Name = "panelControl2";
+            this.panelControl2.Size = new System.Drawing.Size(1350, 48);
+            this.panelControl2.TabIndex = 2;
+            // 
+            // btnAddOc
+            // 
+            this.btnAddOc.Location = new System.Drawing.Point(139, 6);
+            this.btnAddOc.Name = "btnAddOc";
+            this.btnAddOc.Size = new System.Drawing.Size(122, 32);
+            this.btnAddOc.TabIndex = 1;
+            this.btnAddOc.Text = "加到OC";
+            this.btnAddOc.Click += new System.EventHandler(this.btnAddOc_Click);
+            // 
+            // btnAddCost
+            // 
+            this.btnAddCost.Location = new System.Drawing.Point(11, 4);
+            this.btnAddCost.Name = "btnAddCost";
+            this.btnAddCost.Size = new System.Drawing.Size(122, 32);
+            this.btnAddCost.TabIndex = 1;
+            this.btnAddCost.Text = "加到報價";
+            this.btnAddCost.Click += new System.EventHandler(this.btnAddCost_Click);
+            // 
             // dgvOcDetails
             // 
             this.dgvOcDetails.AllowUserToAddRows = false;
@@ -673,66 +752,6 @@
             this.Column20.HeaderText = "成品描述";
             this.Column20.Name = "Column20";
             this.Column20.Width = 200;
-            // 
-            // panelControl2
-            // 
-            this.panelControl2.Controls.Add(this.btnAddCost);
-            this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControl2.Location = new System.Drawing.Point(0, 505);
-            this.panelControl2.Name = "panelControl2";
-            this.panelControl2.Size = new System.Drawing.Size(1350, 48);
-            this.panelControl2.TabIndex = 2;
-            // 
-            // btnAddCost
-            // 
-            this.btnAddCost.Location = new System.Drawing.Point(11, 4);
-            this.btnAddCost.Name = "btnAddCost";
-            this.btnAddCost.Size = new System.Drawing.Size(122, 32);
-            this.btnAddCost.TabIndex = 1;
-            this.btnAddCost.Text = "加到報價";
-            this.btnAddCost.Click += new System.EventHandler(this.btnAddCost_Click);
-            // 
-            // dgvOc
-            // 
-            this.dgvOc.AllowUserToAddRows = false;
-            this.dgvOc.ColumnHeadersHeight = 25;
-            this.dgvOc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.dgvOc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colMoID,
-            this.colProductId,
-            this.colProductName,
-            this.Column23,
-            this.Column24,
-            this.Column25,
-            this.Column6,
-            this.Column1,
-            this.Column13,
-            this.colProdQty,
-            this.Column3,
-            this.Column2,
-            this.Column14,
-            this.dataGridViewTextBoxColumn35,
-            this.Column16,
-            this.colProductCosting,
-            this.Column5,
-            this.Column7,
-            this.colDoColor,
-            this.Column4,
-            this.Column9,
-            this.Column10,
-            this.Column11,
-            this.Column12,
-            this.Column18,
-            this.Column19});
-            this.dgvOc.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvOc.Location = new System.Drawing.Point(0, 0);
-            this.dgvOc.Name = "dgvOc";
-            this.dgvOc.RowHeadersWidth = 30;
-            this.dgvOc.RowTemplate.Height = 24;
-            this.dgvOc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgvOc.Size = new System.Drawing.Size(1350, 505);
-            this.dgvOc.TabIndex = 1;
-            this.dgvOc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOc_CellClick);
             // 
             // xtp2
             // 
@@ -1095,8 +1114,10 @@
             this.panelControl4.Controls.Add(this.chkPart);
             this.panelControl4.Controls.Add(this.btnSearch);
             this.panelControl4.Controls.Add(this.txtPo);
+            this.panelControl4.Controls.Add(this.txtCustStyle);
             this.panelControl4.Controls.Add(this.txtCustColor);
             this.panelControl4.Controls.Add(this.txtCustItem);
+            this.panelControl4.Controls.Add(this.labelControl8);
             this.panelControl4.Controls.Add(this.txtGoodsID);
             this.panelControl4.Controls.Add(this.labelControl1);
             this.panelControl4.Controls.Add(this.lblCust);
@@ -1134,6 +1155,15 @@
             this.chkPart.Text = "包含配件";
             this.chkPart.UseVisualStyleBackColor = true;
             // 
+            // txtCustStyle
+            // 
+            this.txtCustStyle.Location = new System.Drawing.Point(496, 6);
+            this.txtCustStyle.Name = "txtCustStyle";
+            this.txtCustStyle.Properties.Appearance.BackColor = System.Drawing.Color.White;
+            this.txtCustStyle.Properties.Appearance.Options.UseBackColor = true;
+            this.txtCustStyle.Size = new System.Drawing.Size(126, 20);
+            this.txtCustStyle.TabIndex = 1;
+            // 
             // txtCustColor
             // 
             this.txtCustColor.Location = new System.Drawing.Point(92, 53);
@@ -1142,6 +1172,14 @@
             this.txtCustColor.Properties.Appearance.Options.UseBackColor = true;
             this.txtCustColor.Size = new System.Drawing.Size(338, 20);
             this.txtCustColor.TabIndex = 1;
+            // 
+            // labelControl8
+            // 
+            this.labelControl8.Location = new System.Drawing.Point(438, 6);
+            this.labelControl8.Name = "labelControl8";
+            this.labelControl8.Size = new System.Drawing.Size(52, 14);
+            this.labelControl8.TabIndex = 0;
+            this.labelControl8.Text = "客人款號:";
             // 
             // labelControl1
             // 
@@ -1396,19 +1434,31 @@
             this.Column12.HeaderText = "季度";
             this.Column12.Name = "Column12";
             // 
-            // Column18
-            // 
-            this.Column18.DataPropertyName = "sequence_id";
-            this.Column18.HeaderText = "序號";
-            this.Column18.Name = "Column18";
-            this.Column18.Width = 80;
-            // 
             // Column19
             // 
             this.Column19.DataPropertyName = "MFlag";
             this.Column19.HeaderText = "標識";
             this.Column19.Name = "Column19";
             this.Column19.Width = 80;
+            // 
+            // colOc_id
+            // 
+            this.colOc_id.DataPropertyName = "oc_id";
+            this.colOc_id.HeaderText = "OC編號";
+            this.colOc_id.Name = "colOc_id";
+            // 
+            // colOc_ver
+            // 
+            this.colOc_ver.DataPropertyName = "oc_ver";
+            this.colOc_ver.HeaderText = "OC版本";
+            this.colOc_ver.Name = "colOc_ver";
+            // 
+            // colOc_seq
+            // 
+            this.colOc_seq.DataPropertyName = "oc_seq";
+            this.colOc_seq.HeaderText = "序號";
+            this.colOc_seq.Name = "colOc_seq";
+            this.colOc_seq.Width = 80;
             // 
             // frmOrderHistory
             // 
@@ -1444,10 +1494,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.xtc1)).EndInit();
             this.xtc1.ResumeLayout(false);
             this.xtp1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvOcDetails)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOc)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl2)).EndInit();
             this.panelControl2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvOc)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOcDetails)).EndInit();
             this.xtp2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvWip)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).EndInit();
@@ -1458,6 +1508,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.panelControl4)).EndInit();
             this.panelControl4.ResumeLayout(false);
             this.panelControl4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCustStyle.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCustColor.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtColor.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtSize.Properties)).EndInit();
@@ -1581,6 +1632,9 @@
         private DevExpress.XtraEditors.TextEdit txtPrdType;
         private DevExpress.XtraEditors.TextEdit txtMat;
         private System.Windows.Forms.CheckBox chkPart;
+        private DevExpress.XtraEditors.TextEdit txtCustStyle;
+        private DevExpress.XtraEditors.LabelControl labelControl8;
+        private DevExpress.XtraEditors.SimpleButton btnAddOc;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMoID;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductId;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductName;
@@ -1605,7 +1659,9 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column12;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column18;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column19;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOc_id;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOc_ver;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOc_seq;
     }
 }

@@ -39,6 +39,8 @@
             this.lblNextWp = new System.Windows.Forms.Label();
             this.mkCmpDat1 = new DevExpress.XtraEditors.TextEdit();
             this.txtPrd_item2 = new DevExpress.XtraEditors.TextEdit();
+            this.chkSimplePlan = new System.Windows.Forms.CheckBox();
+            this.lblShowMsg = new DevExpress.XtraEditors.LabelControl();
             this.lblPrd_item = new System.Windows.Forms.Label();
             this.txtMo2 = new DevExpress.XtraEditors.TextEdit();
             this.label7 = new System.Windows.Forms.Label();
@@ -55,9 +57,8 @@
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.rdbNoPrint = new System.Windows.Forms.RadioButton();
             this.rdbIsPrint = new System.Windows.Forms.RadioButton();
+            this.rdbToHK = new System.Windows.Forms.RadioButton();
             this.rdbAllPrint = new System.Windows.Forms.RadioButton();
-            this.lblShowMsg = new DevExpress.XtraEditors.LabelControl();
-            this.chkSimplePlan = new System.Windows.Forms.CheckBox();
             this.label6 = new System.Windows.Forms.Label();
             this.mkPlanDat2 = new DevExpress.XtraEditors.TextEdit();
             this.label2 = new System.Windows.Forms.Label();
@@ -92,6 +93,7 @@
             this.gclSelectFlag = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn18 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -128,8 +130,6 @@
             this.repositoryItemTextEdit11 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.panel3 = new System.Windows.Forms.Panel();
             this.prgStatus = new System.Windows.Forms.ProgressBar();
-            this.rdbToHK = new System.Windows.Forms.RadioButton();
-            this.gridColumn18 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.panel1.SuspendLayout();
             this.palPrintNextDepCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.mkCmpDat1.Properties)).BeginInit();
@@ -202,7 +202,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 38);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1227, 129);
+            this.panel1.Size = new System.Drawing.Size(1439, 129);
             this.panel1.TabIndex = 2;
             // 
             // palPrintNextDepCard
@@ -259,6 +259,28 @@
             this.txtPrd_item2.Properties.MaxLength = 18;
             this.txtPrd_item2.Size = new System.Drawing.Size(164, 20);
             this.txtPrd_item2.TabIndex = 8;
+            // 
+            // chkSimplePlan
+            // 
+            this.chkSimplePlan.AutoSize = true;
+            this.chkSimplePlan.ForeColor = System.Drawing.Color.Red;
+            this.chkSimplePlan.Location = new System.Drawing.Point(772, 95);
+            this.chkSimplePlan.Name = "chkSimplePlan";
+            this.chkSimplePlan.Size = new System.Drawing.Size(370, 16);
+            this.chkSimplePlan.TabIndex = 15;
+            this.chkSimplePlan.Text = "只顯示簡易計劃(完成數大於訂單數、Y單、交702部門，都不顯示)";
+            this.chkSimplePlan.UseVisualStyleBackColor = true;
+            this.chkSimplePlan.Visible = false;
+            // 
+            // lblShowMsg
+            // 
+            this.lblShowMsg.Appearance.ForeColor = System.Drawing.Color.Red;
+            this.lblShowMsg.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblShowMsg.Location = new System.Drawing.Point(384, 91);
+            this.lblShowMsg.Name = "lblShowMsg";
+            this.lblShowMsg.Size = new System.Drawing.Size(394, 14);
+            this.lblShowMsg.TabIndex = 1;
+            this.lblShowMsg.Text = "注：生成排期表後，若物料編號、收貨部門、數量改變時,會重新顯示。";
             // 
             // lblPrd_item
             // 
@@ -422,6 +444,16 @@
             this.rdbIsPrint.Text = "只顯示已列印";
             this.rdbIsPrint.UseVisualStyleBackColor = true;
             // 
+            // rdbToHK
+            // 
+            this.rdbToHK.AutoSize = true;
+            this.rdbToHK.Location = new System.Drawing.Point(205, 3);
+            this.rdbToHK.Name = "rdbToHK";
+            this.rdbToHK.Size = new System.Drawing.Size(159, 16);
+            this.rdbToHK.TabIndex = 0;
+            this.rdbToHK.Text = "不顯示已回港、Y單、N單";
+            this.rdbToHK.UseVisualStyleBackColor = true;
+            // 
             // rdbAllPrint
             // 
             this.rdbAllPrint.AutoSize = true;
@@ -431,28 +463,6 @@
             this.rdbAllPrint.TabIndex = 0;
             this.rdbAllPrint.Text = "不管";
             this.rdbAllPrint.UseVisualStyleBackColor = true;
-            // 
-            // lblShowMsg
-            // 
-            this.lblShowMsg.Appearance.ForeColor = System.Drawing.Color.Red;
-            this.lblShowMsg.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblShowMsg.Location = new System.Drawing.Point(384, 91);
-            this.lblShowMsg.Name = "lblShowMsg";
-            this.lblShowMsg.Size = new System.Drawing.Size(394, 14);
-            this.lblShowMsg.TabIndex = 1;
-            this.lblShowMsg.Text = "注：生成排期表後，若物料編號、收貨部門、數量改變時,會重新顯示。";
-            // 
-            // chkSimplePlan
-            // 
-            this.chkSimplePlan.AutoSize = true;
-            this.chkSimplePlan.ForeColor = System.Drawing.Color.Red;
-            this.chkSimplePlan.Location = new System.Drawing.Point(772, 95);
-            this.chkSimplePlan.Name = "chkSimplePlan";
-            this.chkSimplePlan.Size = new System.Drawing.Size(370, 16);
-            this.chkSimplePlan.TabIndex = 15;
-            this.chkSimplePlan.Text = "只顯示簡易計劃(完成數大於訂單數、Y單、交702部門，都不顯示)";
-            this.chkSimplePlan.UseVisualStyleBackColor = true;
-            this.chkSimplePlan.Visible = false;
             // 
             // label6
             // 
@@ -577,7 +587,7 @@
             this.toolStripSeparator8});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(1227, 38);
+            this.toolStrip1.Size = new System.Drawing.Size(1439, 38);
             this.toolStrip1.TabIndex = 1;
             this.toolStrip1.Text = "toolStrip1";
             // 
@@ -759,7 +769,7 @@
             this.luePrdGroup,
             this.repositoryItemTextEdit11,
             this.repositoryItemCheckEdit1});
-            this.gcPlanDetails.Size = new System.Drawing.Size(1227, 464);
+            this.gcPlanDetails.Size = new System.Drawing.Size(1439, 464);
             this.gcPlanDetails.TabIndex = 38;
             this.gcPlanDetails.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvPlanDetails});
@@ -826,6 +836,14 @@
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
             this.gridColumn1.VisibleIndex = 1;
+            // 
+            // gridColumn18
+            // 
+            this.gridColumn18.Caption = "訂單日期";
+            this.gridColumn18.FieldName = "order_date";
+            this.gridColumn18.Name = "gridColumn18";
+            this.gridColumn18.Visible = true;
+            this.gridColumn18.VisibleIndex = 2;
             // 
             // gridColumn2
             // 
@@ -1119,7 +1137,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel3.Location = new System.Drawing.Point(0, 631);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1227, 36);
+            this.panel3.Size = new System.Drawing.Size(1439, 36);
             this.panel3.TabIndex = 39;
             // 
             // prgStatus
@@ -1129,29 +1147,11 @@
             this.prgStatus.Size = new System.Drawing.Size(189, 23);
             this.prgStatus.TabIndex = 29;
             // 
-            // rdbToHK
-            // 
-            this.rdbToHK.AutoSize = true;
-            this.rdbToHK.Location = new System.Drawing.Point(205, 3);
-            this.rdbToHK.Name = "rdbToHK";
-            this.rdbToHK.Size = new System.Drawing.Size(159, 16);
-            this.rdbToHK.TabIndex = 0;
-            this.rdbToHK.Text = "不顯示已回港、Y單、N單";
-            this.rdbToHK.UseVisualStyleBackColor = true;
-            // 
-            // gridColumn18
-            // 
-            this.gridColumn18.Caption = "訂單日期";
-            this.gridColumn18.FieldName = "order_date";
-            this.gridColumn18.Name = "gridColumn18";
-            this.gridColumn18.Visible = true;
-            this.gridColumn18.VisibleIndex = 2;
-            // 
             // frmPlanWithPrintCard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1227, 667);
+            this.ClientSize = new System.Drawing.Size(1439, 667);
             this.Controls.Add(this.chkSelectAll);
             this.Controls.Add(this.gcPlanDetails);
             this.Controls.Add(this.panel3);
