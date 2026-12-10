@@ -68,9 +68,7 @@
             this.xrLine51 = new DevExpress.XtraReports.UI.XRLine();
             this.xrLine50 = new DevExpress.XtraReports.UI.XRLine();
             this.xrLine49 = new DevExpress.XtraReports.UI.XRLine();
-            this.xrPanel4 = new DevExpress.XtraReports.UI.XRPanel();
             this.xrLabel81 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel80 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel34 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrPanel2 = new DevExpress.XtraReports.UI.XRPanel();
             this.xrLabel66 = new DevExpress.XtraReports.UI.XRLabel();
@@ -80,7 +78,6 @@
             this.xrLabel65 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel78 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLine45 = new DevExpress.XtraReports.UI.XRLine();
-            this.xrLine23 = new DevExpress.XtraReports.UI.XRLine();
             this.xrLabel27 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLine20 = new DevExpress.XtraReports.UI.XRLine();
             this.xrLabel77 = new DevExpress.XtraReports.UI.XRLabel();
@@ -354,7 +351,7 @@
             // 
             this.xrLabel10.CanGrow = false;
             this.xrLabel10.Dpi = 254F;
-            this.xrLabel10.Font = new System.Drawing.Font("Arial", 9F);
+            this.xrLabel10.Font = new System.Drawing.Font("Arial", 8F);
             this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(932.7126F, 100.632F);
             this.xrLabel10.Name = "xrLabel10";
             this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
@@ -652,8 +649,6 @@
             this.xrLine51,
             this.xrLine50,
             this.xrLine49,
-            this.xrPanel4,
-            this.xrLabel80,
             this.xrLabel34,
             this.xrPanel2,
             this.xrPictureBox1,
@@ -662,7 +657,6 @@
             this.xrLabel65,
             this.xrLabel78,
             this.xrLine45,
-            this.xrLine23,
             this.xrLabel27,
             this.xrLine20,
             this.xrLabel77,
@@ -742,7 +736,8 @@
             this.xrLabel14,
             this.xrLabel13,
             this.xrLabel67,
-            this.txtCust_name});
+            this.txtCust_name,
+            this.xrLabel81});
             this.GroupHeader1.Dpi = 254F;
             this.GroupHeader1.HeightF = 1032.529F;
             this.GroupHeader1.Name = "GroupHeader1";
@@ -799,44 +794,21 @@
             this.xrLine49.Name = "xrLine49";
             this.xrLine49.SizeF = new System.Drawing.SizeF(1089.666F, 5F);
             // 
-            // xrPanel4
-            // 
-            this.xrPanel4.CanGrow = false;
-            this.xrPanel4.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.xrLabel81});
-            this.xrPanel4.Dpi = 254F;
-            this.xrPanel4.LocationFloat = new DevExpress.Utils.PointFloat(106.2082F, 296.4859F);
-            this.xrPanel4.Name = "xrPanel4";
-            this.xrPanel4.SizeF = new System.Drawing.SizeF(1027.646F, 63.79807F);
-            // 
             // xrLabel81
             // 
             this.xrLabel81.CanShrink = true;
             this.xrLabel81.Dpi = 254F;
             this.xrLabel81.Font = new System.Drawing.Font("Arial", 7F);
-            this.xrLabel81.LocationFloat = new DevExpress.Utils.PointFloat(2.31395F, 1.413391F);
+            this.xrLabel81.LocationFloat = new DevExpress.Utils.PointFloat(1001.452F, 298.1942F);
             this.xrLabel81.Multiline = true;
             this.xrLabel81.Name = "xrLabel81";
             this.xrLabel81.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrLabel81.SizeF = new System.Drawing.SizeF(1021.978F, 60.96671F);
+            this.xrLabel81.SizeF = new System.Drawing.SizeF(115.9224F, 20.43478F);
             this.xrLabel81.StylePriority.UseFont = false;
             this.xrLabel81.StylePriority.UseTextAlignment = false;
             this.xrLabel81.Text = "[mo_list]";
             this.xrLabel81.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            // 
-            // xrLabel80
-            // 
-            this.xrLabel80.Dpi = 254F;
-            this.xrLabel80.Font = new System.Drawing.Font("Arial", 7F);
-            this.xrLabel80.LocationFloat = new DevExpress.Utils.PointFloat(35.41608F, 298.4842F);
-            this.xrLabel80.Multiline = true;
-            this.xrLabel80.Name = "xrLabel80";
-            this.xrLabel80.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrLabel80.SizeF = new System.Drawing.SizeF(73.97752F, 59.79974F);
-            this.xrLabel80.StylePriority.UseFont = false;
-            this.xrLabel80.StylePriority.UseTextAlignment = false;
-            this.xrLabel80.Text = "全套分單:";
-            this.xrLabel80.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            this.xrLabel81.Visible = false;
             // 
             // xrLabel34
             // 
@@ -948,26 +920,19 @@
             this.xrLine45.Name = "xrLine45";
             this.xrLine45.SizeF = new System.Drawing.SizeF(1089.17F, 5F);
             // 
-            // xrLine23
-            // 
-            this.xrLine23.Dpi = 254F;
-            this.xrLine23.LocationFloat = new DevExpress.Utils.PointFloat(36.99997F, 293.1942F);
-            this.xrLine23.Name = "xrLine23";
-            this.xrLine23.SizeF = new System.Drawing.SizeF(1089.92F, 5F);
-            // 
             // xrLabel27
             // 
             this.xrLabel27.Dpi = 254F;
             this.xrLabel27.Font = new System.Drawing.Font("Arial", 8.5F);
-            this.xrLabel27.LocationFloat = new DevExpress.Utils.PointFloat(36.41609F, 141.8575F);
+            this.xrLabel27.LocationFloat = new DevExpress.Utils.PointFloat(36.41609F, 143.8575F);
             this.xrLabel27.Multiline = true;
             this.xrLabel27.Name = "xrLabel27";
             this.xrLabel27.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrLabel27.SizeF = new System.Drawing.SizeF(42.91683F, 151.3368F);
+            this.xrLabel27.SizeF = new System.Drawing.SizeF(42.91683F, 204.3284F);
             this.xrLabel27.StylePriority.UseFont = false;
             this.xrLabel27.StylePriority.UseTextAlignment = false;
             this.xrLabel27.Text = "配件分單";
-            this.xrLabel27.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            this.xrLabel27.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // xrLine20
             // 
@@ -1632,19 +1597,19 @@
             this.xrPanel1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
             this.txtMerge_mo});
             this.xrPanel1.Dpi = 254F;
-            this.xrPanel1.LocationFloat = new DevExpress.Utils.PointFloat(81.54166F, 140.4858F);
+            this.xrPanel1.LocationFloat = new DevExpress.Utils.PointFloat(79.54167F, 140.4858F);
             this.xrPanel1.Name = "xrPanel1";
-            this.xrPanel1.SizeF = new System.Drawing.SizeF(1052.313F, 152.7084F);
+            this.xrPanel1.SizeF = new System.Drawing.SizeF(1055.313F, 217.7001F);
             // 
             // txtMerge_mo
             // 
             this.txtMerge_mo.Dpi = 254F;
             this.txtMerge_mo.Font = new System.Drawing.Font("Arial", 7F);
-            this.txtMerge_mo.LocationFloat = new DevExpress.Utils.PointFloat(0.520813F, 1.371674F);
+            this.txtMerge_mo.LocationFloat = new DevExpress.Utils.PointFloat(2.520805F, 1.371674F);
             this.txtMerge_mo.Multiline = true;
             this.txtMerge_mo.Name = "txtMerge_mo";
             this.txtMerge_mo.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.txtMerge_mo.SizeF = new System.Drawing.SizeF(1048.437F, 147.3368F);
+            this.txtMerge_mo.SizeF = new System.Drawing.SizeF(1049.437F, 214.3284F);
             this.txtMerge_mo.StylePriority.UseFont = false;
             this.txtMerge_mo.StylePriority.UseTextAlignment = false;
             this.txtMerge_mo.Text = "[merge_mo]";
@@ -3638,7 +3603,6 @@
         private DevExpress.XtraReports.UI.XRLine xrLine20;
         private DevExpress.XtraReports.UI.XRLabel xrLabel27;
         private DevExpress.XtraReports.UI.XRLabel xrLabel25;
-        private DevExpress.XtraReports.UI.XRLine xrLine23;
         private DevExpress.XtraReports.UI.XRLine xrLine45;
         private DevExpress.XtraReports.UI.XRLabel lblPrimary;
         private DevExpress.XtraReports.UI.XRLine xrLine46;
@@ -3650,8 +3614,6 @@
         private DevExpress.XtraReports.UI.XRLabel lblShippmark;
         private DevExpress.XtraReports.UI.XRLabel xrLabel79;
         private DevExpress.XtraReports.UI.XRLabel xrLabel81;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel80;
-        private DevExpress.XtraReports.UI.XRPanel xrPanel4;
         private DevExpress.XtraReports.UI.XRLine xrLine49;
         private DevExpress.XtraReports.UI.XRLine xrLine51;
         private DevExpress.XtraReports.UI.XRLine xrLine50;
