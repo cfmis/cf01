@@ -64,6 +64,34 @@
             this.xtc1 = new DevExpress.XtraTab.XtraTabControl();
             this.xtp1 = new DevExpress.XtraTab.XtraTabPage();
             this.dgvOc = new System.Windows.Forms.DataGridView();
+            this.colMoID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colProductId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column23 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column24 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column25 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colProdQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column14 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn35 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column16 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colProductCosting = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDoColor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column19 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOc_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOc_ver = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOc_seq = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelControl2 = new DevExpress.XtraEditors.PanelControl();
             this.btnAddOc = new DevExpress.XtraEditors.SimpleButton();
             this.btnAddCost = new DevExpress.XtraEditors.SimpleButton();
@@ -143,34 +171,6 @@
             this.txtArtCode = new DevExpress.XtraEditors.TextEdit();
             this.txtPrdType = new DevExpress.XtraEditors.TextEdit();
             this.txtMat = new DevExpress.XtraEditors.TextEdit();
-            this.colMoID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colProductId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column23 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column24 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column25 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colProdQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column14 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn35 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column16 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colProductCosting = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDoColor = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column19 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOc_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOc_ver = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOc_seq = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
@@ -392,6 +392,7 @@
             this.txtDateFrom.Properties.Mask.EditMask = "yyyy/MM/dd";
             this.txtDateFrom.Size = new System.Drawing.Size(126, 20);
             this.txtDateFrom.TabIndex = 1;
+            this.txtDateFrom.Leave += new System.EventHandler(this.txtDateFrom_Leave);
             // 
             // txtMoID
             // 
@@ -582,6 +583,197 @@
             this.dgvOc.TabIndex = 1;
             this.dgvOc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOc_CellClick);
             this.dgvOc.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgvOc_RowPostPaint);
+            // 
+            // colMoID
+            // 
+            this.colMoID.DataPropertyName = "mo_id";
+            this.colMoID.HeaderText = "制單編號";
+            this.colMoID.Name = "colMoID";
+            this.colMoID.Width = 90;
+            // 
+            // colProductId
+            // 
+            this.colProductId.DataPropertyName = "goods_id";
+            this.colProductId.HeaderText = "產品編號";
+            this.colProductId.Name = "colProductId";
+            this.colProductId.Width = 120;
+            // 
+            // colProductName
+            // 
+            this.colProductName.DataPropertyName = "goods_name";
+            this.colProductName.HeaderText = "產品描述";
+            this.colProductName.Name = "colProductName";
+            this.colProductName.Width = 360;
+            // 
+            // Column23
+            // 
+            this.Column23.DataPropertyName = "goods_part";
+            this.Column23.HeaderText = "配件編號";
+            this.Column23.Name = "Column23";
+            this.Column23.Width = 160;
+            // 
+            // Column24
+            // 
+            this.Column24.DataPropertyName = "goods_part_name";
+            this.Column24.HeaderText = "配件描述";
+            this.Column24.Name = "Column24";
+            this.Column24.Width = 260;
+            // 
+            // Column25
+            // 
+            this.Column25.DataPropertyName = "goods_part_color";
+            this.Column25.HeaderText = "顏色做法";
+            this.Column25.Name = "Column25";
+            this.Column25.Width = 160;
+            // 
+            // Column6
+            // 
+            this.Column6.DataPropertyName = "primary_key";
+            this.Column6.HeaderText = "主件";
+            this.Column6.Name = "Column6";
+            this.Column6.Width = 40;
+            // 
+            // Column1
+            // 
+            this.Column1.DataPropertyName = "order_date";
+            this.Column1.HeaderText = "訂單日期";
+            this.Column1.Name = "Column1";
+            this.Column1.Width = 90;
+            // 
+            // Column13
+            // 
+            this.Column13.DataPropertyName = "order_qty";
+            this.Column13.HeaderText = "訂單數量";
+            this.Column13.Name = "Column13";
+            this.Column13.Width = 80;
+            // 
+            // colProdQty
+            // 
+            this.colProdQty.DataPropertyName = "goods_unit";
+            this.colProdQty.HeaderText = "數量單位";
+            this.colProdQty.Name = "colProdQty";
+            this.colProdQty.Width = 70;
+            // 
+            // Column3
+            // 
+            this.Column3.DataPropertyName = "unit_price";
+            this.Column3.HeaderText = "單價";
+            this.Column3.Name = "Column3";
+            this.Column3.Width = 80;
+            // 
+            // Column2
+            // 
+            this.Column2.DataPropertyName = "p_unit";
+            this.Column2.HeaderText = "單價單位";
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 80;
+            // 
+            // Column14
+            // 
+            this.Column14.DataPropertyName = "m_id";
+            this.Column14.HeaderText = "貨幣代號";
+            this.Column14.Name = "Column14";
+            // 
+            // dataGridViewTextBoxColumn35
+            // 
+            this.dataGridViewTextBoxColumn35.DataPropertyName = "it_customer";
+            this.dataGridViewTextBoxColumn35.HeaderText = "客戶編號";
+            this.dataGridViewTextBoxColumn35.Name = "dataGridViewTextBoxColumn35";
+            this.dataGridViewTextBoxColumn35.Width = 80;
+            // 
+            // Column16
+            // 
+            this.Column16.DataPropertyName = "cust_cname";
+            this.Column16.HeaderText = "客戶描述";
+            this.Column16.Name = "Column16";
+            this.Column16.Width = 180;
+            // 
+            // colProductCosting
+            // 
+            this.colProductCosting.DataPropertyName = "contract_id";
+            this.colProductCosting.HeaderText = "客戶PO";
+            this.colProductCosting.Name = "colProductCosting";
+            this.colProductCosting.Width = 80;
+            // 
+            // Column5
+            // 
+            this.Column5.DataPropertyName = "brand_id";
+            this.Column5.HeaderText = "牌子編號";
+            this.Column5.Name = "Column5";
+            this.Column5.Width = 65;
+            // 
+            // Column7
+            // 
+            this.Column7.DataPropertyName = "add_remark";
+            this.Column7.HeaderText = "OC備註";
+            this.Column7.Name = "Column7";
+            this.Column7.Width = 65;
+            // 
+            // colDoColor
+            // 
+            this.colDoColor.DataPropertyName = "plate_remark";
+            this.colDoColor.HeaderText = "電鍍/噴油備註";
+            this.colDoColor.Name = "colDoColor";
+            this.colDoColor.Width = 160;
+            // 
+            // Column4
+            // 
+            this.Column4.DataPropertyName = "customer_goods";
+            this.Column4.HeaderText = "客戶產品編號";
+            this.Column4.Name = "Column4";
+            this.Column4.Width = 120;
+            // 
+            // Column9
+            // 
+            this.Column9.DataPropertyName = "customer_color_id";
+            this.Column9.HeaderText = "客戶顏色編號";
+            this.Column9.Name = "Column9";
+            this.Column9.Width = 120;
+            // 
+            // Column10
+            // 
+            this.Column10.DataPropertyName = "seller_id";
+            this.Column10.HeaderText = "營業員";
+            this.Column10.Name = "Column10";
+            this.Column10.Width = 60;
+            // 
+            // Column11
+            // 
+            this.Column11.DataPropertyName = "arrive_date";
+            this.Column11.HeaderText = "交貨日期";
+            this.Column11.Name = "Column11";
+            // 
+            // Column12
+            // 
+            this.Column12.DataPropertyName = "season";
+            this.Column12.HeaderText = "季度";
+            this.Column12.Name = "Column12";
+            // 
+            // Column19
+            // 
+            this.Column19.DataPropertyName = "MFlag";
+            this.Column19.HeaderText = "標識";
+            this.Column19.Name = "Column19";
+            this.Column19.Width = 80;
+            // 
+            // colOc_id
+            // 
+            this.colOc_id.DataPropertyName = "oc_id";
+            this.colOc_id.HeaderText = "OC編號";
+            this.colOc_id.Name = "colOc_id";
+            // 
+            // colOc_ver
+            // 
+            this.colOc_ver.DataPropertyName = "oc_ver";
+            this.colOc_ver.HeaderText = "OC版本";
+            this.colOc_ver.Name = "colOc_ver";
+            // 
+            // colOc_seq
+            // 
+            this.colOc_seq.DataPropertyName = "oc_seq";
+            this.colOc_seq.HeaderText = "序號";
+            this.colOc_seq.Name = "colOc_seq";
+            this.colOc_seq.Width = 80;
             // 
             // panelControl2
             // 
@@ -1268,197 +1460,6 @@
             this.txtMat.Properties.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtMat.Size = new System.Drawing.Size(66, 20);
             this.txtMat.TabIndex = 11;
-            // 
-            // colMoID
-            // 
-            this.colMoID.DataPropertyName = "mo_id";
-            this.colMoID.HeaderText = "制單編號";
-            this.colMoID.Name = "colMoID";
-            this.colMoID.Width = 90;
-            // 
-            // colProductId
-            // 
-            this.colProductId.DataPropertyName = "goods_id";
-            this.colProductId.HeaderText = "產品編號";
-            this.colProductId.Name = "colProductId";
-            this.colProductId.Width = 120;
-            // 
-            // colProductName
-            // 
-            this.colProductName.DataPropertyName = "goods_name";
-            this.colProductName.HeaderText = "產品描述";
-            this.colProductName.Name = "colProductName";
-            this.colProductName.Width = 360;
-            // 
-            // Column23
-            // 
-            this.Column23.DataPropertyName = "goods_part";
-            this.Column23.HeaderText = "配件編號";
-            this.Column23.Name = "Column23";
-            this.Column23.Width = 160;
-            // 
-            // Column24
-            // 
-            this.Column24.DataPropertyName = "goods_part_name";
-            this.Column24.HeaderText = "配件描述";
-            this.Column24.Name = "Column24";
-            this.Column24.Width = 260;
-            // 
-            // Column25
-            // 
-            this.Column25.DataPropertyName = "goods_part_color";
-            this.Column25.HeaderText = "顏色做法";
-            this.Column25.Name = "Column25";
-            this.Column25.Width = 160;
-            // 
-            // Column6
-            // 
-            this.Column6.DataPropertyName = "primary_key";
-            this.Column6.HeaderText = "主件";
-            this.Column6.Name = "Column6";
-            this.Column6.Width = 40;
-            // 
-            // Column1
-            // 
-            this.Column1.DataPropertyName = "order_date";
-            this.Column1.HeaderText = "訂單日期";
-            this.Column1.Name = "Column1";
-            this.Column1.Width = 90;
-            // 
-            // Column13
-            // 
-            this.Column13.DataPropertyName = "order_qty";
-            this.Column13.HeaderText = "訂單數量";
-            this.Column13.Name = "Column13";
-            this.Column13.Width = 80;
-            // 
-            // colProdQty
-            // 
-            this.colProdQty.DataPropertyName = "goods_unit";
-            this.colProdQty.HeaderText = "數量單位";
-            this.colProdQty.Name = "colProdQty";
-            this.colProdQty.Width = 70;
-            // 
-            // Column3
-            // 
-            this.Column3.DataPropertyName = "unit_price";
-            this.Column3.HeaderText = "單價";
-            this.Column3.Name = "Column3";
-            this.Column3.Width = 80;
-            // 
-            // Column2
-            // 
-            this.Column2.DataPropertyName = "p_unit";
-            this.Column2.HeaderText = "單價單位";
-            this.Column2.Name = "Column2";
-            this.Column2.Width = 80;
-            // 
-            // Column14
-            // 
-            this.Column14.DataPropertyName = "m_id";
-            this.Column14.HeaderText = "貨幣代號";
-            this.Column14.Name = "Column14";
-            // 
-            // dataGridViewTextBoxColumn35
-            // 
-            this.dataGridViewTextBoxColumn35.DataPropertyName = "it_customer";
-            this.dataGridViewTextBoxColumn35.HeaderText = "客戶編號";
-            this.dataGridViewTextBoxColumn35.Name = "dataGridViewTextBoxColumn35";
-            this.dataGridViewTextBoxColumn35.Width = 80;
-            // 
-            // Column16
-            // 
-            this.Column16.DataPropertyName = "cust_cname";
-            this.Column16.HeaderText = "客戶描述";
-            this.Column16.Name = "Column16";
-            this.Column16.Width = 180;
-            // 
-            // colProductCosting
-            // 
-            this.colProductCosting.DataPropertyName = "contract_id";
-            this.colProductCosting.HeaderText = "客戶PO";
-            this.colProductCosting.Name = "colProductCosting";
-            this.colProductCosting.Width = 80;
-            // 
-            // Column5
-            // 
-            this.Column5.DataPropertyName = "brand_id";
-            this.Column5.HeaderText = "牌子編號";
-            this.Column5.Name = "Column5";
-            this.Column5.Width = 65;
-            // 
-            // Column7
-            // 
-            this.Column7.DataPropertyName = "add_remark";
-            this.Column7.HeaderText = "OC備註";
-            this.Column7.Name = "Column7";
-            this.Column7.Width = 65;
-            // 
-            // colDoColor
-            // 
-            this.colDoColor.DataPropertyName = "plate_remark";
-            this.colDoColor.HeaderText = "電鍍/噴油備註";
-            this.colDoColor.Name = "colDoColor";
-            this.colDoColor.Width = 160;
-            // 
-            // Column4
-            // 
-            this.Column4.DataPropertyName = "customer_goods";
-            this.Column4.HeaderText = "客戶產品編號";
-            this.Column4.Name = "Column4";
-            this.Column4.Width = 120;
-            // 
-            // Column9
-            // 
-            this.Column9.DataPropertyName = "customer_color_id";
-            this.Column9.HeaderText = "客戶顏色編號";
-            this.Column9.Name = "Column9";
-            this.Column9.Width = 120;
-            // 
-            // Column10
-            // 
-            this.Column10.DataPropertyName = "seller_id";
-            this.Column10.HeaderText = "營業員";
-            this.Column10.Name = "Column10";
-            this.Column10.Width = 60;
-            // 
-            // Column11
-            // 
-            this.Column11.DataPropertyName = "arrive_date";
-            this.Column11.HeaderText = "交貨日期";
-            this.Column11.Name = "Column11";
-            // 
-            // Column12
-            // 
-            this.Column12.DataPropertyName = "season";
-            this.Column12.HeaderText = "季度";
-            this.Column12.Name = "Column12";
-            // 
-            // Column19
-            // 
-            this.Column19.DataPropertyName = "MFlag";
-            this.Column19.HeaderText = "標識";
-            this.Column19.Name = "Column19";
-            this.Column19.Width = 80;
-            // 
-            // colOc_id
-            // 
-            this.colOc_id.DataPropertyName = "oc_id";
-            this.colOc_id.HeaderText = "OC編號";
-            this.colOc_id.Name = "colOc_id";
-            // 
-            // colOc_ver
-            // 
-            this.colOc_ver.DataPropertyName = "oc_ver";
-            this.colOc_ver.HeaderText = "OC版本";
-            this.colOc_ver.Name = "colOc_ver";
-            // 
-            // colOc_seq
-            // 
-            this.colOc_seq.DataPropertyName = "oc_seq";
-            this.colOc_seq.HeaderText = "序號";
-            this.colOc_seq.Name = "colOc_seq";
-            this.colOc_seq.Width = 80;
             // 
             // frmOrderHistory
             // 

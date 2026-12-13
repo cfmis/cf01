@@ -258,6 +258,75 @@ namespace cf01.CLS
             return dtMoGroup;
         }
 
+        ////////提取OC類型
+        //public static DataTable GetOcType()
+        //{
+        //    DataTable dtOcType = new DataTable();
+        //    dtOcType.Columns.Add("oc_type", typeof(string));
+        //    DataRow dr = dtOcType.NewRow();
+        //    dr["oc_type"] = "A";
+        //    dtOcType.Rows.Add(dr);
+        //    dr = dtOcType.NewRow();
+        //    dr["oc_type"] = "B";
+        //    dtOcType.Rows.Add(dr);
+        //    dr = dtOcType.NewRow();
+        //    dr["oc_type"] = "K";
+        //    dtOcType.Rows.Add(dr);
+        //    dr = dtOcType.NewRow();
+        //    dr["oc_type"] = "P";
+        //    dtOcType.Rows.Add(dr);
+        //    return dtOcType;
+        //}
+
+        //////提取制單類型
+        public static DataTable GetMoType()
+        {
+            DataTable dtMoType = new DataTable();
+            dtMoType.Columns.Add("mo_type", typeof(string));
+            DataRow dr = dtMoType.NewRow();
+            dr["mo_type"] = "G";
+            dtMoType.Rows.Add(dr);
+            dr = dtMoType.NewRow();
+            dr["mo_type"] = "T";
+            dtMoType.Rows.Add(dr);
+            dr = dtMoType.NewRow();
+            dr["mo_type"] = "N";
+            dtMoType.Rows.Add(dr);
+            dr = dtMoType.NewRow();
+            dr["mo_type"] = "S";
+            dtMoType.Rows.Add(dr);
+            dr = dtMoType.NewRow();
+            dr["mo_type"] = "L";
+            dtMoType.Rows.Add(dr);
+            dr = dtMoType.NewRow();
+            dr["mo_type"] = "P";
+            dtMoType.Rows.Add(dr);
+            dr = dtMoType.NewRow();
+            dr["mo_type"] = "W";
+            dtMoType.Rows.Add(dr);
+            return dtMoType;
+        }
+
+        //////提取制單部門
+        public static DataTable GetMoDep()
+        {
+            DataTable dtMoDep = new DataTable();
+            dtMoDep.Columns.Add("mo_dep", typeof(string));
+            DataRow dr = dtMoDep.NewRow();
+            dr["mo_dep"] = "A";
+            dtMoDep.Rows.Add(dr);
+            dr = dtMoDep.NewRow();
+            dr["mo_dep"] = "B";
+            dtMoDep.Rows.Add(dr);
+            dr = dtMoDep.NewRow();
+            dr["mo_dep"] = "K";
+            dtMoDep.Rows.Add(dr);
+            dr = dtMoDep.NewRow();
+            dr["mo_dep"] = "P";
+            dtMoDep.Rows.Add(dr);
+            return dtMoDep;
+        }
+
         //////提取制單組別
         public static DataTable LoadMoGroupAll(string moGroup)
         {
@@ -282,7 +351,18 @@ namespace cf01.CLS
             DataTable dtCurr = clsPublicOfCF01.GetDataTable(strSql);
             return dtCurr;
         }
-
+        //////提取貨幣代號
+        public static DataTable LoadUnit(string unit_id)
+        {
+            string strSql = "Select unit_id,unit_cdesc" +
+                " From bs_unit" +
+                " Where unit_id >'000'";
+            if (unit_id != "")
+                strSql += " And unit_id='" + unit_id + "'";
+            strSql += " Order By unit_id";
+            DataTable dtCurr = clsPublicOfCF01.GetDataTable(strSql);
+            return dtCurr;
+        }
         public static DataTable GetMat(string mat_code)
         {
             string strSql = "Select id,name From cd_datum " +
@@ -340,6 +420,16 @@ namespace cf01.CLS
                 @"Select '' as id,'' as name Union Select id,name From cd_mo_type Where within_code='{0}' and mo_type='P' and state<>'2' order by id",within_code);
             DataTable dtMould = clsPublicOfGEO.GetDataTable(strSql);
             return dtMould;
+        }
+
+        public static DataTable GetGoodsData(string id)
+        {
+            string strSql = "";
+            strSql += " Select a.name,a.do_color " +
+                " From it_goods a " +
+                " Where a.within_code='" + within_code + "' And a.id='" + id + "' ";
+            DataTable dtGoods = clsPublicOfGEO.GetDataTable(strSql);
+            return dtGoods;
         }
         //
         public static void NAR(object o)

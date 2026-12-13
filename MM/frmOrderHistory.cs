@@ -166,6 +166,14 @@ namespace cf01.MM
             cmbBefRec.DataSource = clsProductCosting.getRecNumber();
             cmbBefRec.DisplayMember = "flag_desc";
             cmbBefRec.ValueMember = "flag_id";
+            txtDateFrom.Text = System.DateTime.Now.AddDays(-180).ToString("yyyy/MM/dd");
+            txtDateTo.Text = System.DateTime.Now.ToString("yyyy/MM/dd");
+
+            txtDateFrom.Text = "2026/01/01";
+            txtDateTo.Text = "2026/01/07";
+            txtGoodsID.Text = "";
+            txtCustStyle.Text = "";
+            txtCust.Text = "";
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -368,6 +376,11 @@ namespace cf01.MM
             oc_ver = Convert.ToInt32(Row.Cells["colOc_ver"].Value);
             this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        private void txtDateFrom_Leave(object sender, EventArgs e)
+        {
+            txtDateTo.Text = txtDateFrom.Text;
         }
     }
 }
