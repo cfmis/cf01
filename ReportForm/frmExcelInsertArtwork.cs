@@ -182,7 +182,7 @@ namespace cf01.ReportForm
                     progressBar.Value = 0;
                     progressBar.Step = 1;
                     Microsoft.Office.Interop.Excel.Range rng;
-                    xSheet.Columns["D:D"].ColumnWidth = 12; //設置圖片列寬度
+                    xSheet.Columns["P:P"].ColumnWidth = 12; //設置圖片列寬度
                     rng = xSheet.Cells[1, "C"]; //artwork Code //七位圖樣欄位
                     rng.Value2 = "七位圖樣";
                     xSheet.Columns[8].VerticalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignCenter; //圖片列豎直方向居中對齊
@@ -208,7 +208,7 @@ namespace cf01.ReportForm
                         strPictrue_name = SetArtwork(goods_id.Trim());
                         if (strPictrue_name != "")
                         {
-                            InsertPicture("D" + ii, xSheet, strPictrue_name);//插入圖片
+                            InsertPicture("P" + ii, xSheet, strPictrue_name);//插入圖片
                         }                        
                     }
                     //xBook.Save();                    
