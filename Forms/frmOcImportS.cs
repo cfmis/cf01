@@ -111,6 +111,12 @@ namespace cf01.Forms
                 if (MessageBox.Show("洋行代號為空,確定匯入資料嗎?", "系統信息", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                     return false;
             }
+            if (txtPoNo.Text.Trim() == "")
+            {
+                txtPoNo.Focus();
+                MessageBox.Show("客戶PO不能為空,不能匯入資料!", "系統信息");
+                return false;
+            }
             if (cmbSeason.SelectedValue == null || cmbSeason.SelectedValue.ToString() == "")
             {
                 cmbSeason.Focus();
@@ -197,6 +203,7 @@ namespace cf01.Forms
                                         }
                                     }
                                     newRow["cust_code"] = txtCust.Text;
+                                    newRow["po"] = txtPoNo.Text;
                                     newRow["mo_type"] = txtMoType.Text;
                                     newRow["mo_dep"] = cmbMoDep.Text.ToString().Trim();
                                     newRow["mo_group"] = cmbMoGroup.SelectedValue.ToString().Trim();
@@ -277,6 +284,7 @@ namespace cf01.Forms
             txtOrderDate.Text = System.DateTime.Now.ToString("yyyy/MM/dd");
             cmbOcType.SelectedValue = "E";
 
+
         }
         private void GetOcData(string select_flag)
         {
@@ -291,45 +299,6 @@ namespace cf01.Forms
             gcOcDetails.DataSource = dtOcDetails;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            Save();
-        }
-        private void Save()
-        {
-            if (!ValidSave())
-                return;
-            progressBar_Cnt2 = 0;
-            processBarWindows = new frmProcessBarWindows(0, Coun, "正在儲存配件數據，請稍候。。。");
-
-            ShowProcessBar();
-            string Result=clsOcImport.Save(dtOcImport);
-            HideProcessBar();
-
-            if (Result != "")
-            {
-                txtDocId.Text = Result;
-                GetOcData("1");
-                MessageBox.Show("記錄已儲存成功!");
-            }
-        }
-        private bool ValidSave()
-        {
-            if (dtOcImport.Rows.Count == 0)
-            {
-                MessageBox.Show("沒有要儲存的記錄!");
-                return false;
-            }
-            for (int i = 0; i < dtOcImport.Rows.Count; i++)
-            {
-                if (dtOcImport.Rows[i]["oc_id"].ToString().Trim() != "")
-                {
-                    MessageBox.Show("存在已提交的記錄,不能儲存!");
-                    return false;
-                }
-            }
-            return true;
-        }
         private void ShowProcessBar()
         {
             processBarWindows.Show(this);//设置父窗体
@@ -481,7 +450,7 @@ namespace cf01.Forms
                 string size = drOc["size_name"].ToString().Trim();
                 string color = drOc["color"].ToString().Trim();
                 string cust_code = txtCust.Text.Trim();
-                if(cust_code== "DC-A0184")
+                if (cust_code== "DC-A0184")
                 {
                     size = "";
                     color = "";
@@ -501,7 +470,7 @@ namespace cf01.Forms
                     FillRowData(newRow, drOrg);
                     InsertOcBom(doc_id,sequence_id,drOrg);
                 }
-                
+                //如果有Mould的，再插入一筆Mould的記錄
                 if (drOc["rm_no"].ToString().Trim() != "")
                 {
                     dtOcDetails.ImportRow(drOc);
@@ -511,11 +480,12 @@ namespace cf01.Forms
                     mdRow["doc_id"] = doc_id;
                     rec_id++;
                     sequence_id = rec_id.ToString().Trim();
-
+                    mdRow["p_sequence_id"] = newRow["sequence_id"];//這筆Mould是屬於那個產品的
                     mdRow["sequence_id"] = sequence_id;
                     mdRow["qty"] = 1;
                     mdRow["unit_price"] = 30;
                     mdRow["unit"] = "SET";
+                    mdRow["p_unit"] = "SET";
                     mdRow["rm_no"] = "Y";
                     if (dtOcOrg.Rows.Count > 0)
                     {
@@ -531,12 +501,23 @@ namespace cf01.Forms
         }
         private void FillRowData(DataRow newRow, DataRow drOrg)
         {
+            newRow["ref_oc_id"] = drOrg["id"].ToString().Trim();
+            newRow["ref_oc_ver"] = drOrg["ver"];
+            newRow["ref_oc_seq"] = drOrg["sequence_id"].ToString().Trim();
             newRow["ref_mo_id"] = drOrg["mo_id"].ToString().Trim();
             newRow["goods_id"] = drOrg["goods_id"].ToString().Trim();
             newRow["goods_name"] = drOrg["goods_name"].ToString().Trim();
             newRow["unit_price"] = drOrg["unit_price"].ToString().Trim();
             newRow["p_unit"] = drOrg["p_unit"].ToString().Trim();
             newRow["curr"] = drOrg["m_id"].ToString().Trim();
+            //newRow["cust_code"] = txtCust.Text;
+            newRow["mo_type"] = drOrg["mo_id"].ToString().Trim().Substring(0,1);
+            newRow["mo_dep"] = drOrg["mo_id"].ToString().Trim().Substring(1, 1);
+            newRow["mo_group"] = cmbMoGroup.SelectedValue.ToString().Trim();
+            //newRow["season_id"] = cmbSeason.SelectedValue != null ? cmbSeason.SelectedValue.ToString() : "";
+            //newRow["brand_id"] = txtBrand.Text;
+            //newRow["oc_type"] = cmbOcType.SelectedValue != null ? cmbOcType.SelectedValue.ToString() : "E";
+            //newRow["order_date"] = txtOrderDate.Text;
         }
         private void InsertOcBom(string doc_id,string upper_sequence,DataRow drOrg)
         {
@@ -558,6 +539,8 @@ namespace cf01.Forms
                 newRow["primary_key"] = drOc["primary_key"];
                 if (newRow["primary_key"].ToString().Trim() == "1")
                     newRow["p_key"] = true;
+                else
+                    newRow["p_key"] = false;
                 dtOcBom.Rows.Add(newRow);
             }
         }
@@ -618,6 +601,11 @@ namespace cf01.Forms
             }
 
             throw new Exception("已超过最大值");
+        }
+
+        private void gvOcDetails_RowCellClick(object sender, DevExpress.XtraGrid.Views.Grid.RowCellClickEventArgs e)
+        {
+            gvOcDetails.ShowEditor();
         }
 
     }

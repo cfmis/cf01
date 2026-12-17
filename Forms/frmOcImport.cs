@@ -18,6 +18,7 @@ namespace cf01.Forms
     public partial class frmOcImport : Form
     {
         public DataTable dtOcImport;
+        public DataTable dtOcBom;
         frmProcessBarWindows processBarWindows;
         int progressBar_Cnt2 = 0;
         int Coun = 100;
@@ -33,6 +34,7 @@ namespace cf01.Forms
             if (!ValidImport())
                 return;
             dtOcImport.Clear();
+            dtOcBom.Clear();
             txtDocId.Text = "";
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = "Excel 文件|*.xlsx;*.xls";
@@ -321,6 +323,7 @@ namespace cf01.Forms
         {
             dtOcImport = clsOcImport.GetOcData(select_flag,txtDocId.Text.Trim(),txtDateFind.Text);
             dgvDetails.DataSource = dtOcImport;
+            dtOcBom = clsOcImport.GetOcBom();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -335,7 +338,7 @@ namespace cf01.Forms
             processBarWindows = new frmProcessBarWindows(0, Coun, "正在儲存配件數據，請稍候。。。");
 
             ShowProcessBar();
-            string Result=clsOcImport.Save(dtOcImport);
+            string Result = clsOcImport.Save(dtOcImport, dtOcBom);
             HideProcessBar();
 
             if (Result != "")

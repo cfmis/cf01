@@ -18,7 +18,6 @@ namespace cf01.Forms
 {
     public partial class frmOcImportS1 : Form
     {
-        private DataTable dtOcImport=new DataTable();
         private DataTable dtOcDetails=new DataTable();
         private DataTable dtOcBom=new DataTable();
         frmProcessBarWindows processBarWindows;
@@ -33,13 +32,6 @@ namespace cf01.Forms
             InitializeComponent();
         }
 
-        private void btnImputExcel_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-
 
         private void frmOcImput_Load(object sender, EventArgs e)
         {
@@ -51,16 +43,57 @@ namespace cf01.Forms
         {
             //gcOcBom.DataSource = dtOcBomView;
             RepositoryItemTextEdit txtEditGoods = new RepositoryItemTextEdit();
-            RepositoryItemTextEdit txtEditQty = new RepositoryItemTextEdit();
             txtEditGoods.CharacterCasing = CharacterCasing.Upper;
             // 最大长度18位
             txtEditGoods.MaxLength = 18;
             gvOcBom.Columns["goods_id"].ColumnEdit = txtEditGoods;
+            RepositoryItemTextEdit txtEditQty = new RepositoryItemTextEdit();
             txtEditQty.Mask.EditMask = "[0-9]";
             gvOcBom.Columns["qty"].ColumnEdit = txtEditGoods;
+            gvOcDetails.Columns["qty"].ColumnEdit = txtEditGoods;
+            RepositoryItemTextEdit txtEditCust = new RepositoryItemTextEdit();
+            txtEditCust.CharacterCasing = CharacterCasing.Upper;
+            // 最大长度8位
+            txtEditCust.MaxLength = 8;
+            gvOcDetails.Columns["cust_code"].ColumnEdit = txtEditCust;
+            RepositoryItemTextEdit txtEditBrand = new RepositoryItemTextEdit();
+            txtEditBrand.CharacterCasing = CharacterCasing.Upper;
+            // 最大长度8位
+            txtEditBrand.MaxLength = 8;
+            gvOcDetails.Columns["brand_id"].ColumnEdit = txtEditBrand;
             //gvOcDetails.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.MouseDownFocused;
             //gvOcDetails.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.Click;
             //gvOcBom.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.MouseDownFocused;
+
+            //////表格中綁定數量單位
+            rlkUnit.DataSource = clsBaseData.LoadUnit("");
+            rlkUnit.ValueMember = "unit_id";
+            rlkUnit.DisplayMember = "unit_id";
+            //////表格中綁定單價單位
+            rlkUnit1.DataSource = clsBaseData.LoadUnit("");
+            rlkUnit1.ValueMember = "unit_id";
+            rlkUnit1.DisplayMember = "unit_id";
+            //////表格中綁定貨幣單位
+            rlkCurr.DataSource = clsBaseData.LoadCurr("");
+            rlkCurr.ValueMember = "curr_id";
+            rlkCurr.DisplayMember = "curr_id";
+            //////表格中綁定制單類型
+            rlkMo_type.DataSource = clsBaseData.GetMoType();
+            rlkMo_type.ValueMember = "mo_type";
+            rlkMo_type.DisplayMember = "mo_type";
+            //////表格中綁定制單部門
+            rlkMo_dep.DataSource = clsBaseData.GetMoDep();
+            rlkMo_dep.ValueMember = "mo_dep";
+            rlkMo_dep.DisplayMember = "mo_dep";
+            //////表格中綁定制單組別
+            rlkMo_group.DataSource = clsBaseData.LoadMoGroup("");
+            rlkMo_group.ValueMember = "group_id";
+            rlkMo_group.DisplayMember = "group_id";
+
+            //////表格中綁定OC類型
+            rlkOc_type.DataSource = clsBaseData.GetOcType();
+            rlkOc_type.ValueMember = "id";
+            rlkOc_type.DisplayMember = "id";
         }
         private void GetOcData(string select_flag)
         {
@@ -82,7 +115,7 @@ namespace cf01.Forms
             processBarWindows = new frmProcessBarWindows(0, Coun, "正在儲存配件數據，請稍候。。。");
 
             ShowProcessBar();
-            string Result=clsOcImport.Save(dtOcImport);
+            string Result = clsOcImport.Save(dtOcDetails, dtOcBom);
             HideProcessBar();
 
             if (Result != "")
@@ -94,14 +127,14 @@ namespace cf01.Forms
         }
         private bool ValidSave()
         {
-            if (dtOcImport.Rows.Count == 0)
+            if (dtOcDetails.Rows.Count == 0)
             {
                 MessageBox.Show("沒有要儲存的記錄!");
                 return false;
             }
-            for (int i = 0; i < dtOcImport.Rows.Count; i++)
+            for (int i = 0; i < dtOcDetails.Rows.Count; i++)
             {
-                if (dtOcImport.Rows[i]["oc_id"].ToString().Trim() != "")
+                if (dtOcDetails.Rows[i]["oc_id"].ToString().Trim() != "")
                 {
                     MessageBox.Show("存在已提交的記錄,不能儲存!");
                     return false;
@@ -167,9 +200,9 @@ namespace cf01.Forms
 
         private bool ValidConfirm()
         {
-            for (int i = 0; i < dtOcImport.Rows.Count; i++)
+            for (int i = 0; i < dtOcDetails.Rows.Count; i++)
             {
-                if (dtOcImport.Rows[i]["doc_id"].ToString().Trim() == "")
+                if (dtOcDetails.Rows[i]["doc_id"].ToString().Trim() == "")
                 {
                     MessageBox.Show("存在未儲存的記錄,不能執行此操作!");
                     return false;
@@ -187,16 +220,14 @@ namespace cf01.Forms
         {
             if(btnShow.Text==">>")
             {
-                panel2.Visible = true;
                 btnShow.Text = "<<";
             }else
             {
-                panel2.Visible = false;
                 btnShow.Text = ">>";
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnOrder_Click(object sender, EventArgs e)
         {
             int rowIndex = gvOcDetails.FocusedRowHandle;
             string cust_item = dtOcDetails.Rows[rowIndex]["item_code"].ToString().Trim();
@@ -226,51 +257,23 @@ namespace cf01.Forms
                 string doc_id = dtOcDetails.Rows[rowIndex]["doc_id"].ToString().Trim();
                 string sequence_id = dtOcDetails.Rows[rowIndex]["sequence_id"].ToString().Trim();
                 //刪除舊的BOMrm_no
-                DataRow[] rows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
-                foreach (DataRow row in rows)
+                DataRow[] delRows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
+                foreach (DataRow row in delRows)
                 {
                     dtOcBom.Rows.Remove(row);
                 }
                 //重新加入新的BOM
-                FillOcBomRec(doc_id,sequence_id,frmOrderHistory.oc_id, frmOrderHistory.oc_seq, frmOrderHistory.oc_ver);
-                //如果本記錄有Mould的，重新配置打模的Bom
-                if (dtOcDetails.Rows[rowIndex]["rm_no"].ToString().Trim() != "")
-                {
-                    DataRow[] newRows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
+                FillOcBomRec(doc_id, sequence_id, frmOrderHistory.oc_id, frmOrderHistory.oc_seq, frmOrderHistory.oc_ver);
 
-                    int nextRowIndex = rowIndex + 1;
-                    string next_sequence_id = dtOcDetails.Rows[nextRowIndex]["sequence_id"].ToString().Trim();
-                    
-                    //刪除舊的打模BOM
-                    rows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + next_sequence_id + "'");
-                    foreach (DataRow row in rows)
-                    {
-                        dtOcBom.Rows.Remove(row);
-                    }
-                    dtOcDetails.Rows[nextRowIndex]["goods_id"] = "F0-?????????";
-                    int seq = 1;
-                    foreach (DataRow row in newRows)
-                    {
-                        DataRow newRow = dtOcBom.NewRow();
-                        newRow["doc_id"] = doc_id;
-                        newRow["upper_sequence"] = next_sequence_id;
-                        newRow["sequence_id"] = seq.ToString().Trim();
-                        newRow["goods_id"] = "DM" + row["goods_id"].ToString().Substring(2, 12) + "NEP0";
-                        newRow["goods_name"] = "";
-                        newRow["do_color"] = "";
-                        newRow["qty"] = 1;
-                        if (row["primary_key"].ToString().Trim() == "1")
-                        {
-                            newRow["primary_key"] = "1";
-                            newRow["p_key"] = true;
-                        }
-                            
-                        dtOcBom.Rows.Add(newRow);
-                        seq++;
-                    }
+                //如果本記錄有Mould的，重新配置打模的記錄
+                if (dtOcDetails.Rows[rowIndex]["rm_no"].ToString().Trim() != "" && dtOcDetails.Rows[rowIndex]["rm_no"].ToString().Trim() != "Y")
+                {
+                    FillNextRecMould(rowIndex, doc_id, sequence_id);
+                    dtOcDetails.Rows[rowIndex + 1]["mo_dep"] = dtOcDetails.Rows[rowIndex]["ref_mo_id"].ToString().Substring(1, 1);
                 }
                 ShowOcBom(doc_id, sequence_id);
             }
+            
         }
 
         public void FillOcRec(string id, string sequence_id, int ver)
@@ -281,12 +284,16 @@ namespace cf01.Forms
                 int rowIndex = gvOcDetails.FocusedRowHandle;
                 DataRow newRow = dtOcDetails.Rows[rowIndex];
                 DataRow drOrg = dtOc1.Rows[0];
+                newRow["ref_oc_id"] = drOrg["id"].ToString().Trim();
+                newRow["ref_oc_ver"] = drOrg["ver"];
+                newRow["ref_oc_seq"] = drOrg["sequence_id"].ToString().Trim();
                 newRow["ref_mo_id"] = drOrg["mo_id"].ToString().Trim();
                 newRow["goods_id"] = drOrg["goods_id"].ToString().Trim();
                 newRow["goods_name"] = drOrg["goods_name"].ToString().Trim();
                 newRow["unit_price"] = drOrg["unit_price"].ToString().Trim();
                 newRow["p_unit"] = drOrg["p_unit"].ToString().Trim();
                 newRow["curr"] = drOrg["m_id"].ToString().Trim();
+                newRow["mo_dep"] = drOrg["mo_id"].ToString().Trim().Substring(1, 1);
             }
             
         }
@@ -308,17 +315,78 @@ namespace cf01.Forms
                 newRow["primary_key"] = drOc["primary_key"];
                 if (newRow["primary_key"].ToString().Trim() == "1")
                     newRow["p_key"] = true;
+                //else
+                //    newRow["p_key"] = false;
                 dtOcBom.Rows.Add(newRow);
             }
 
         }
+        private void FillNextRecMould(int rowIndex,string doc_id,string sequence_id)
+        {
+            //先獲取產品的BOM，用來轉換成Mould的BOM
+            DataRow[] selRows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
 
+            DataRow[] rows = dtOcDetails.Select("p_sequence_id='" + sequence_id + "'");
+            //int mdRowIndex = rowIndex + 1;
+            int mdRowIndex = 0;
+            if (rows.Length > 0)
+            {
+                DataRow dr = rows[0];
+                mdRowIndex = dtOcDetails.Rows.IndexOf(dr);
+            }
+
+            //int mdRowIndex = rowIndex + 1;
+            string md_sequence_id = dtOcDetails.Rows[mdRowIndex]["sequence_id"].ToString().Trim();
+
+            //刪除舊的打模BOM
+            DataRow[] delRows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + md_sequence_id + "'");
+            foreach (DataRow row in delRows)
+            {
+                dtOcBom.Rows.Remove(row);
+            }
+
+            int seq = 1;
+            foreach (DataRow row in selRows)
+            {
+                string goods_id = "DM" + row["goods_id"].ToString().Substring(2, 12) + "NEP0";
+                DataRow newRow = dtOcBom.NewRow();
+                newRow["doc_id"] = doc_id;
+                newRow["upper_sequence"] = md_sequence_id;
+                newRow["sequence_id"] = seq.ToString().Trim();
+                newRow["goods_id"] = goods_id;
+
+                newRow["qty"] = 1;
+
+                DataTable dtGoods = clsBaseData.GetGoodsData(goods_id);
+                if (dtGoods.Rows.Count > 0)
+                {
+                    newRow["goods_name"] = dtGoods.Rows[0]["name"].ToString().Trim();
+                    newRow["do_color"] = dtGoods.Rows[0]["do_color"].ToString().Trim();
+                    newRow["new_flag"] = "";
+                }
+                else
+                {
+                    createNewGoods(newRow, goods_id);
+                }
+                if (row["primary_key"].ToString().Trim() == "1")
+                {
+                    newRow["primary_key"] = "1";
+                    newRow["p_key"] = true;
+                    dtOcDetails.Rows[mdRowIndex]["goods_name"] = "成品;" + newRow["goods_name"].ToString().Trim();
+                    //dtOcDetails.Rows[mdRowIndex]["do_color"] = newRow["do_color"].ToString().Trim();
+                }
+                dtOcBom.Rows.Add(newRow);
+                seq++;
+            }
+            dtOcDetails.Rows[mdRowIndex]["goods_id"] = "F0-???????";
+        }
 
         private void gvOcDetails_SelectionChanged(object sender, DevExpress.Data.SelectionChangedEventArgs e)
         {
             int rowIndex = gvOcDetails.FocusedRowHandle;
-            string doc_id = dtOcDetails.Rows[rowIndex]["doc_id"].ToString().Trim();
-            string upper_sequence = dtOcDetails.Rows[rowIndex]["sequence_id"].ToString().Trim();
+            //DataRow drOcDetails = gvOcDetails.GetDataRow(rowIndex);
+            string doc_id = gvOcDetails.GetFocusedRowCellValue("doc_id").ToString().Trim();
+            string upper_sequence = gvOcDetails.GetFocusedRowCellValue("sequence_id").ToString().Trim();
             //txtedit_state.Text = "0";
             ShowOcBom(doc_id, upper_sequence);
         }
@@ -367,14 +435,167 @@ namespace cf01.Forms
 
         private void gvOcBom_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
         {
+            int rowIndex = 0;
+            rowIndex = gvOcDetails.FocusedRowHandle;
+            rowIndex = GetDataTableRowIndex(gvOcDetails, dtOcDetails);
+            //DataRow drOcDetails = gvOcDetails.GetDataRow(rowIndex);
+            DataRow drOcDetails = dtOcDetails.Rows[rowIndex];
+            int rowIndexBom = gvOcBom.FocusedRowHandle;
+            rowIndexBom = GetDataTableRowIndex(gvOcBom, dtOcBom);
+            //DataRow drOcBom = gvOcBom.GetDataRow(rowIndexBom);
+            DataRow drOcBom = dtOcBom.Rows[rowIndexBom];
             string fname = e.Column.FieldName.ToString();
-            int rowIndex = gvOcDetails.FocusedRowHandle;
-            
             if (fname == "goods_id")
             {
-                dtOcDetails.Rows[rowIndex]["goods_id"] = "F0-??????????";
-
+                //DataRow drOcBom = dtOcBom.Rows[rowIndexBom];
+                string goods_id = drOcBom["goods_id"].ToString().Trim();
+                if (goods_id.Length!=18)
+                {
+                    MessageBox.Show("產品編號不符合要求!");
+                    return;
+                }
+                DataTable dtGoods = clsBaseData.GetGoodsData(goods_id);
+                if (dtGoods.Rows.Count > 0)
+                {
+                    drOcBom["goods_name"] = dtGoods.Rows[0]["name"].ToString().Trim();
+                    drOcBom["do_color"] = dtGoods.Rows[0]["do_color"].ToString().Trim();
+                    drOcBom["new_flag"] = "";
+                }
+                else
+                {
+                    createNewGoods(drOcBom, goods_id);
+                }
+                string goods_name=drOcBom["goods_name"].ToString().Trim();
+                //因為Bom改變了,F0也要改變
+                
+                drOcDetails["goods_id"] = "F0-???????";
+                if ((bool)drOcBom["p_key"] == true)
+                {
+                    drOcDetails["goods_name"] = "成品;" + goods_name;
+                }
+                //如果有Mould的，就更新下一筆Mould的記錄
+                if (drOcDetails["rm_no"].ToString().Trim() != "" && drOcDetails["rm_no"].ToString().Trim() != "Y")
+                {
+                    string doc_id = drOcDetails["doc_id"].ToString().Trim();
+                    string sequence_id = drOcDetails["sequence_id"].ToString().Trim();
+                    FillNextRecMould(rowIndex, doc_id, sequence_id);
+                }
             }
+            if (fname == "p_key")
+            {
+                string doc_id = drOcDetails["doc_id"].ToString().Trim();
+                string sequence_id = drOcDetails["sequence_id"].ToString().Trim();
+                bool p_key = (bool)drOcBom["p_key"];
+                DataRow[] selRows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
+                foreach (DataRow row in selRows)
+                {
+                    row["primary_key"] = "0";
+                    row["p_key"] = false;
+                }
+                if (p_key == true)
+                {
+                    drOcBom["primary_key"] = "1";
+                    drOcBom["p_key"] = p_key;
+                    drOcDetails["goods_name"] = "成品;" + drOcBom["goods_name"].ToString().Trim();
+                }
+                //如果有Mould的，就更新下一筆Mould的記錄
+                if (drOcDetails["rm_no"].ToString().Trim() != "" && drOcDetails["rm_no"].ToString().Trim() != "Y")
+                {
+                    FillNextRecMould(rowIndex, doc_id, sequence_id);
+                }
+            }
+        }
+        private void createNewGoods(DataRow drOcBom,string goods_id)
+        {
+            string goods_name = "";
+            string do_color = "";
+            DataTable dtGoods = clsBaseData.GetMat(goods_id.Substring(0, 2));
+            if (dtGoods.Rows.Count > 0)
+                goods_name = dtGoods.Rows[0]["name"].ToString().Trim();
+            dtGoods = clsBaseData.GetProductType(goods_id.Substring(2, 2));
+            if (dtGoods.Rows.Count > 0)
+                goods_name += ";"+ dtGoods.Rows[0]["name"].ToString().Trim();
+            dtGoods = clsBaseData.GetArtwork(goods_id.Substring(4, 7));
+            if (dtGoods.Rows.Count > 0)
+                goods_name += ";" + dtGoods.Rows[0]["name"].ToString().Trim();
+            dtGoods = clsBaseData.GetSize(goods_id.Substring(11, 3));
+            if (dtGoods.Rows.Count > 0)
+                goods_name += ";" + dtGoods.Rows[0]["name"].ToString().Trim();
+            dtGoods = clsBaseData.GetColor(goods_id.Substring(14, 4));
+            if (dtGoods.Rows.Count > 0)
+            {
+                goods_name += ";" + dtGoods.Rows[0]["name"].ToString().Trim();
+                do_color = dtGoods.Rows[0]["do_color"].ToString().Trim();
+            }
+            drOcBom["goods_name"] = goods_name;
+            drOcBom["do_color"] = do_color;
+            drOcBom["new_flag"] = "Y";
+        }
+
+        private void btnAddBom_Click(object sender, EventArgs e)
+        {
+            int rowIndex = gvOcDetails.FocusedRowHandle;
+            string doc_id = dtOcDetails.Rows[rowIndex]["doc_id"].ToString().Trim();
+            string sequence_id = dtOcDetails.Rows[rowIndex]["sequence_id"].ToString().Trim();
+            DataRow[] Rows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
+            DataRow newRow = dtOcBom.NewRow();
+            int seq = Rows.Length + 1;
+            newRow["doc_id"] = doc_id;
+            newRow["upper_sequence"] = sequence_id;
+            newRow["sequence_id"] = seq.ToString().Trim();
+            newRow["goods_id"] = "";
+            newRow["primary_key"] = "";
+            newRow["p_key"] = false;
+            newRow["qty"] = 1;
+            dtOcBom.Rows.Add(newRow);
+            dtOcDetails.Rows[rowIndex]["goods_id"] = "F0-???????";
+            ShowOcBom(doc_id, sequence_id);
+        }
+
+        private void btnDeleteBom_Click(object sender, EventArgs e)
+        {
+            
+            int rowIndex = gvOcDetails.FocusedRowHandle;
+            string doc_id = dtOcDetails.Rows[rowIndex]["doc_id"].ToString().Trim();
+            string sequence_id = dtOcDetails.Rows[rowIndex]["sequence_id"].ToString().Trim();
+            DataRow[] Rows = dtOcBom.Select("doc_id = '" + doc_id + "' AND upper_sequence = '" + sequence_id + "'");
+            if(Rows.Length==0)
+            {
+                MessageBox.Show("沒有BOM記錄!");
+                return;
+            }
+            rowIndex = gvOcBom.FocusedRowHandle;
+            DataRow row = dtOcBom.Rows[rowIndex];
+            dtOcBom.Rows.Remove(row);
+
+            rowIndex = gvOcDetails.FocusedRowHandle;
+            dtOcDetails.Rows[rowIndex]["goods_id"] = "F0-???????";
+            ShowOcBom(doc_id, sequence_id);
+            //如果有Mould的，就更新下一筆Mould的記錄
+            if (dtOcDetails.Rows[rowIndex]["rm_no"].ToString().Trim() != ""&& dtOcDetails.Rows[rowIndex]["rm_no"].ToString().Trim() != "Y")
+            {
+                FillNextRecMould(rowIndex, doc_id, sequence_id);
+            }
+        }
+
+        private void gvOcDetails_RowCellClick(object sender, DevExpress.XtraGrid.Views.Grid.RowCellClickEventArgs e)
+        {
+            gvOcDetails.ShowEditor();
+        }
+
+        private void gvOcBom_RowCellClick(object sender, DevExpress.XtraGrid.Views.Grid.RowCellClickEventArgs e)
+        {
+            gvOcBom.ShowEditor();
+        }
+
+        private int GetDataTableRowIndex(DevExpress.XtraGrid.Views.Grid.GridView gv,DataTable dt)
+        {
+            DataRow dr = gv.GetDataRow(gv.FocusedRowHandle);
+
+            if (dr == null)
+                return -1;
+
+            return dt.Rows.IndexOf(dr);
         }
     }
 }

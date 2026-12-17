@@ -44,33 +44,53 @@ namespace cf01.CLS
             DataTable dtMo = clsPublicOfCF01.GetDataTable(strSql);
             return dtMo;
         }
-        public static string Save(DataTable dtOc)
+        public static string Save(DataTable dtOc,DataTable dtOcBom)
         {
             int Result = 0;
             string strSql = "";
             string user_id = DBUtility._user_id;//
             string create_time = System.DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
-            string doc_id = "FD-"+create_time.Substring(0, 4) + create_time.Substring(5, 2) + create_time.Substring(8, 2)
-                + create_time.Substring(11, 2) + create_time.Substring(14, 2) + create_time.Substring(17, 2);
+            string doc_id = dtOc.Rows[0]["doc_id"].ToString();
+            if (doc_id == "")
+                doc_id = "FD-" + create_time.Substring(0, 4) + create_time.Substring(5, 2) + create_time.Substring(8, 2)
+                    + create_time.Substring(11, 2) + create_time.Substring(14, 2) + create_time.Substring(17, 2);
             for (int i = 0; i < dtOc.Rows.Count; i++)
             {
                 DataRow drOc = dtOc.Rows[i];
+                string ref_oc_id = "";
+                int ref_oc_ver = 0;
+                string ref_oc_seq = "";
                 DataTable dtRefOc = GetRefOc(drOc["item_code"].ToString().Trim(), drOc["mo_group"].ToString().Trim());
-                DataRow drRefOc = dtRefOc.Rows[0];
+                if (dtRefOc.Rows.Count > 0)
+                {
+                    DataRow drRefOc = dtRefOc.Rows[0];
+                    ref_oc_id = drRefOc["id"].ToString().Trim();
+                    ref_oc_ver = Convert.ToInt32(drRefOc["ver"]);
+                    ref_oc_seq = drRefOc["sequence_id"].ToString().Trim();
+                }
+                else
+                {
+                    ref_oc_id = drOc["ref_oc_id"].ToString().Trim();
+                    ref_oc_ver = drOc["ref_oc_ver"].ToString() != "" ? Convert.ToInt32(drOc["ref_oc_ver"]) : 0;
+                    ref_oc_seq = drOc["ref_oc_seq"].ToString().Trim();
+                }
+                
                 strSql = @"insert into so_oc_import (cust_code,cs_order,item_code, item_name,color,season
                 ,m_s,buyer,cancel,unit_price,curr,qty,unit,amt,product_date,po,po_batch,po_date
                 ,ship_to,delivery,color_confirm,rm_no,revise_date,remarks,season1,division,order_purpose
                 ,size_name,table_head,brand_id,season_id,mo_type,mo_dep,mo_group
                 ,oc_type,order_date,hk_req_date,state,import_flag,doc_id
                 ,ref_oc_id,ref_oc_ver,ref_oc_seq
+                ,sequence_id,ref_mo_id,goods_id,goods_name,p_unit,p_sequence_id
                 ,create_user,create_time)
-                Values(@cust_code,@cs_order,@item_code, @item_name,@color,@season
+                Values ( @cust_code,@cs_order,@item_code, @item_name,@color,@season
                 ,@m_s,@buyer,@cancel,@unit_price,@curr,@qty,@unit,@amt,@product_date,@po,@po_batch,@po_date
                 ,@ship_to,@delivery,@color_confirm,@rm_no,@revise_date,@remarks,@season1,@division,@order_purpose
                 ,@size_name,@table_head,@brand_id,@season_id,@mo_type,@mo_dep,@mo_group
                 ,@oc_type,@order_date,@hk_req_date,@state,@import_flag,@doc_id
                 ,@ref_oc_id,@ref_oc_ver,@ref_oc_seq
-                ,@create_user,@create_time)";
+                ,@sequence_id,@ref_mo_id,@goods_id,@goods_name,@p_unit,@p_sequence_id
+                ,@create_user,@create_time )";
                 SqlParameter[] paras = new SqlParameter[]{
                         new SqlParameter("@cust_code",drOc["cust_code"].ToString().Trim()),
                         new SqlParameter("@cs_order",drOc["cs_order"].ToString().Trim()),
@@ -117,11 +137,35 @@ namespace cf01.CLS
                         new SqlParameter("@import_flag","0"),
                         new SqlParameter("@doc_id",doc_id),
 
-                        new SqlParameter("@ref_oc_id",drRefOc["id"].ToString().Trim()),
-                        new SqlParameter("@ref_oc_ver",Convert.ToInt32(drRefOc["ver"])),
-                        new SqlParameter("@ref_oc_seq",drRefOc["sequence_id"].ToString().Trim()),
+                        new SqlParameter("@ref_oc_id",ref_oc_id),
+                        new SqlParameter("@ref_oc_ver",ref_oc_ver),
+                        new SqlParameter("@ref_oc_seq",ref_oc_seq),
+
+                        new SqlParameter("@sequence_id",drOc["sequence_id"].ToString().Trim()),
+                        new SqlParameter("@ref_mo_id",drOc["ref_mo_id"].ToString().Trim()),
+                        new SqlParameter("@goods_id",drOc["goods_id"].ToString().Trim()),
+                        new SqlParameter("@goods_name",drOc["goods_name"].ToString().Trim()),
+                        new SqlParameter("@p_unit",drOc["p_unit"].ToString().Trim()),
+                        new SqlParameter("@p_sequence_id",drOc["p_sequence_id"].ToString().Trim()),
+
                         new SqlParameter("@create_user",user_id),
                         new SqlParameter("@create_time",create_time)
+                    };
+                Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, false);
+            }
+            for (int i = 0; i < dtOcBom.Rows.Count; i++)
+            {
+                DataRow drOcBom = dtOcBom.Rows[i];
+                strSql = @"insert into so_oc_import_bom (doc_id,upper_sequence,sequence_id,goods_id,qty,primary_key,new_flag)
+                    Values ( @doc_id,@upper_sequence,@sequence_id,@goods_id,@qty,@primary_key,@new_flag )";
+                SqlParameter[] paras = new SqlParameter[]{
+                        new SqlParameter("@doc_id",doc_id),
+                        new SqlParameter("@upper_sequence",drOcBom["upper_sequence"].ToString().Trim()),
+                        new SqlParameter("@sequence_id",drOcBom["sequence_id"].ToString().Trim()),
+                        new SqlParameter("@goods_id",drOcBom["goods_id"].ToString().Trim()),
+                        new SqlParameter("@qty",drOcBom["qty"]),
+                        new SqlParameter("@primary_key",drOcBom["primary_key"].ToString().Trim()),
+                        new SqlParameter("@new_flag",drOcBom["new_flag"].ToString().Trim())
                     };
                 Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, false);
             }
@@ -172,12 +216,13 @@ namespace cf01.CLS
         public static DataTable GetOcBom()
         {
             string strSql = "";
-            strSql += " Select a.doc_id,a.upper_sequence,a.sequence_id,a.goods_id,b.name As goods_name,b.do_color,a.qty,a.primary_key" +
+            strSql += " Select a.doc_id,a.upper_sequence,a.sequence_id,a.goods_id,b.name As goods_name,b.do_color,a.qty,a.primary_key,a.new_flag" +
                 " From so_oc_import_bom a " +
                 " Left Join geo_it_goods b On a.goods_id=b.id " +
                 " Where a.doc_id='' ";
             DataTable dtBom = clsPublicOfCF01.GetDataTable(strSql);
             dtBom.Columns.Add("p_key", typeof(bool));
+            dtBom.Columns["p_key"].DefaultValue = false;
             return dtBom;
         }
     }
