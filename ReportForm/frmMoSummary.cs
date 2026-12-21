@@ -216,7 +216,7 @@ namespace cf01.ReportForm
                 wSheet.Cells[excelRow, 36].Value = "返電備註";
                 wSheet.Cells[excelRow, 37].Value = "返電次數";
                 int maxCol = 37;
-                wSheet.Row(excelRow).Height = 20; // 设置第 1 行的高度为 20点   pass_dep_cdesc
+                wSheet.Row(excelRow).Height = 30; // 设置第 1 行的高度为 20点   pass_dep_cdesc
                 excelRow++;
                 for (int i = 0; i < dtExcel.Rows.Count; i++)
                 {
@@ -225,18 +225,18 @@ namespace cf01.ReportForm
                     var cell = wSheet.Cells[excelRow, 1];
                     cell.Style.Numberformat.Format = "@";
                     //cell.Value = "00123"; // 前导零不会被去掉"\'" + 
-                    cell.Value = dr["check_date"].ToString();
+                    cell.Value = dr["check_date"].ToString().Length >= 10 ? dr["check_date"].ToString().Substring(5, 5) : dr["check_date"].ToString();
                     wSheet.Cells[excelRow, 2].Value = dr["mo_group"].ToString();
                     wSheet.Cells[excelRow, 3].Value = dr["mo_id"].ToString();
                     cell = wSheet.Cells[excelRow, 4];
                     cell.Style.Numberformat.Format = "@";
-                    cell.Value = dr["hk_req_date"].ToString();
+                    cell.Value = dr["hk_req_date"].ToString().Length >= 10 ? dr["hk_req_date"].ToString().Substring(5, 5) : dr["hk_req_date"].ToString();
                     cell = wSheet.Cells[excelRow, 5];
                     cell.Style.Numberformat.Format = "@";
-                    cell.Value = dr["order_date"].ToString();
+                    cell.Value = dr["order_date"].ToString().Length >= 10 ? dr["order_date"].ToString().Substring(5, 5) : dr["order_date"].ToString();
                     cell = wSheet.Cells[excelRow, 6];
                     cell.Style.Numberformat.Format = "@";
-                    cell.Value = dr["cs_req_date"].ToString();
+                    cell.Value = dr["cs_req_date"].ToString().Length >= 10 ? dr["cs_req_date"].ToString().Substring(5, 5) : dr["cs_req_date"].ToString();
                     wSheet.Cells[excelRow, 7].Value = dr["brand_id"].ToString();
                     wSheet.Cells[excelRow, 8].Value = dr["cust_code"].ToString();
                     wSheet.Cells[excelRow, 9].Value = dr["create_by"].ToString();
@@ -258,8 +258,8 @@ namespace cf01.ReportForm
                     
                     wSheet.Cells[excelRow, 23].Value = dr["agent"].ToString();
                     wSheet.Cells[excelRow, 24].Value = dr["order_qty"].ToString();
-                    wSheet.Cells[excelRow, 25].Value = dr["goods_unit"].ToString();
-                    wSheet.Cells[excelRow, 26].Value = dr["act_to_hk_date"].ToString();
+                    wSheet.Cells[excelRow, 25].Value = dr["goods_unit"].ToString().Length >= 3 ? dr["goods_unit"].ToString().Substring(0, 1) : dr["goods_unit"].ToString();
+                    wSheet.Cells[excelRow, 26].Value = dr["act_to_hk_date"].ToString().Length >= 10 ? dr["act_to_hk_date"].ToString().Substring(5, 5) : dr["act_to_hk_date"].ToString();
                     wSheet.Cells[excelRow, 27].Value = dr["act_to_hk_qty_pcs"].ToString();
                     wSheet.Cells[excelRow, 28].Value = dr["id"].ToString();
                     wSheet.Cells[excelRow, 29].Value = dr["customer_goods"].ToString();
@@ -270,9 +270,9 @@ namespace cf01.ReportForm
                     int period_day = dr["period_day"].ToString() != "" ? Convert.ToInt32(dr["period_day"].ToString()) : 0;
                     wSheet.Cells[excelRow, 34].Value = period_day;
                     
-                    wSheet.Cells[excelRow, 35].Value = dr["pmc_req_hk_date"].ToString();
+                    wSheet.Cells[excelRow, 35].Value = dr["pmc_req_hk_date"].ToString().Length >= 10 ? dr["pmc_req_hk_date"].ToString().Substring(5, 5) : dr["pmc_req_hk_date"].ToString();
                     wSheet.Cells[excelRow, 36].Value = dr["rt_plate_remark"].ToString();
-                    wSheet.Cells[excelRow, 37].Value = dr["rt_plate_date"].ToString();
+                    wSheet.Cells[excelRow, 37].Value = dr["pmc_req_hk_date"].ToString().Length >= 10 ? dr["pmc_req_hk_date"].ToString().Substring(5, 5) : dr["rt_plate_date"].ToString();
                     wSheet.Row(excelRow).Height = 20; // 设置第 1 行的高度为 20 点
 
                     //if (period_day > 0)
@@ -290,12 +290,12 @@ namespace cf01.ReportForm
                     excelRow++;
                 }
                 excelRow--;
-                wSheet.Column(1).Width = 10;
+                wSheet.Column(1).Width = 6;
                 wSheet.Column(2).Width = 6;
                 wSheet.Column(3).Width = 10;
-                wSheet.Column(4).Width = 10;
-                wSheet.Column(5).Width = 10;
-                wSheet.Column(6).Width = 16;
+                wSheet.Column(4).Width = 6;
+                wSheet.Column(5).Width = 6;
+                wSheet.Column(6).Width = 6;
                 wSheet.Column(7).Width = 12;
                 wSheet.Column(8).Width = 12;
                 wSheet.Column(9).Width = 8;
@@ -314,7 +314,7 @@ namespace cf01.ReportForm
                 wSheet.Column(22).Width = 28;
                 wSheet.Column(23).Width = 10;
                 wSheet.Column(24).Width = 8;
-                wSheet.Column(25).Width = 10;
+                wSheet.Column(25).Width = 4;
                 wSheet.Column(26).Width = 10;
                 wSheet.Column(27).Width = 12;
                 wSheet.Column(28).Width = 16;
@@ -379,6 +379,20 @@ namespace cf01.ReportForm
 
                 // 设置整个表格内容自动换行
                 tableCells.Style.WrapText = true;
+
+                // 設置自動調整行高
+                int lastRow = wSheet.Dimension.End.Row;
+                lastCol = wSheet.Dimension.End.Column;
+
+                // 自动换行
+                wSheet.Cells[1, 1, lastRow, lastCol].Style.WrapText = true;
+
+                // 自动调整行高
+                for (int i = 1; i <= lastRow; i++)
+                {
+                    wSheet.Row(i).CustomHeight = false;
+                }
+
 
                 // 保存 Excel 文件
                 FileInfo file = new FileInfo(fileName);

@@ -323,7 +323,7 @@ namespace cf01.Forms
         {
             dtOcImport = clsOcImport.GetOcData(select_flag,txtDocId.Text.Trim(),txtDateFind.Text);
             dgvDetails.DataSource = dtOcImport;
-            dtOcBom = clsOcImport.GetOcBom();
+            dtOcBom = clsOcImport.GetOcBom("");
         }
 
         private void btnSave_Click(object sender, EventArgs e)

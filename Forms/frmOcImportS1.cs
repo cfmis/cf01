@@ -36,7 +36,6 @@ namespace cf01.Forms
         private void frmOcImput_Load(object sender, EventArgs e)
         {
             InitData();
-            GetOcData("1");
 
         }
         private void InitData()
@@ -94,13 +93,23 @@ namespace cf01.Forms
             rlkOc_type.DataSource = clsBaseData.GetOcType();
             rlkOc_type.ValueMember = "id";
             rlkOc_type.DisplayMember = "id";
+
+            dtOcDetails = frmOcImportS.dtOcDetails.Copy();
+            gcOcDetails.DataSource = dtOcDetails;
+            dtOcBom = frmOcImportS.dtOcBom.Copy();
+
         }
         private void GetOcData(string select_flag)
         {
-
-            dtOcDetails = frmOcImportS.dtOcDetails;
+            string id = "FD-20261214162223";
+            dtOcDetails = clsOcImport.GetOcData(select_flag, id, "2026/12/02");
             gcOcDetails.DataSource = dtOcDetails;
-            dtOcBom = frmOcImportS.dtOcBom;
+            dtOcBom = clsOcImport.GetOcBom(id);
+            //dtOcDetails.Clear();
+            //foreach (DataRow row in dtOc.Rows)
+            //{
+            //    dtOcDetails.ImportRow(row);
+            //}
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -596,6 +605,11 @@ namespace cf01.Forms
                 return -1;
 
             return dt.Rows.IndexOf(dr);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            GetOcData("1");
         }
     }
 }

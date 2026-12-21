@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOcImportS1));
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode2 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode3 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode4 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode5 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode6 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode7 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode8 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode9 = new DevExpress.XtraGrid.GridLevelNode();
             this.toolstrip1 = new System.Windows.Forms.ToolStrip();
             this.btnExit = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
@@ -120,6 +120,7 @@
             this.gridColumn16 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn17 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn18 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn19 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemTextEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemLookUpEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
@@ -173,7 +174,10 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnDeleteBom = new System.Windows.Forms.Button();
             this.btnAddBom = new System.Windows.Forms.Button();
-            this.gridColumn19 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn20 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn21 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn22 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.button1 = new System.Windows.Forms.Button();
             this.toolstrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvOcDetails)).BeginInit();
@@ -579,13 +583,13 @@
             // gcOcDetails
             // 
             this.gcOcDetails.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridLevelNode1.RelationName = "Level1";
-            gridLevelNode2.RelationName = "Level2";
-            gridLevelNode3.RelationName = "Level3";
+            gridLevelNode4.RelationName = "Level1";
+            gridLevelNode5.RelationName = "Level2";
+            gridLevelNode6.RelationName = "Level3";
             this.gcOcDetails.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode1,
-            gridLevelNode2,
-            gridLevelNode3});
+            gridLevelNode4,
+            gridLevelNode5,
+            gridLevelNode6});
             this.gcOcDetails.Location = new System.Drawing.Point(0, 38);
             this.gcOcDetails.MainView = this.gvOcDetails;
             this.gcOcDetails.Name = "gcOcDetails";
@@ -650,7 +654,10 @@
             this.gridColumn16,
             this.gridColumn17,
             this.gridColumn18,
-            this.gridColumn19});
+            this.gridColumn19,
+            this.gridColumn20,
+            this.gridColumn21,
+            this.gridColumn22});
             this.gvOcDetails.FooterPanelHeight = 30;
             this.gvOcDetails.GridControl = this.gcOcDetails;
             this.gvOcDetails.IndicatorWidth = 40;
@@ -988,6 +995,14 @@
             this.gridColumn18.VisibleIndex = 24;
             this.gridColumn18.Width = 80;
             // 
+            // gridColumn19
+            // 
+            this.gridColumn19.Caption = "客戶PO";
+            this.gridColumn19.FieldName = "po";
+            this.gridColumn19.Name = "gridColumn19";
+            this.gridColumn19.Visible = true;
+            this.gridColumn19.VisibleIndex = 25;
+            // 
             // repositoryItemLookUpEdit4
             // 
             this.repositoryItemLookUpEdit4.AutoHeight = false;
@@ -1162,13 +1177,13 @@
             // gcOcBom
             // 
             this.gcOcBom.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridLevelNode4.RelationName = "Level1";
-            gridLevelNode5.RelationName = "Level2";
-            gridLevelNode6.RelationName = "Level3";
+            gridLevelNode7.RelationName = "Level1";
+            gridLevelNode8.RelationName = "Level2";
+            gridLevelNode9.RelationName = "Level3";
             this.gcOcBom.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode4,
-            gridLevelNode5,
-            gridLevelNode6});
+            gridLevelNode7,
+            gridLevelNode8,
+            gridLevelNode9});
             this.gcOcBom.Location = new System.Drawing.Point(0, 35);
             this.gcOcBom.MainView = this.gvOcBom;
             this.gcOcBom.Name = "gcOcBom";
@@ -1500,19 +1515,46 @@
             this.btnAddBom.UseVisualStyleBackColor = true;
             this.btnAddBom.Click += new System.EventHandler(this.btnAddBom_Click);
             // 
-            // gridColumn19
+            // gridColumn20
             // 
-            this.gridColumn19.Caption = "客戶PO";
-            this.gridColumn19.FieldName = "po";
-            this.gridColumn19.Name = "gridColumn19";
-            this.gridColumn19.Visible = true;
-            this.gridColumn19.VisibleIndex = 25;
+            this.gridColumn20.Caption = "參考OC";
+            this.gridColumn20.FieldName = "ref_oc_id";
+            this.gridColumn20.Name = "gridColumn20";
+            this.gridColumn20.Visible = true;
+            this.gridColumn20.VisibleIndex = 26;
+            // 
+            // gridColumn21
+            // 
+            this.gridColumn21.Caption = "參考版本";
+            this.gridColumn21.FieldName = "ref_oc_ver";
+            this.gridColumn21.Name = "gridColumn21";
+            this.gridColumn21.Visible = true;
+            this.gridColumn21.VisibleIndex = 27;
+            // 
+            // gridColumn22
+            // 
+            this.gridColumn22.Caption = "參考序號";
+            this.gridColumn22.FieldName = "ref_oc_seq";
+            this.gridColumn22.Name = "gridColumn22";
+            this.gridColumn22.Visible = true;
+            this.gridColumn22.VisibleIndex = 28;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(480, 9);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 41;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // frmOcImportS1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1397, 673);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.gcOcDetails);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.toolstrip1);
@@ -1721,5 +1763,9 @@
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit rlkUnit1;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit rlkCurr;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn19;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn20;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn21;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn22;
+        private System.Windows.Forms.Button button1;
     }
 }

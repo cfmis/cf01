@@ -291,7 +291,7 @@ namespace cf01.Forms
             dtOcImport = clsOcImport.GetOcData(select_flag,txtDocId.Text.Trim(),"2026/12/02");
             gcOcDetails.DataSource = dtOcImport;
             dtOcDetails = clsOcImport.GetOcData(select_flag, txtDocId.Text.Trim(), "2026/12/02");
-            dtOcBom = clsOcImport.GetOcBom();
+            dtOcBom = clsOcImport.GetOcBom("");
             //for (int i=0;i<frmOcImportS.dtOcImport.Rows.Count;i++)
             //{
 
