@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOcImportS1));
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode2 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode3 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode4 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode5 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode6 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode7 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode8 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode9 = new DevExpress.XtraGrid.GridLevelNode();
             this.toolstrip1 = new System.Windows.Forms.ToolStrip();
             this.btnExit = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
@@ -121,6 +121,9 @@
             this.gridColumn17 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn18 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn19 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn20 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn21 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn22 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemTextEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemLookUpEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
@@ -174,9 +177,6 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnDeleteBom = new System.Windows.Forms.Button();
             this.btnAddBom = new System.Windows.Forms.Button();
-            this.gridColumn20 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn21 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn22 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.button1 = new System.Windows.Forms.Button();
             this.toolstrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).BeginInit();
@@ -583,13 +583,13 @@
             // gcOcDetails
             // 
             this.gcOcDetails.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridLevelNode4.RelationName = "Level1";
-            gridLevelNode5.RelationName = "Level2";
-            gridLevelNode6.RelationName = "Level3";
+            gridLevelNode1.RelationName = "Level1";
+            gridLevelNode2.RelationName = "Level2";
+            gridLevelNode3.RelationName = "Level3";
             this.gcOcDetails.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode4,
-            gridLevelNode5,
-            gridLevelNode6});
+            gridLevelNode1,
+            gridLevelNode2,
+            gridLevelNode3});
             this.gcOcDetails.Location = new System.Drawing.Point(0, 38);
             this.gcOcDetails.MainView = this.gvOcDetails;
             this.gcOcDetails.Name = "gcOcDetails";
@@ -702,7 +702,7 @@
             this.gclQty.AppearanceHeader.Options.UseTextOptions = true;
             this.gclQty.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.gclQty.Caption = "數量";
-            this.gclQty.DisplayFormat.FormatString = "#,##0.00";
+            this.gclQty.DisplayFormat.FormatString = "#,###";
             this.gclQty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gclQty.FieldName = "qty";
             this.gclQty.Fixed = DevExpress.XtraGrid.Columns.FixedStyle.Left;
@@ -1003,6 +1003,30 @@
             this.gridColumn19.Visible = true;
             this.gridColumn19.VisibleIndex = 25;
             // 
+            // gridColumn20
+            // 
+            this.gridColumn20.Caption = "參考OC";
+            this.gridColumn20.FieldName = "ref_oc_id";
+            this.gridColumn20.Name = "gridColumn20";
+            this.gridColumn20.Visible = true;
+            this.gridColumn20.VisibleIndex = 26;
+            // 
+            // gridColumn21
+            // 
+            this.gridColumn21.Caption = "參考版本";
+            this.gridColumn21.FieldName = "ref_oc_ver";
+            this.gridColumn21.Name = "gridColumn21";
+            this.gridColumn21.Visible = true;
+            this.gridColumn21.VisibleIndex = 27;
+            // 
+            // gridColumn22
+            // 
+            this.gridColumn22.Caption = "參考序號";
+            this.gridColumn22.FieldName = "ref_oc_seq";
+            this.gridColumn22.Name = "gridColumn22";
+            this.gridColumn22.Visible = true;
+            this.gridColumn22.VisibleIndex = 28;
+            // 
             // repositoryItemLookUpEdit4
             // 
             this.repositoryItemLookUpEdit4.AutoHeight = false;
@@ -1177,13 +1201,13 @@
             // gcOcBom
             // 
             this.gcOcBom.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridLevelNode7.RelationName = "Level1";
-            gridLevelNode8.RelationName = "Level2";
-            gridLevelNode9.RelationName = "Level3";
+            gridLevelNode4.RelationName = "Level1";
+            gridLevelNode5.RelationName = "Level2";
+            gridLevelNode6.RelationName = "Level3";
             this.gcOcBom.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode7,
-            gridLevelNode8,
-            gridLevelNode9});
+            gridLevelNode4,
+            gridLevelNode5,
+            gridLevelNode6});
             this.gcOcBom.Location = new System.Drawing.Point(0, 35);
             this.gcOcBom.MainView = this.gvOcBom;
             this.gcOcBom.Name = "gcOcBom";
@@ -1514,30 +1538,6 @@
             this.btnAddBom.Text = "新增條目(&A)";
             this.btnAddBom.UseVisualStyleBackColor = true;
             this.btnAddBom.Click += new System.EventHandler(this.btnAddBom_Click);
-            // 
-            // gridColumn20
-            // 
-            this.gridColumn20.Caption = "參考OC";
-            this.gridColumn20.FieldName = "ref_oc_id";
-            this.gridColumn20.Name = "gridColumn20";
-            this.gridColumn20.Visible = true;
-            this.gridColumn20.VisibleIndex = 26;
-            // 
-            // gridColumn21
-            // 
-            this.gridColumn21.Caption = "參考版本";
-            this.gridColumn21.FieldName = "ref_oc_ver";
-            this.gridColumn21.Name = "gridColumn21";
-            this.gridColumn21.Visible = true;
-            this.gridColumn21.VisibleIndex = 27;
-            // 
-            // gridColumn22
-            // 
-            this.gridColumn22.Caption = "參考序號";
-            this.gridColumn22.FieldName = "ref_oc_seq";
-            this.gridColumn22.Name = "gridColumn22";
-            this.gridColumn22.Visible = true;
-            this.gridColumn22.VisibleIndex = 28;
             // 
             // button1
             // 

@@ -41,7 +41,18 @@
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.btnShow = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.btnSetBaseData = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.button2 = new System.Windows.Forms.Button();
+            this.cmbGoods_unit = new System.Windows.Forms.ComboBox();
+            this.cmbM_id = new System.Windows.Forms.ComboBox();
+            this.cmbP_unit = new System.Windows.Forms.ComboBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.txtRef_oc = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
@@ -55,6 +66,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtCust = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.txtPoNo = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.txtBrand = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.txtMoType = new System.Windows.Forms.TextBox();
@@ -108,10 +121,14 @@
             this.gclmo_id = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclgoos_id = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclgoods_cname = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gcltran_qty = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gclunit = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gcltran_weg = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclSize_id = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclSize_name = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclColor_id = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclColor = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclQty = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclsec_unit = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclCf_brand_id = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclBrand_id = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemTextEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemLookUpEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
@@ -131,8 +148,6 @@
             this.luePrdGroup = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemTextEdit11 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.btnPrdItemFind = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
-            this.label7 = new System.Windows.Forms.Label();
-            this.txtPoNo = new System.Windows.Forms.TextBox();
             this.toolstrip1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderDate.Properties)).BeginInit();
@@ -171,7 +186,9 @@
             this.btnConfirm,
             this.toolStripSeparator2,
             this.btnShow,
-            this.toolStripSeparator1});
+            this.toolStripSeparator1,
+            this.btnSetBaseData,
+            this.toolStripSeparator3});
             this.toolstrip1.Location = new System.Drawing.Point(0, 0);
             this.toolstrip1.Name = "toolstrip1";
             this.toolstrip1.Size = new System.Drawing.Size(1397, 38);
@@ -242,9 +259,34 @@
             this.toolStripSeparator1.Name = "toolStripSeparator1";
             this.toolStripSeparator1.Size = new System.Drawing.Size(6, 38);
             // 
+            // btnSetBaseData
+            // 
+            this.btnSetBaseData.AutoSize = false;
+            this.btnSetBaseData.Image = ((System.Drawing.Image)(resources.GetObject("btnSetBaseData.Image")));
+            this.btnSetBaseData.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btnSetBaseData.Name = "btnSetBaseData";
+            this.btnSetBaseData.Size = new System.Drawing.Size(100, 35);
+            this.btnSetBaseData.Text = "設置基本資料";
+            this.btnSetBaseData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.btnSetBaseData.Click += new System.EventHandler(this.btnSetBaseData_Click);
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(6, 38);
+            // 
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel1.Controls.Add(this.button2);
+            this.panel1.Controls.Add(this.cmbGoods_unit);
+            this.panel1.Controls.Add(this.cmbM_id);
+            this.panel1.Controls.Add(this.cmbP_unit);
+            this.panel1.Controls.Add(this.label10);
+            this.panel1.Controls.Add(this.label9);
+            this.panel1.Controls.Add(this.label11);
+            this.panel1.Controls.Add(this.txtRef_oc);
+            this.panel1.Controls.Add(this.label12);
             this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.textBox2);
             this.panel1.Controls.Add(this.textBox1);
@@ -270,37 +312,127 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 38);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1397, 89);
+            this.panel1.Size = new System.Drawing.Size(1397, 112);
             this.panel1.TabIndex = 11;
+            // 
+            // button2
+            // 
+            this.button2.Enabled = false;
+            this.button2.Location = new System.Drawing.Point(1233, 23);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(103, 23);
+            this.button2.TabIndex = 34;
+            this.button2.Text = "匯入Excel到DT";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Visible = false;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
+            // 
+            // cmbGoods_unit
+            // 
+            this.cmbGoods_unit.Font = new System.Drawing.Font("新細明體", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.cmbGoods_unit.FormattingEnabled = true;
+            this.cmbGoods_unit.Location = new System.Drawing.Point(71, 83);
+            this.cmbGoods_unit.Name = "cmbGoods_unit";
+            this.cmbGoods_unit.Size = new System.Drawing.Size(96, 21);
+            this.cmbGoods_unit.TabIndex = 31;
+            // 
+            // cmbM_id
+            // 
+            this.cmbM_id.Font = new System.Drawing.Font("新細明體", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.cmbM_id.FormattingEnabled = true;
+            this.cmbM_id.Location = new System.Drawing.Point(405, 83);
+            this.cmbM_id.Name = "cmbM_id";
+            this.cmbM_id.Size = new System.Drawing.Size(96, 21);
+            this.cmbM_id.TabIndex = 32;
+            // 
+            // cmbP_unit
+            // 
+            this.cmbP_unit.Font = new System.Drawing.Font("新細明體", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.cmbP_unit.FormattingEnabled = true;
+            this.cmbP_unit.Location = new System.Drawing.Point(238, 83);
+            this.cmbP_unit.Name = "cmbP_unit";
+            this.cmbP_unit.Size = new System.Drawing.Size(102, 21);
+            this.cmbP_unit.TabIndex = 33;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(346, 87);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(56, 12);
+            this.label10.TabIndex = 26;
+            this.label10.Text = "貨幣代號:";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(9, 87);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(56, 12);
+            this.label9.TabIndex = 27;
+            this.label9.Text = "數量單位:";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(176, 87);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(56, 12);
+            this.label11.TabIndex = 28;
+            this.label11.Text = "單價單位:";
+            // 
+            // txtRef_oc
+            // 
+            this.txtRef_oc.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtRef_oc.Location = new System.Drawing.Point(632, 82);
+            this.txtRef_oc.MaxLength = 20;
+            this.txtRef_oc.Name = "txtRef_oc";
+            this.txtRef_oc.Size = new System.Drawing.Size(150, 22);
+            this.txtRef_oc.TabIndex = 30;
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Location = new System.Drawing.Point(578, 87);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(48, 12);
+            this.label12.TabIndex = 29;
+            this.label12.Text = "參考OC:";
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(1233, 47);
+            this.button1.Enabled = false;
+            this.button1.Location = new System.Drawing.Point(1233, 56);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.Size = new System.Drawing.Size(103, 23);
             this.button1.TabIndex = 13;
-            this.button1.Text = "button1";
+            this.button1.Text = "產生F0流水號";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Visible = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // textBox2
             // 
-            this.textBox2.Location = new System.Drawing.Point(1059, 52);
+            this.textBox2.Enabled = false;
+            this.textBox2.Location = new System.Drawing.Point(1059, 61);
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(100, 22);
             this.textBox2.TabIndex = 12;
+            this.textBox2.Visible = false;
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(913, 52);
+            this.textBox1.Enabled = false;
+            this.textBox1.Location = new System.Drawing.Point(913, 61);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(100, 22);
             this.textBox1.TabIndex = 12;
+            this.textBox1.Visible = false;
             // 
             // txtDocId
             // 
             this.txtDocId.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtDocId.Location = new System.Drawing.Point(632, 19);
+            this.txtDocId.Location = new System.Drawing.Point(632, 28);
             this.txtDocId.MaxLength = 50;
             this.txtDocId.Name = "txtDocId";
             this.txtDocId.Size = new System.Drawing.Size(381, 22);
@@ -308,17 +440,17 @@
             // 
             // txtOrderDate
             // 
-            this.txtOrderDate.Location = new System.Drawing.Point(238, 21);
+            this.txtOrderDate.Location = new System.Drawing.Point(238, 30);
             this.txtOrderDate.Name = "txtOrderDate";
             this.txtOrderDate.Properties.Mask.EditMask = "9999/99/99";
             this.txtOrderDate.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Simple;
-            this.txtOrderDate.Size = new System.Drawing.Size(96, 20);
+            this.txtOrderDate.Size = new System.Drawing.Size(102, 20);
             this.txtOrderDate.TabIndex = 9;
             // 
             // lblOrderDate
             // 
             this.lblOrderDate.AutoSize = true;
-            this.lblOrderDate.Location = new System.Drawing.Point(176, 25);
+            this.lblOrderDate.Location = new System.Drawing.Point(176, 34);
             this.lblOrderDate.Name = "lblOrderDate";
             this.lblOrderDate.Size = new System.Drawing.Size(56, 12);
             this.lblOrderDate.TabIndex = 10;
@@ -328,7 +460,7 @@
             // 
             this.cmbSeason.Font = new System.Drawing.Font("新細明體", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.cmbSeason.FormattingEnabled = true;
-            this.cmbSeason.Location = new System.Drawing.Point(632, 48);
+            this.cmbSeason.Location = new System.Drawing.Point(405, 57);
             this.cmbSeason.Name = "cmbSeason";
             this.cmbSeason.Size = new System.Drawing.Size(96, 21);
             this.cmbSeason.TabIndex = 2;
@@ -337,17 +469,17 @@
             // 
             this.cmbOcType.Font = new System.Drawing.Font("新細明體", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.cmbOcType.FormattingEnabled = true;
-            this.cmbOcType.Location = new System.Drawing.Point(71, 20);
+            this.cmbOcType.Location = new System.Drawing.Point(71, 29);
             this.cmbOcType.MaxLength = 1;
             this.cmbOcType.Name = "cmbOcType";
-            this.cmbOcType.Size = new System.Drawing.Size(44, 21);
+            this.cmbOcType.Size = new System.Drawing.Size(96, 21);
             this.cmbOcType.TabIndex = 2;
             // 
             // cmbMoGroup
             // 
             this.cmbMoGroup.Font = new System.Drawing.Font("新細明體", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.cmbMoGroup.FormattingEnabled = true;
-            this.cmbMoGroup.Location = new System.Drawing.Point(505, 20);
+            this.cmbMoGroup.Location = new System.Drawing.Point(505, 29);
             this.cmbMoGroup.MaxLength = 1;
             this.cmbMoGroup.Name = "cmbMoGroup";
             this.cmbMoGroup.Size = new System.Drawing.Size(44, 21);
@@ -364,7 +496,7 @@
             "J",
             "K",
             "P"});
-            this.cmbMoDep.Location = new System.Drawing.Point(455, 20);
+            this.cmbMoDep.Location = new System.Drawing.Point(455, 29);
             this.cmbMoDep.MaxLength = 1;
             this.cmbMoDep.Name = "cmbMoDep";
             this.cmbMoDep.Size = new System.Drawing.Size(44, 21);
@@ -373,7 +505,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(594, 52);
+            this.label2.Location = new System.Drawing.Point(370, 61);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(32, 12);
             this.label2.TabIndex = 0;
@@ -382,7 +514,7 @@
             // txtCust
             // 
             this.txtCust.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtCust.Location = new System.Drawing.Point(71, 47);
+            this.txtCust.Location = new System.Drawing.Point(71, 56);
             this.txtCust.MaxLength = 8;
             this.txtCust.Name = "txtCust";
             this.txtCust.Size = new System.Drawing.Size(96, 22);
@@ -391,25 +523,43 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(9, 52);
+            this.label5.Location = new System.Drawing.Point(9, 61);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(56, 12);
             this.label5.TabIndex = 0;
             this.label5.Text = "客戶編號:";
             // 
+            // txtPoNo
+            // 
+            this.txtPoNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtPoNo.Location = new System.Drawing.Point(632, 56);
+            this.txtPoNo.MaxLength = 0;
+            this.txtPoNo.Name = "txtPoNo";
+            this.txtPoNo.Size = new System.Drawing.Size(150, 22);
+            this.txtPoNo.TabIndex = 1;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(580, 61);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(46, 12);
+            this.label7.TabIndex = 0;
+            this.label7.Text = "客戶PO:";
+            // 
             // txtBrand
             // 
             this.txtBrand.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtBrand.Location = new System.Drawing.Point(238, 47);
+            this.txtBrand.Location = new System.Drawing.Point(238, 56);
             this.txtBrand.MaxLength = 8;
             this.txtBrand.Name = "txtBrand";
-            this.txtBrand.Size = new System.Drawing.Size(96, 22);
+            this.txtBrand.Size = new System.Drawing.Size(102, 22);
             this.txtBrand.TabIndex = 1;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(176, 52);
+            this.label3.Location = new System.Drawing.Point(176, 61);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(56, 12);
             this.label3.TabIndex = 0;
@@ -418,7 +568,7 @@
             // txtMoType
             // 
             this.txtMoType.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtMoType.Location = new System.Drawing.Point(405, 19);
+            this.txtMoType.Location = new System.Drawing.Point(405, 28);
             this.txtMoType.MaxLength = 1;
             this.txtMoType.Name = "txtMoType";
             this.txtMoType.Size = new System.Drawing.Size(44, 22);
@@ -427,7 +577,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(15, 25);
+            this.label6.Location = new System.Drawing.Point(15, 34);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(48, 12);
             this.label6.TabIndex = 0;
@@ -436,7 +586,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(8, 6);
+            this.label4.Location = new System.Drawing.Point(8, 8);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(269, 12);
             this.label4.TabIndex = 0;
@@ -445,7 +595,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(570, 25);
+            this.label8.Location = new System.Drawing.Point(570, 34);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(56, 12);
             this.label8.TabIndex = 0;
@@ -454,7 +604,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(346, 25);
+            this.label1.Location = new System.Drawing.Point(346, 34);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(56, 12);
             this.label1.TabIndex = 0;
@@ -715,7 +865,7 @@
             gridLevelNode1,
             gridLevelNode2,
             gridLevelNode3});
-            this.gcOcDetails.Location = new System.Drawing.Point(0, 127);
+            this.gcOcDetails.Location = new System.Drawing.Point(0, 150);
             this.gcOcDetails.MainView = this.gvOcDetails;
             this.gcOcDetails.Name = "gcOcDetails";
             this.gcOcDetails.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
@@ -738,7 +888,7 @@
             this.luePrdGroup,
             this.repositoryItemTextEdit11,
             this.btnPrdItemFind});
-            this.gcOcDetails.Size = new System.Drawing.Size(1397, 546);
+            this.gcOcDetails.Size = new System.Drawing.Size(1397, 523);
             this.gcOcDetails.TabIndex = 39;
             this.gcOcDetails.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvOcDetails});
@@ -751,10 +901,14 @@
             this.gclmo_id,
             this.gclgoos_id,
             this.gclgoods_cname,
-            this.gcltran_qty,
-            this.gclunit,
-            this.gcltran_weg,
-            this.gclsec_unit});
+            this.gclSize_id,
+            this.gclSize_name,
+            this.gclColor_id,
+            this.gclColor,
+            this.gclQty,
+            this.gclsec_unit,
+            this.gclCf_brand_id,
+            this.gclBrand_id});
             this.gvOcDetails.FooterPanelHeight = 30;
             this.gvOcDetails.GridControl = this.gcOcDetails;
             this.gvOcDetails.IndicatorWidth = 40;
@@ -808,37 +962,51 @@
             this.gclgoods_cname.VisibleIndex = 3;
             this.gclgoods_cname.Width = 380;
             // 
-            // gcltran_qty
+            // gclSize_id
             // 
-            this.gcltran_qty.Caption = "Size";
-            this.gcltran_qty.DisplayFormat.FormatString = "#,##0";
-            this.gcltran_qty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.gcltran_qty.FieldName = "size_name";
-            this.gcltran_qty.Name = "gcltran_qty";
-            this.gcltran_qty.Visible = true;
-            this.gcltran_qty.VisibleIndex = 4;
-            this.gcltran_qty.Width = 90;
+            this.gclSize_id.Caption = "尺寸代號";
+            this.gclSize_id.FieldName = "size_id";
+            this.gclSize_id.Name = "gclSize_id";
+            this.gclSize_id.Visible = true;
+            this.gclSize_id.VisibleIndex = 4;
             // 
-            // gclunit
+            // gclSize_name
             // 
-            this.gclunit.Caption = "Color";
-            this.gclunit.FieldName = "color";
-            this.gclunit.Name = "gclunit";
-            this.gclunit.Visible = true;
-            this.gclunit.VisibleIndex = 5;
-            this.gclunit.Width = 211;
+            this.gclSize_name.Caption = "尺寸描述";
+            this.gclSize_name.FieldName = "size_name";
+            this.gclSize_name.Name = "gclSize_name";
+            this.gclSize_name.Visible = true;
+            this.gclSize_name.VisibleIndex = 5;
+            this.gclSize_name.Width = 90;
             // 
-            // gcltran_weg
+            // gclColor_id
             // 
-            this.gcltran_weg.AppearanceHeader.Options.UseTextOptions = true;
-            this.gcltran_weg.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.gcltran_weg.Caption = "Qty Grs";
-            this.gcltran_weg.DisplayFormat.FormatString = "#,##0.00";
-            this.gcltran_weg.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.gcltran_weg.FieldName = "qty";
-            this.gcltran_weg.Name = "gcltran_weg";
-            this.gcltran_weg.Visible = true;
-            this.gcltran_weg.VisibleIndex = 6;
+            this.gclColor_id.Caption = "顏色代號";
+            this.gclColor_id.FieldName = "color_id";
+            this.gclColor_id.Name = "gclColor_id";
+            this.gclColor_id.Visible = true;
+            this.gclColor_id.VisibleIndex = 6;
+            // 
+            // gclColor
+            // 
+            this.gclColor.Caption = "Color";
+            this.gclColor.FieldName = "color";
+            this.gclColor.Name = "gclColor";
+            this.gclColor.Visible = true;
+            this.gclColor.VisibleIndex = 7;
+            this.gclColor.Width = 211;
+            // 
+            // gclQty
+            // 
+            this.gclQty.AppearanceHeader.Options.UseTextOptions = true;
+            this.gclQty.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.gclQty.Caption = "Qty";
+            this.gclQty.DisplayFormat.FormatString = "#,###";
+            this.gclQty.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gclQty.FieldName = "qty";
+            this.gclQty.Name = "gclQty";
+            this.gclQty.Visible = true;
+            this.gclQty.VisibleIndex = 8;
             // 
             // gclsec_unit
             // 
@@ -846,7 +1014,25 @@
             this.gclsec_unit.FieldName = "rm_no";
             this.gclsec_unit.Name = "gclsec_unit";
             this.gclsec_unit.Visible = true;
-            this.gclsec_unit.VisibleIndex = 7;
+            this.gclsec_unit.VisibleIndex = 9;
+            // 
+            // gclCf_brand_id
+            // 
+            this.gclCf_brand_id.Caption = "牌子編號";
+            this.gclCf_brand_id.FieldName = "cf_brand_id";
+            this.gclCf_brand_id.Name = "gclCf_brand_id";
+            this.gclCf_brand_id.Visible = true;
+            this.gclCf_brand_id.VisibleIndex = 10;
+            this.gclCf_brand_id.Width = 100;
+            // 
+            // gclBrand_id
+            // 
+            this.gclBrand_id.Caption = "牌子描述";
+            this.gclBrand_id.FieldName = "brand_id";
+            this.gclBrand_id.Name = "gclBrand_id";
+            this.gclBrand_id.Visible = true;
+            this.gclBrand_id.VisibleIndex = 11;
+            this.gclBrand_id.Width = 160;
             // 
             // repositoryItemLookUpEdit4
             // 
@@ -1009,24 +1195,6 @@
             new DevExpress.XtraEditors.Controls.EditorButton()});
             this.btnPrdItemFind.Name = "btnPrdItemFind";
             // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(356, 52);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(46, 12);
-            this.label7.TabIndex = 0;
-            this.label7.Text = "客戶PO:";
-            // 
-            // txtPoNo
-            // 
-            this.txtPoNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtPoNo.Location = new System.Drawing.Point(405, 47);
-            this.txtPoNo.MaxLength = 0;
-            this.txtPoNo.Name = "txtPoNo";
-            this.txtPoNo.Size = new System.Drawing.Size(144, 22);
-            this.txtPoNo.TabIndex = 1;
-            // 
             // frmOcImportS
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1145,9 +1313,9 @@
         private DevExpress.XtraGrid.Columns.GridColumn gclmo_id;
         private DevExpress.XtraGrid.Columns.GridColumn gclgoos_id;
         private DevExpress.XtraGrid.Columns.GridColumn gclgoods_cname;
-        private DevExpress.XtraGrid.Columns.GridColumn gcltran_qty;
-        private DevExpress.XtraGrid.Columns.GridColumn gclunit;
-        private DevExpress.XtraGrid.Columns.GridColumn gcltran_weg;
+        private DevExpress.XtraGrid.Columns.GridColumn gclSize_name;
+        private DevExpress.XtraGrid.Columns.GridColumn gclColor;
+        private DevExpress.XtraGrid.Columns.GridColumn gclQty;
         private DevExpress.XtraGrid.Columns.GridColumn gclsec_unit;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit4;
         private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit2;
@@ -1173,5 +1341,20 @@
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.TextBox txtPoNo;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.ToolStripButton btnSetBaseData;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
+        private System.Windows.Forms.ComboBox cmbGoods_unit;
+        private System.Windows.Forms.ComboBox cmbM_id;
+        private System.Windows.Forms.ComboBox cmbP_unit;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.TextBox txtRef_oc;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Button button2;
+        private DevExpress.XtraGrid.Columns.GridColumn gclBrand_id;
+        private DevExpress.XtraGrid.Columns.GridColumn gclCf_brand_id;
+        private DevExpress.XtraGrid.Columns.GridColumn gclSize_id;
+        private DevExpress.XtraGrid.Columns.GridColumn gclColor_id;
     }
 }

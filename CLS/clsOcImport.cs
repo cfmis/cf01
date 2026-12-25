@@ -77,33 +77,33 @@ namespace cf01.CLS
                 int id = drOc["id"].ToString().Trim() != "" ? Convert.ToInt32(drOc["id"]) : 0;
                 if (id == 0)
                 {
-                    strSql = @"insert into so_oc_import (cust_code,cs_order,item_code, item_name,color,season
+                    strSql = @"insert into so_oc_import (cust_code,cs_order,item_code, item_name,color,color_id,season
                 ,m_s,buyer,cancel,unit_price,curr,qty,unit,amt,product_date,po,po_batch,po_date
                 ,ship_to,delivery,color_confirm,rm_no,revise_date,remarks,season1,division,order_purpose
-                ,size_name,table_head,brand_id,season_id,mo_type,mo_dep,mo_group
+                ,size_name,size_id,table_head,brand_id,cf_brand_id,season_id,mo_type,mo_dep,mo_group
                 ,oc_type,order_date,hk_req_date,state,import_flag,doc_id
-                ,ref_oc_id,ref_oc_ver,ref_oc_seq
+                ,ref_oc_id,ref_oc_ver,ref_oc_seq,ref_oc_id_base
                 ,sequence_id,ref_mo_id,goods_id,goods_name,p_unit,p_sequence_id
                 ,create_user,create_time)
-                Values ( @cust_code,@cs_order,@item_code, @item_name,@color,@season
+                Values ( @cust_code,@cs_order,@item_code, @item_name,@color,@color_id,@season
                 ,@m_s,@buyer,@cancel,@unit_price,@curr,@qty,@unit,@amt,@product_date,@po,@po_batch,@po_date
                 ,@ship_to,@delivery,@color_confirm,@rm_no,@revise_date,@remarks,@season1,@division,@order_purpose
-                ,@size_name,@table_head,@brand_id,@season_id,@mo_type,@mo_dep,@mo_group
+                ,@size_name,@size_id,@table_head,@brand_id,@cf_brand_id,@season_id,@mo_type,@mo_dep,@mo_group
                 ,@oc_type,@order_date,@hk_req_date,@state,@import_flag,@doc_id
-                ,@ref_oc_id,@ref_oc_ver,@ref_oc_seq
+                ,@ref_oc_id,@ref_oc_ver,@ref_oc_seq,@ref_oc_id_base
                 ,@sequence_id,@ref_mo_id,@goods_id,@goods_name,@p_unit,@p_sequence_id
                 ,@create_user,@create_time )";
                 }
                 else
                 {
-                    strSql = @"Update so_oc_import Set cust_code=@cust_code,cs_order=@cs_order,item_code=@item_code, item_name=@item_name,color=@color
+                    strSql = @"Update so_oc_import Set cust_code=@cust_code,cs_order=@cs_order,item_code=@item_code, item_name=@item_name,color=@color,color_id=@color_id
                         ,season=@season,m_s=@m_s,buyer=@buyer,cancel=@cancel,unit_price=@unit_price,curr=@curr,qty=@qty,unit=@unit,amt=@amt
                         ,product_date=@product_date,po=@po,po_batch=@po_batch,po_date=@po_date
                         ,ship_to=@ship_to,delivery=@delivery,color_confirm=@color_confirm,rm_no=@rm_no,revise_date=@revise_date,remarks=@remarks
-                        ,season1=@season1,division=@division,order_purpose=@order_purpose,size_name=@size_name,table_head=@table_head
-                        ,brand_id=@brand_id,season_id=@season_id,mo_type=@mo_type,mo_dep=@mo_dep,mo_group=@mo_group
+                        ,season1=@season1,division=@division,order_purpose=@order_purpose,size_name=@size_name,size_id=@size_id,table_head=@table_head
+                        ,brand_id=@brand_id,brand_id=@cf_brand_id,season_id=@season_id,mo_type=@mo_type,mo_dep=@mo_dep,mo_group=@mo_group
                         ,oc_type=@oc_type,order_date=@order_date,hk_req_date=@hk_req_date,state=@state,import_flag=@import_flag
-                        ,doc_id=@doc_id,ref_oc_id=@ref_oc_id,ref_oc_ver=@ref_oc_ver,ref_oc_seq=@ref_oc_seq
+                        ,doc_id=@doc_id,ref_oc_id=@ref_oc_id,ref_oc_ver=@ref_oc_ver,ref_oc_seq=@ref_oc_seq,ref_oc_id_base=@ref_oc_id_base
                         ,sequence_id=@sequence_id,ref_mo_id=@ref_mo_id,goods_id=@goods_id,goods_name=@goods_name,p_unit=@p_unit
                         ,p_sequence_id=@p_sequence_id,create_user=@create_user,create_time=@create_time
                         Where id=@id ";
@@ -114,6 +114,7 @@ namespace cf01.CLS
                         new SqlParameter("@item_code",drOc["item_code"].ToString().Trim()),
                         new SqlParameter("@item_name",drOc["item_name"].ToString().Trim()),
                         new SqlParameter("@color",drOc["color"].ToString().Trim()),
+                        new SqlParameter("@color_id",drOc["color_id"].ToString().Trim()),
                         new SqlParameter("@season",drOc["season"].ToString().Trim()),
 
                         new SqlParameter("@m_s",drOc["m_s"].ToString().Trim()),
@@ -140,8 +141,10 @@ namespace cf01.CLS
                         new SqlParameter("@order_purpose",drOc["order_purpose"].ToString().Trim()),
 
                         new SqlParameter("@size_name",drOc["size_name"].ToString().Trim()),
+                        new SqlParameter("@size_id",drOc["size_id"].ToString().Trim()),
                         new SqlParameter("@table_head",drOc["table_head"].ToString().Trim()),
                         new SqlParameter("@brand_id",drOc["brand_id"].ToString().Trim()),
+                        new SqlParameter("@cf_brand_id",drOc["cf_brand_id"].ToString().Trim()),
                         new SqlParameter("@season_id",drOc["season_id"].ToString().Trim()),
                         new SqlParameter("@mo_type",drOc["mo_type"].ToString().Trim()),
                         new SqlParameter("@mo_dep",drOc["mo_dep"].ToString().Trim()),
@@ -157,6 +160,8 @@ namespace cf01.CLS
                         new SqlParameter("@ref_oc_id",ref_oc_id),
                         new SqlParameter("@ref_oc_ver",ref_oc_ver),
                         new SqlParameter("@ref_oc_seq",ref_oc_seq),
+                        new SqlParameter("@ref_oc_id",ref_oc_id),
+                        new SqlParameter("@ref_oc_id_base",drOc["ref_oc_id_base"].ToString().Trim()),
 
                         new SqlParameter("@sequence_id",drOc["sequence_id"].ToString().Trim()),
                         new SqlParameter("@ref_mo_id",drOc["ref_mo_id"].ToString().Trim()),
@@ -252,6 +257,17 @@ namespace cf01.CLS
                     row["p_key"] = true;
             }
             return dtBom;
+        }
+        public static string GetColName(string col_flag,string col_name1)
+        {
+            string strSql = "";
+            string col_name2 = "";
+            strSql += " Select col_name2 From so_oc_import_df2 " +
+                " Where col_flag='" + col_flag + "' And col_name1='" + col_name1 + "'";
+            DataTable dtData = clsPublicOfCF01.GetDataTable(strSql);
+            if (dtData.Rows.Count > 0)
+                col_name2 = dtData.Rows[0]["col_name2"].ToString().Trim();
+            return col_name2;
         }
     }
 }

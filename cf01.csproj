@@ -182,6 +182,9 @@
     <Reference Include="EPPlus">
       <HintPath>packages\EPPlus.dll</HintPath>
     </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>packages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Office.Interop.Excel, Version=11.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
       <SpecificVersion>False</SpecificVersion>
@@ -200,6 +203,18 @@
       <HintPath>ExportDll\Microsoft.ReportViewer.WinForms.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="NPOI">
+      <HintPath>packages\NPOI.2.4.1\lib\net40\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML">
+      <HintPath>packages\NPOI.2.4.1\lib\net40\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net">
+      <HintPath>packages\NPOI.2.4.1\lib\net40\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats">
+      <HintPath>packages\NPOI.2.4.1\lib\net40\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
     <Reference Include="Office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <HintPath>packages\MicrosoftOfficeCore.15.0.0\lib\net35\Office.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -382,6 +397,12 @@
     </Compile>
     <Compile Include="Forms\frmMoTask.Designer.cs">
       <DependentUpon>frmMoTask.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmOcImportBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmOcImportBase.Designer.cs">
+      <DependentUpon>frmOcImportBase.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\frmOcImport.cs">
       <SubType>Form</SubType>
@@ -3230,6 +3251,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmMoTask.resx">
       <DependentUpon>frmMoTask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmOcImportBase.resx">
+      <DependentUpon>frmOcImportBase.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmOcImport.resx">
       <DependentUpon>frmOcImport.cs</DependentUpon>
