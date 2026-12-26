@@ -153,16 +153,19 @@ namespace cf01.CLS
 
             if (size != "")
             {
-                strSql += " And ( d.size_id='" + size + "'" + " Or tb_size.name Like '%" + size + "%'" + " Or tb_size.englishname Like '%" + size + "%'" + ")";
-                strSql += " And b.goods_name Like '%" + size + "%'";
+                strSql += " And d.size_id='" + size + "'";
+
+                //strSql += " And ( d.size_id='" + size + "'" + " Or tb_size.name Like '%" + size + "%'" + " Or tb_size.englishname Like '%" + size + "%'" + ")";
+                //strSql += " And b.goods_name Like '%" + size + "%'";
             }
-            //if (color != "")
-            //{
-            //    strSql += " And b.customer_color_id Like '%" + color + "%'";
-            //    strSql += " And ( d.color='" + color + "'" + " Or tb_clr.name Like '%" + color + "%'" + " Or tb_clr.english_name Like '%" + color + "%'" +
-            //        " Or tb_clr.do_color Like '%" + color + "%'" + ")";
-            //}
-                
+            if (color != "")
+            {
+                strSql += " And d.color='" + color + "'";
+                //strSql += " And b.customer_color_id Like '%" + color + "%'";
+                //strSql += " And ( d.color='" + color + "'" + " Or tb_clr.name Like '%" + color + "%'" + " Or tb_clr.english_name Like '%" + color + "%'" +
+                //    " Or tb_clr.do_color Like '%" + color + "%'" + ")";
+            }
+
 
             strSql += " Order By b.goods_id,a.order_date Desc,b.mo_id ";
             DataTable dtOcDetails = clsPublicOfGEO.GetDataTable(strSql);

@@ -117,10 +117,10 @@
             this.dataGridViewTextBoxColumn40 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gcOcDetails = new DevExpress.XtraGrid.GridControl();
             this.gvOcDetails = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.m_s = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gclmo_id = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gclgoos_id = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gclgoods_cname = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclM_s = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclTable_head = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclItem_code = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclItem_name = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclSize_id = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclSize_name = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclColor_id = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -897,10 +897,10 @@
             // 
             this.gvOcDetails.ColumnPanelRowHeight = 35;
             this.gvOcDetails.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
-            this.m_s,
-            this.gclmo_id,
-            this.gclgoos_id,
-            this.gclgoods_cname,
+            this.gclM_s,
+            this.gclTable_head,
+            this.gclItem_code,
+            this.gclItem_name,
             this.gclSize_id,
             this.gclSize_name,
             this.gclColor_id,
@@ -924,43 +924,43 @@
             this.gvOcDetails.RowCellClick += new DevExpress.XtraGrid.Views.Grid.RowCellClickEventHandler(this.gvOcDetails_RowCellClick);
             this.gvOcDetails.CustomDrawRowIndicator += new DevExpress.XtraGrid.Views.Grid.RowIndicatorCustomDrawEventHandler(this.gvOcDetails_CustomDrawRowIndicator);
             // 
-            // m_s
+            // gclM_s
             // 
-            this.m_s.Caption = "Master Style #";
-            this.m_s.FieldName = "m_s";
-            this.m_s.Name = "m_s";
-            this.m_s.Visible = true;
-            this.m_s.VisibleIndex = 0;
-            this.m_s.Width = 123;
+            this.gclM_s.Caption = "Master Style #";
+            this.gclM_s.FieldName = "m_s";
+            this.gclM_s.Name = "gclM_s";
+            this.gclM_s.Visible = true;
+            this.gclM_s.VisibleIndex = 0;
+            this.gclM_s.Width = 123;
             // 
-            // gclmo_id
+            // gclTable_head
             // 
-            this.gclmo_id.Caption = "Item";
-            this.gclmo_id.FieldName = "table_head";
-            this.gclmo_id.Name = "gclmo_id";
-            this.gclmo_id.Visible = true;
-            this.gclmo_id.VisibleIndex = 1;
-            this.gclmo_id.Width = 100;
+            this.gclTable_head.Caption = "Item/款號";
+            this.gclTable_head.FieldName = "table_head";
+            this.gclTable_head.Name = "gclTable_head";
+            this.gclTable_head.Visible = true;
+            this.gclTable_head.VisibleIndex = 1;
+            this.gclTable_head.Width = 160;
             // 
-            // gclgoos_id
+            // gclItem_code
             // 
-            this.gclgoos_id.Caption = "RD";
-            this.gclgoos_id.FieldName = "item_code";
-            this.gclgoos_id.Name = "gclgoos_id";
-            this.gclgoos_id.OptionsColumn.ReadOnly = true;
-            this.gclgoos_id.Visible = true;
-            this.gclgoos_id.VisibleIndex = 2;
-            this.gclgoos_id.Width = 177;
+            this.gclItem_code.Caption = "RD";
+            this.gclItem_code.FieldName = "item_code";
+            this.gclItem_code.Name = "gclItem_code";
+            this.gclItem_code.OptionsColumn.ReadOnly = true;
+            this.gclItem_code.Visible = true;
+            this.gclItem_code.VisibleIndex = 2;
+            this.gclItem_code.Width = 177;
             // 
-            // gclgoods_cname
+            // gclItem_name
             // 
-            this.gclgoods_cname.Caption = "Item description";
-            this.gclgoods_cname.FieldName = "item_name";
-            this.gclgoods_cname.Name = "gclgoods_cname";
-            this.gclgoods_cname.OptionsColumn.ReadOnly = true;
-            this.gclgoods_cname.Visible = true;
-            this.gclgoods_cname.VisibleIndex = 3;
-            this.gclgoods_cname.Width = 380;
+            this.gclItem_name.Caption = "Item description";
+            this.gclItem_name.FieldName = "item_name";
+            this.gclItem_name.Name = "gclItem_name";
+            this.gclItem_name.OptionsColumn.ReadOnly = true;
+            this.gclItem_name.Visible = true;
+            this.gclItem_name.VisibleIndex = 3;
+            this.gclItem_name.Width = 380;
             // 
             // gclSize_id
             // 
@@ -1309,10 +1309,10 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn40;
         private DevExpress.XtraGrid.GridControl gcOcDetails;
         private DevExpress.XtraGrid.Views.Grid.GridView gvOcDetails;
-        private DevExpress.XtraGrid.Columns.GridColumn m_s;
-        private DevExpress.XtraGrid.Columns.GridColumn gclmo_id;
-        private DevExpress.XtraGrid.Columns.GridColumn gclgoos_id;
-        private DevExpress.XtraGrid.Columns.GridColumn gclgoods_cname;
+        private DevExpress.XtraGrid.Columns.GridColumn gclM_s;
+        private DevExpress.XtraGrid.Columns.GridColumn gclTable_head;
+        private DevExpress.XtraGrid.Columns.GridColumn gclItem_code;
+        private DevExpress.XtraGrid.Columns.GridColumn gclItem_name;
         private DevExpress.XtraGrid.Columns.GridColumn gclSize_name;
         private DevExpress.XtraGrid.Columns.GridColumn gclColor;
         private DevExpress.XtraGrid.Columns.GridColumn gclQty;

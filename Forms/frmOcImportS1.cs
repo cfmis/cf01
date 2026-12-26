@@ -241,14 +241,14 @@ namespace cf01.Forms
             int rowIndex = gvOcDetails.FocusedRowHandle;
             string cust_item = dtOcDetails.Rows[rowIndex]["item_code"].ToString().Trim();
             string cust_style = dtOcDetails.Rows[rowIndex]["m_s"].ToString().Trim();
-            string size = dtOcDetails.Rows[rowIndex]["size_name"].ToString().Trim();
-            string color = dtOcDetails.Rows[rowIndex]["color"].ToString().Trim();
+            string size = dtOcDetails.Rows[rowIndex]["size_id"].ToString().Trim();
+            string color = dtOcDetails.Rows[rowIndex]["color_id"].ToString().Trim();
             string cust_code = dtOcDetails.Rows[rowIndex]["cust_code"].ToString().Trim();
-            if (cust_code == "DC-A0184")
-            {
-                size = "";
-                color = "";
-            }
+            //if (cust_code == "DC-A0184")
+            //{
+            //    size = "";
+            //    color = "";
+            //}
             //if (frmOrderHistory == null)
             //{
             //    frmOrderHistory = new frmOrderHistory(cust_code, cust_item, cust_style, size, color);

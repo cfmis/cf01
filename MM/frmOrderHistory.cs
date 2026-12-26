@@ -169,11 +169,11 @@ namespace cf01.MM
             txtDateFrom.Text = System.DateTime.Now.AddDays(-180).ToString("yyyy/MM/dd");
             txtDateTo.Text = System.DateTime.Now.ToString("yyyy/MM/dd");
 
-            txtDateFrom.Text = "2026/01/01";
-            txtDateTo.Text = "2026/01/07";
-            txtGoodsID.Text = "";
-            txtCustStyle.Text = "";
-            txtCust.Text = "";
+            //txtDateFrom.Text = "2026/01/01";
+            //txtDateTo.Text = "2026/01/07";
+            //txtGoodsID.Text = "";
+            //txtCustStyle.Text = "";
+            //txtCust.Text = "";
         }
 
         private void btnExit_Click(object sender, EventArgs e)

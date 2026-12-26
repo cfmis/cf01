@@ -27,6 +27,7 @@ namespace cf01.Forms
         frmProcessBarWindows processBarWindows;
         private DataTable dtDefaultData1;
         private DataTable dtDefaultData2;
+        private DataTable dtColName;
         private string qty_col_name = "";//用來判斷Excel文件中，數量的欄位名稱
         int progressBar_Cnt2 = 0;
         int Coun = 100;
@@ -85,6 +86,183 @@ namespace cf01.Forms
                 //string fileName = Path.GetFileName(ofd.FileName);
                 
             }
+        }
+
+        private void ReadExcel1(string filePath, int sheetIndex = 0, bool hasHeader = true)
+        {
+            IWorkbook workbook = null;
+
+            using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                // 根据扩展名自动选择处理方式
+                string extension = Path.GetExtension(filePath).ToLower();
+
+                if (extension == ".xlsx")
+                {
+                    workbook = new XSSFWorkbook(fs);      // 新格式
+                }
+                else if (extension == ".xls")
+                {
+                    workbook = new HSSFWorkbook(fs);      // 旧格式
+                }
+                else
+                {
+                    throw new Exception("不支持的文件格式，仅支持 .xlsx 和 .xls");
+                }
+            }
+
+            ISheet sheet = workbook.GetSheetAt(sheetIndex);
+            if (sheet == null)
+                throw new Exception($"找不到第 {sheetIndex + 1} 个工作表");
+            // 获取最大列数
+            int maxColumn = 0;
+            for (int i = 0; i <= sheet.LastRowNum; i++)
+            {
+                IRow row = sheet.GetRow(i);
+                if (row != null && row.LastCellNum > maxColumn)
+                    maxColumn = row.LastCellNum;
+            }
+            int colCount = maxColumn;
+            int rowCount = sheet.LastRowNum;
+            int rowTittle = 1000, startRow = 0, qtyCol = 0;
+            string colName = "";
+            string qtyVal = "";
+            string comp_name = "";
+            IRow tittleName = sheet.GetRow(0);
+            IRow excelRow = sheet.GetRow(0);
+            bool tittle_flag = false;
+            if (filePath.ToUpper().Contains("HENNE"))//"Metal Item"
+            {
+                comp_name = "HENNE";
+            }
+            //循環Excel的行，找出有數量的欄，表示是屬於表頭
+            for (int i = 0; i < rowCount; i++)
+            {
+                excelRow = sheet.GetRow(i);
+                for (int col = 0; col < colCount; col++)//循環Excel的列
+                {
+                    colName = GetCellValue(excelRow.GetCell(col));//欄的名稱
+                    if (colName == (qty_col_name != "" ? qty_col_name : "Qty Grs"))//
+                    {
+                        tittle_flag = true;
+                        tittleName = sheet.GetRow(i);//獲取表頭行
+                        qtyCol = col;//數量所在欄位號,用來專門取數量的值，以判斷Exce行是否為有效內容
+                        rowTittle = i;
+                        startRow = rowTittle + 1;
+                        break;
+                    }
+                }
+                if (tittle_flag)
+                    break;
+            }
+            //循環Excel的內容行
+            for (int i = startRow; i < rowCount; i++)
+            {
+                DataRow newRow = dtOcImport.NewRow();
+                excelRow = sheet.GetRow(i);
+                for (int col = 0; col < colCount; col++)//循環Excel的列
+                {
+                    colName = GetCellValue(tittleName.GetCell(col)).Replace("\r", "").Replace("\n", "");
+                    qtyVal = GetCellValue(excelRow.GetCell(qtyCol));
+                    string colVal = GetCellValue(excelRow.GetCell(col)).Replace("\r", "").Replace("\n", "");
+                    string fName = "";
+                    if (qtyVal != "")
+                    {
+                        fName = GetFieldName(colName);
+
+                        if (fName != "")
+                        {
+                            if (fName == "qty")
+                                newRow[fName] = Convert.ToDecimal(colVal);
+                            else
+                                newRow[fName] = colVal;
+                            newRow["cust_code"] = txtCust.Text;
+                            newRow["po"] = txtPoNo.Text;
+                            newRow["mo_type"] = txtMoType.Text;
+                            newRow["mo_dep"] = cmbMoDep.SelectedValue != null ? cmbMoDep.SelectedValue.ToString().Trim() : "B";
+                            newRow["mo_group"] = cmbMoGroup.SelectedValue.ToString().Trim();
+                            newRow["season_id"] = cmbSeason.SelectedValue != null ? cmbSeason.SelectedValue.ToString().Trim() : "";
+                            newRow["oc_type"] = cmbOcType.SelectedValue != null ? cmbOcType.SelectedValue.ToString().Trim() : "E";
+                            newRow["order_date"] = txtOrderDate.Text;
+                            newRow["unit"] = cmbGoods_unit.SelectedValue != null ? cmbGoods_unit.SelectedValue.ToString().Trim() : "PCS";
+                            newRow["p_unit"] = cmbP_unit.SelectedValue != null ? cmbP_unit.SelectedValue.ToString().Trim() : "PCS";
+                            newRow["curr"] = cmbM_id.SelectedValue != null ? cmbM_id.SelectedValue.ToString().Trim() : "HKD";
+                            newRow["ref_oc_id_base"] = txtRef_oc.Text.Trim();
+                            
+
+                            if (fName == "item_name" && newRow["size_name"].ToString().Trim() == "")//從產品描述中獲取客人產品尺寸
+                            {
+                                //string input = "MK(CF) S/SNAP 10mm-HIDDE";
+                                Match m = Regex.Match(colVal.ToLower(), @"\d+(\.\d+)?mm");//@"\d+mm"
+                                if (m.Success)
+                                {
+                                    newRow["size_name"] = m.Value.ToString(); // 输出 10mm
+                                }
+                                else
+                                {
+                                    m = Regex.Match(colVal.ToUpper(), @"\d+L");
+                                    if (m.Success)
+                                    {
+                                        newRow["size_name"] = m.Value.ToString(); // 输出 10mm
+                                    }
+                                }
+                                
+                            }
+                            
+                            
+                        }
+
+                    }
+                }
+                if (qtyVal != "")
+                {
+                    if (newRow["brand_id"].ToString() == "")
+                        newRow["cf_brand_id"] = txtBrand.Text.Trim();
+                    else
+                    {
+                        DataRow[] selRows = dtColName.Select("col_flag = 'B'" + " AND col_name1 = '" + newRow["brand_id"].ToString() + "'");
+                        if (selRows.Length > 0)
+                            newRow["cf_brand_id"] = selRows[0]["col_name2"].ToString().Trim();
+                        else
+                            newRow["cf_brand_id"] = txtBrand.Text.Trim();
+                    }
+                    if (newRow["size_name"].ToString().Trim() != "")
+                    {
+                        //newRow["size_id"] = clsOcImport.GetColName("S", newRow["size_name"].ToString().Trim());
+                        if (newRow["size_name"].ToString().Trim().ToUpper().Contains("MM"))//"Metal Item"
+                        {
+                            newRow["size_id"] = clsOcImport.GetSizeId(Regex.Replace(newRow["size_name"].ToString().Trim(), @"\s+", ""));
+                        }
+                        else
+                        {
+                            DataRow[] selRows1 = dtColName.Select("col_flag = 'S'" + " AND col_name1 = '" + Regex.Replace(newRow["size_name"].ToString().Trim(), @"\s+", "") + "'");
+                            if (selRows1.Length > 0)
+                                newRow["size_id"] = selRows1[0]["col_name2"].ToString().Trim();
+                        }
+                    }
+                    if (newRow["color"].ToString().Trim() != "")//獲取對應顏色編號
+                    {
+                        //newRow["color_id"] = clsOcImport.GetColName("C", newRow["color"].ToString().Trim());
+                        DataRow[] selRows2 = dtColName.Select("col_flag = 'C'" + " AND col_name1 = '" + newRow["color"].ToString().Trim() + "'");
+                        if (selRows2.Length > 0)
+                            newRow["color_id"] = selRows2[0]["col_name2"].ToString().Trim();
+                    }
+                    dtOcImport.Rows.Add(newRow);
+                }
+            }
+            workbook.Close();
+            if (comp_name == "HENNE")
+            {
+                for (int i = 1; i < dtOcImport.Rows.Count; i++)
+                {
+                    DataRow dr = dtOcImport.Rows[i];
+                    if (dr["table_head"].ToString().Trim() == "")
+                    {
+                        dr["table_head"] = dtOcImport.Rows[i-1]["table_head"];
+                    }
+                }
+            }
+            //return dt;
         }
 
         private bool ValidImport()
@@ -330,7 +508,7 @@ namespace cf01.Forms
 
             LoadDefaultData();
             LoadCustData("E");
-
+            dtColName = clsOcImport.GetColName1();
         }
 
         private void LoadDefaultData()
@@ -527,29 +705,35 @@ namespace cf01.Forms
             string create_time = System.DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string doc_id = "FD-" + create_time.Substring(0, 4) + create_time.Substring(5, 2) + create_time.Substring(8, 2)
                    + create_time.Substring(11, 2) + create_time.Substring(14, 2) + create_time.Substring(17, 2);
-            rows = 3;
+            //rows = 3;
             int rec_id = 1;
             for (int i=0;i< rows; i++)
             {
                 DataRow drOc = dtOcImport.Rows[i];
                 string cust_item = drOc["item_code"].ToString().Trim();
                 string cust_style = drOc["m_s"].ToString().Trim();
-                string size = drOc["size_name"].ToString().Trim();
-                string color = drOc["color"].ToString().Trim();
+                string size_id = drOc["size_id"].ToString().Trim();
+                string color_id = drOc["color_id"].ToString().Trim();
                 string cust_code = txtCust.Text.Trim();
-                if (cust_code== "DC-A0184")
-                {
-                    size = "";
-                    color = "";
-                }
+                //if (cust_code == "DC-A0184")
+                //{
+                //    size_id = "";
+                //    color_id = "";
+                //}
                 string md_flag = "0";
-                DataTable dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size, color);
+                string right_flag = "";
+                DataTable dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size_id, color_id);
+                if (dtOcOrg.Rows.Count > 0)
+                    right_flag = "Y";
+                else
+                    dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, "", "");
                 dtOcDetails.ImportRow(drOc);
                 DataRow newRow = dtOcDetails.Rows[dtOcDetails.Rows.Count - 1];
                 newRow["doc_id"] = doc_id;
+                newRow["right_flag"] = right_flag;
                 string sequence_id = rec_id.ToString().Trim();
                 newRow["sequence_id"] = sequence_id;
-                newRow["unit"] = cmbGoods_unit.SelectedValue.ToString() != "" ? cmbGoods_unit.SelectedValue.ToString() : "PCS";
+                newRow["unit"] = cmbGoods_unit.SelectedValue != null ? cmbGoods_unit.SelectedValue.ToString() : "PCS";
 
                 if (dtOcOrg.Rows.Count > 0)
                 {
@@ -560,11 +744,15 @@ namespace cf01.Forms
                 //如果有Mould的，再插入一筆Mould的記錄
                 if (drOc["rm_no"].ToString().Trim() != "")
                 {
+                    right_flag = "";
                     dtOcDetails.ImportRow(drOc);
                     DataRow mdRow = dtOcDetails.Rows[dtOcDetails.Rows.Count - 1];
                     md_flag = "1";
-                    dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size, color);
+                    dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size_id, "NEP0");
+                    if (dtOcOrg.Rows.Count > 0)
+                        right_flag = "Y";
                     mdRow["doc_id"] = doc_id;
+                    mdRow["right_flag"] = right_flag;
                     rec_id++;
                     sequence_id = rec_id.ToString().Trim();
                     mdRow["p_sequence_id"] = newRow["sequence_id"];//這筆Mould是屬於那個產品的
@@ -703,6 +891,7 @@ namespace cf01.Forms
             {
                 LoadDefaultData();
                 LoadCustData("E");
+                dtColName = clsOcImport.GetColName1();
             }
         }
 
@@ -890,144 +1079,6 @@ namespace cf01.Forms
             }
 
 
-        }
-
-
-        private void ReadExcel1(string filePath, int sheetIndex = 0, bool hasHeader = true)
-        {
-            IWorkbook workbook = null;
-
-            using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-            {
-                // 根据扩展名自动选择处理方式
-                string extension = Path.GetExtension(filePath).ToLower();
-
-                if (extension == ".xlsx")
-                {
-                    workbook = new XSSFWorkbook(fs);      // 新格式
-                }
-                else if (extension == ".xls")
-                {
-                    workbook = new HSSFWorkbook(fs);      // 旧格式
-                }
-                else
-                {
-                    throw new Exception("不支持的文件格式，仅支持 .xlsx 和 .xls");
-                }
-            }
-
-            ISheet sheet = workbook.GetSheetAt(sheetIndex);
-            if (sheet == null)
-                throw new Exception($"找不到第 {sheetIndex + 1} 个工作表");
-            // 获取最大列数
-            int maxColumn = 0;
-            for (int i = 0; i <= sheet.LastRowNum; i++)
-            {
-                IRow row = sheet.GetRow(i);
-                if (row != null && row.LastCellNum > maxColumn)
-                    maxColumn = row.LastCellNum;
-            }
-            int colCount = maxColumn;
-            int rowCount = sheet.LastRowNum;
-            int rowTittle = 1000, startRow = 0, qtyCol = 0;
-            string colName = "";
-            string qtyVal = "";
-
-            IRow tittleName = sheet.GetRow(0);
-            IRow excelRow = sheet.GetRow(0);
-            bool tittle_flag = false;
-            //循環Excel的行，找出有數量的欄，表示是屬於表頭
-            for (int i = 0; i < rowCount; i++)
-            {
-                excelRow = sheet.GetRow(i);
-                for (int col = 0; col < colCount; col++)//循環Excel的列
-                {
-                    colName = GetCellValue(excelRow.GetCell(col));//欄的名稱
-                    if (colName == (qty_col_name != "" ? qty_col_name : "Qty Grs"))//
-                    {
-                        tittle_flag = true;
-                        tittleName = sheet.GetRow(i);//獲取表頭行
-                        qtyCol = col;//數量所在欄位號,用來專門取數量的值，以判斷Exce行是否為有效內容
-                        rowTittle = i;
-                        startRow = rowTittle + 1;
-                        break;
-                    }
-                }
-                if (tittle_flag)
-                    break;
-            }
-            //循環Excel的內容行
-            for (int i = startRow; i < rowCount; i++)
-            {
-                DataRow newRow = dtOcImport.NewRow();
-                excelRow = sheet.GetRow(i);
-                for (int col = 0; col < colCount; col++)//循環Excel的列
-                {
-                    colName = GetCellValue(tittleName.GetCell(col)).Replace("\r", "").Replace("\n", "");
-                    qtyVal = GetCellValue(excelRow.GetCell(qtyCol));
-                    string colVal = GetCellValue(excelRow.GetCell(col));
-                    string fName = "";
-                    if (qtyVal != "")
-                    {
-                        fName = GetFieldName(colName);
-
-                        if (fName != "")
-                        {
-                            if (fName == "qty")
-                                newRow[fName] = Convert.ToDecimal(colVal);
-                            else
-                                newRow[fName] = colVal;
-                            newRow["cust_code"] = txtCust.Text;
-                            newRow["po"] = txtPoNo.Text;
-                            newRow["mo_type"] = txtMoType.Text;
-                            newRow["mo_dep"] = cmbMoDep.SelectedValue != null ? cmbMoDep.SelectedValue.ToString().Trim() : "B";
-                            newRow["mo_group"] = cmbMoGroup.SelectedValue.ToString().Trim();
-                            newRow["season_id"] = cmbSeason.SelectedValue != null ? cmbSeason.SelectedValue.ToString().Trim() : "";
-                            newRow["oc_type"] = cmbOcType.SelectedValue != null ? cmbOcType.SelectedValue.ToString().Trim() : "E";
-                            newRow["order_date"] = txtOrderDate.Text;
-                            newRow["unit"] = cmbGoods_unit.SelectedValue != null ? cmbGoods_unit.SelectedValue.ToString().Trim() : "PCS";
-                            newRow["p_unit"] = cmbP_unit.SelectedValue != null ? cmbP_unit.SelectedValue.ToString().Trim() : "PCS";
-                            newRow["curr"] = cmbM_id.SelectedValue != null ? cmbM_id.SelectedValue.ToString().Trim() : "HKD";
-                            newRow["ref_oc_id_base"] = txtRef_oc.Text.Trim();
-                            if (newRow["cf_brand_id"].ToString() == "")
-                            {
-                                newRow["cf_brand_id"] = txtBrand.Text.Trim();
-                                if (newRow["cf_brand_id"].ToString() == "")
-                                    newRow["cf_brand_id"] = clsOcImport.GetColName("B", newRow["brand_id"].ToString().Trim());
-                            }
-                                
-                            if (fName == "item_name" && newRow["size_name"].ToString().Trim()=="")//從產品描述中獲取客人產品尺寸
-                            {
-                                //string input = "MK(CF) S/SNAP 10mm-HIDDE";
-                                Match m = Regex.Match(colVal.ToLower(), @"\d+mm");
-                                if (m.Success)
-                                {
-                                    newRow["size_name"] = m.Value; // 输出 10mm
-                                }
-                                else
-                                {
-                                    m = Regex.Match(colVal.ToUpper(), @"\d+L");
-                                    if (m.Success)
-                                    {
-                                        newRow["size_name"] = m.Value; // 输出 10mm
-                                    }
-                                }
-                                newRow["size_id"] = clsOcImport.GetColName("S", newRow["size_name"].ToString().Trim());
-                            }
-                            if (fName == "color")//獲取對應顏色編號
-                            {
-                                newRow["color_id"] = clsOcImport.GetColName("C", newRow["color"].ToString().Trim());
-                            }
-                        }
-
-                    }
-                }
-                if (qtyVal != "")
-                    dtOcImport.Rows.Add(newRow);
-            }
-            workbook.Close();
-
-            //return dt;
         }
 
     }

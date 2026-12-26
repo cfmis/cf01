@@ -42,6 +42,8 @@ namespace cf01.CLS
                 strSql += " Order By a.import_time Desc,a.id";
             }
             DataTable dtMo = clsPublicOfCF01.GetDataTable(strSql);
+            dtMo.Columns.Add("right_flag", typeof(string));
+            dtMo.Columns["right_flag"].DefaultValue = "";
             return dtMo;
         }
         public static string Save(DataTable dtOc,DataTable dtOcBom)
@@ -262,12 +264,34 @@ namespace cf01.CLS
         {
             string strSql = "";
             string col_name2 = "";
-            strSql += " Select col_name2 From so_oc_import_df2 " +
-                " Where col_flag='" + col_flag + "' And col_name1='" + col_name1 + "'";
+            strSql += " Select col_flag,col_name2 From so_oc_import_df2 " +
+                " Where col_flag>=''";
+            if (col_flag != "")
+                strSql += " And col_flag='" + col_flag + "'";
+            if (col_name1 != "")
+                strSql += " And col_name1='" + col_name1 + "'";
             DataTable dtData = clsPublicOfCF01.GetDataTable(strSql);
             if (dtData.Rows.Count > 0)
                 col_name2 = dtData.Rows[0]["col_name2"].ToString().Trim();
             return col_name2;
+        }
+        public static DataTable GetColName1()
+        {
+            string strSql = "";
+            strSql += " Select col_flag,col_name1,col_name2 From so_oc_import_df2 ";
+            DataTable dtCol = clsPublicOfCF01.GetDataTable(strSql);
+            return dtCol;
+        }
+        public static string GetSizeId(string size_name)
+        {
+            string strSql = "";
+            string size_id = "";
+            strSql += " Select Top 1 size_id From bs_size "+
+                " Where size_cdesc Like '%"+size_name+"%'";
+            DataTable dtSize = clsPublicOfCF01.GetDataTable(strSql);
+            if (dtSize.Rows.Count > 0)
+                size_id = dtSize.Rows[0]["size_id"].ToString().Trim();
+            return size_id;
         }
     }
 }

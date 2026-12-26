@@ -178,6 +178,7 @@
             this.btnDeleteBom = new System.Windows.Forms.Button();
             this.btnAddBom = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
+            this.gridColumn23 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.toolstrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvOcDetails)).BeginInit();
@@ -629,6 +630,7 @@
             // 
             this.gvOcDetails.ColumnPanelRowHeight = 35;
             this.gvOcDetails.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.gridColumn23,
             this.gclGoods_id,
             this.gclGoods_name,
             this.gclQty,
@@ -789,7 +791,7 @@
             this.gclRef_mo_id.FieldName = "ref_mo_id";
             this.gclRef_mo_id.Name = "gclRef_mo_id";
             this.gclRef_mo_id.Visible = true;
-            this.gclRef_mo_id.VisibleIndex = 7;
+            this.gclRef_mo_id.VisibleIndex = 8;
             this.gclRef_mo_id.Width = 89;
             // 
             // m_s
@@ -798,7 +800,7 @@
             this.m_s.FieldName = "m_s";
             this.m_s.Name = "m_s";
             this.m_s.Visible = true;
-            this.m_s.VisibleIndex = 8;
+            this.m_s.VisibleIndex = 9;
             this.m_s.Width = 100;
             // 
             // gclItem
@@ -807,7 +809,7 @@
             this.gclItem.FieldName = "table_head";
             this.gclItem.Name = "gclItem";
             this.gclItem.Visible = true;
-            this.gclItem.VisibleIndex = 9;
+            this.gclItem.VisibleIndex = 10;
             this.gclItem.Width = 100;
             // 
             // gclItem_code
@@ -817,7 +819,7 @@
             this.gclItem_code.Name = "gclItem_code";
             this.gclItem_code.OptionsColumn.ReadOnly = true;
             this.gclItem_code.Visible = true;
-            this.gclItem_code.VisibleIndex = 10;
+            this.gclItem_code.VisibleIndex = 11;
             this.gclItem_code.Width = 109;
             // 
             // gclitem_desc
@@ -827,7 +829,7 @@
             this.gclitem_desc.Name = "gclitem_desc";
             this.gclitem_desc.OptionsColumn.ReadOnly = true;
             this.gclitem_desc.Visible = true;
-            this.gclitem_desc.VisibleIndex = 11;
+            this.gclitem_desc.VisibleIndex = 12;
             this.gclitem_desc.Width = 293;
             // 
             // gclSize
@@ -838,7 +840,7 @@
             this.gclSize.FieldName = "size_name";
             this.gclSize.Name = "gclSize";
             this.gclSize.Visible = true;
-            this.gclSize.VisibleIndex = 12;
+            this.gclSize.VisibleIndex = 13;
             this.gclSize.Width = 90;
             // 
             // gclColor
@@ -847,7 +849,7 @@
             this.gclColor.FieldName = "color";
             this.gclColor.Name = "gclColor";
             this.gclColor.Visible = true;
-            this.gclColor.VisibleIndex = 13;
+            this.gclColor.VisibleIndex = 14;
             this.gclColor.Width = 140;
             // 
             // gclMould
@@ -856,7 +858,7 @@
             this.gclMould.FieldName = "rm_no";
             this.gclMould.Name = "gclMould";
             this.gclMould.Visible = true;
-            this.gclMould.VisibleIndex = 14;
+            this.gclMould.VisibleIndex = 15;
             this.gclMould.Width = 40;
             // 
             // gridColumn1
@@ -865,7 +867,7 @@
             this.gridColumn1.FieldName = "doc_id";
             this.gridColumn1.Name = "gridColumn1";
             this.gridColumn1.Visible = true;
-            this.gridColumn1.VisibleIndex = 15;
+            this.gridColumn1.VisibleIndex = 16;
             this.gridColumn1.Width = 120;
             // 
             // gridColumn3
@@ -874,7 +876,7 @@
             this.gridColumn3.FieldName = "sequence_id";
             this.gridColumn3.Name = "gridColumn3";
             this.gridColumn3.Visible = true;
-            this.gridColumn3.VisibleIndex = 16;
+            this.gridColumn3.VisibleIndex = 17;
             this.gridColumn3.Width = 40;
             // 
             // gridColumn8
@@ -883,7 +885,7 @@
             this.gridColumn8.FieldName = "p_sequence_id";
             this.gridColumn8.Name = "gridColumn8";
             this.gridColumn8.Visible = true;
-            this.gridColumn8.VisibleIndex = 17;
+            this.gridColumn8.VisibleIndex = 18;
             this.gridColumn8.Width = 40;
             // 
             // gridColumn10
@@ -895,7 +897,7 @@
             this.gridColumn10.FieldName = "mo_type";
             this.gridColumn10.Name = "gridColumn10";
             this.gridColumn10.Visible = true;
-            this.gridColumn10.VisibleIndex = 18;
+            this.gridColumn10.VisibleIndex = 19;
             this.gridColumn10.Width = 40;
             // 
             // rlkMo_type
@@ -916,7 +918,7 @@
             this.gridColumn12.FieldName = "mo_dep";
             this.gridColumn12.Name = "gridColumn12";
             this.gridColumn12.Visible = true;
-            this.gridColumn12.VisibleIndex = 19;
+            this.gridColumn12.VisibleIndex = 20;
             this.gridColumn12.Width = 40;
             // 
             // rlkMo_dep
@@ -935,7 +937,7 @@
             this.gridColumn14.FieldName = "mo_group";
             this.gridColumn14.Name = "gridColumn14";
             this.gridColumn14.Visible = true;
-            this.gridColumn14.VisibleIndex = 20;
+            this.gridColumn14.VisibleIndex = 21;
             this.gridColumn14.Width = 40;
             // 
             // rlkMo_group
@@ -956,7 +958,7 @@
             this.gridColumn15.FieldName = "oc_type";
             this.gridColumn15.Name = "gridColumn15";
             this.gridColumn15.Visible = true;
-            this.gridColumn15.VisibleIndex = 21;
+            this.gridColumn15.VisibleIndex = 22;
             this.gridColumn15.Width = 40;
             // 
             // rlkOc_type
@@ -974,7 +976,7 @@
             this.gridColumn16.FieldName = "cust_code";
             this.gridColumn16.Name = "gridColumn16";
             this.gridColumn16.Visible = true;
-            this.gridColumn16.VisibleIndex = 22;
+            this.gridColumn16.VisibleIndex = 23;
             this.gridColumn16.Width = 80;
             // 
             // gridColumn17
@@ -983,7 +985,7 @@
             this.gridColumn17.FieldName = "brand_id";
             this.gridColumn17.Name = "gridColumn17";
             this.gridColumn17.Visible = true;
-            this.gridColumn17.VisibleIndex = 23;
+            this.gridColumn17.VisibleIndex = 24;
             this.gridColumn17.Width = 80;
             // 
             // gridColumn18
@@ -992,7 +994,7 @@
             this.gridColumn18.FieldName = "order_date";
             this.gridColumn18.Name = "gridColumn18";
             this.gridColumn18.Visible = true;
-            this.gridColumn18.VisibleIndex = 24;
+            this.gridColumn18.VisibleIndex = 25;
             this.gridColumn18.Width = 80;
             // 
             // gridColumn19
@@ -1001,7 +1003,7 @@
             this.gridColumn19.FieldName = "po";
             this.gridColumn19.Name = "gridColumn19";
             this.gridColumn19.Visible = true;
-            this.gridColumn19.VisibleIndex = 25;
+            this.gridColumn19.VisibleIndex = 26;
             // 
             // gridColumn20
             // 
@@ -1009,7 +1011,7 @@
             this.gridColumn20.FieldName = "ref_oc_id";
             this.gridColumn20.Name = "gridColumn20";
             this.gridColumn20.Visible = true;
-            this.gridColumn20.VisibleIndex = 26;
+            this.gridColumn20.VisibleIndex = 27;
             // 
             // gridColumn21
             // 
@@ -1017,7 +1019,7 @@
             this.gridColumn21.FieldName = "ref_oc_ver";
             this.gridColumn21.Name = "gridColumn21";
             this.gridColumn21.Visible = true;
-            this.gridColumn21.VisibleIndex = 27;
+            this.gridColumn21.VisibleIndex = 28;
             // 
             // gridColumn22
             // 
@@ -1025,7 +1027,7 @@
             this.gridColumn22.FieldName = "ref_oc_seq";
             this.gridColumn22.Name = "gridColumn22";
             this.gridColumn22.Visible = true;
-            this.gridColumn22.VisibleIndex = 28;
+            this.gridColumn22.VisibleIndex = 29;
             // 
             // repositoryItemLookUpEdit4
             // 
@@ -1549,6 +1551,15 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
+            // gridColumn23
+            // 
+            this.gridColumn23.Caption = "命中";
+            this.gridColumn23.FieldName = "right_flag";
+            this.gridColumn23.Name = "gridColumn23";
+            this.gridColumn23.Visible = true;
+            this.gridColumn23.VisibleIndex = 7;
+            this.gridColumn23.Width = 33;
+            // 
             // frmOcImportS1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1767,5 +1778,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn21;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn22;
         private System.Windows.Forms.Button button1;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn23;
     }
 }
