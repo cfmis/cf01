@@ -13,6 +13,8 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using cf01.MM;
 using DevExpress.XtraEditors.Repository;
+using System.Net;
+using System.Net.Mail;
 
 namespace cf01.Forms
 {
@@ -114,7 +116,8 @@ namespace cf01.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            Save();
+            //Save();
+            SendMail();
         }
         private void Save()
         {
@@ -133,6 +136,97 @@ namespace cf01.Forms
                 GetOcData("1");
                 MessageBox.Show("記錄已儲存成功!");
             }
+        }
+        private void SendMail()
+        {
+            DataRow[] selRows = dtOcBom.Select("new_flag = 'Y'");
+            if (selRows.Length == 0)
+                return;
+            string emailAddr = clsOcImport.GetEmailAddr();
+            string[] recipients = emailAddr.Split(';'); ; // 直接赋新值
+            // 转换 DataTable 为 HTML 表格
+            string htmlTable = ConvertDataTableToHtml(selRows);
+            // 创建邮件对象
+            MailMessage mail = new MailMessage();
+            mail.From = new MailAddress("erp_info@chingfung.com");
+            //email_addr = "leavy_lai@chingfung.com";
+            // 群发收件人
+            //string[] recipients = { "leavy_lai@chingfung.com" };
+            try
+            {
+                foreach (string recipient in recipients)
+                {
+                    mail.To.Add(recipient);
+                }
+                //mail.To.Add(email_addr);
+                //// 抄送
+                //mail.CC.Add("manager@example.com");
+
+                //// 密送
+                //mail.Bcc.Add("archive@example.com");
+                mail.Subject = "自動新增的物料編號";
+                //mail.Body = "这是一封由 C# 发送的测试邮件。";
+                mail.Body = htmlTable;
+                mail.IsBodyHtml = true; // 必须启用 HTML
+
+                // 配置 SMTP 客户端
+                SmtpClient smtp = new SmtpClient("192.168.3.19", 587); // SMTP服务器和端口
+                                                                       //smtp.Credentials = new NetworkCredential("leavy_lai@chingfung.com", "Active5@1384!");
+                smtp.Credentials = new NetworkCredential("erp_info@chingfung.com", "9999");
+                //smtp.EnableSsl = true; // 是否启用 SSL，根据服务器要求
+
+                // 发送邮件
+                smtp.Send(mail);
+
+                //Console.WriteLine("邮件发送成功！");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("发送失败: " + ex.Message);
+            }
+            MessageBox.Show("郵件已發送！");
+        }
+
+        // 将 DataTable 转换为 HTML 表格
+        private string ConvertDataTableToHtml(DataRow[] selRows)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("以下為自動新增的物料編號，請繼續完善相關資料");
+            sb.Append("<br>");
+            sb.Append("<p>~~~系統自動發送，請勿回覆~~~</p>");
+            sb.Append("<br>");
+            sb.Append("<table border='1' style='border-collapse:collapse;'>");
+
+            // 表头
+            sb.Append("<tr>");
+            //foreach (DataColumn col in dt.Columns)
+            //{
+            //    sb.AppendFormat("<th>{0}</th>", col.ColumnName);
+            //}
+            sb.AppendFormat("<th>{0}</th>", "物料編號");
+            sb.AppendFormat("<th>{0}</th>", "物料描述");
+            sb.AppendFormat("<th>{0}</th>", "顏色");
+            sb.Append("</tr>");
+
+            // 数据行
+            foreach (DataRow row in selRows)
+            {
+                sb.Append("<tr>");
+                //foreach (var item in row.ItemArray)
+                //{
+                //    sb.AppendFormat("<td>{0}</td>", item);
+                //}
+                sb.AppendFormat("<th>{0}</th>", row["goods_id"]);
+                sb.AppendFormat("<th>{0}</th>", row["goods_name"]);
+                sb.AppendFormat("<th>{0}</th>", row["do_color"]);
+                sb.Append("</tr>");
+            }
+
+            sb.Append("</table>");
+            sb.Append("<p></p>");
+            sb.Append("<p></p>");
+
+            return sb.ToString();
         }
         private bool ValidSave()
         {

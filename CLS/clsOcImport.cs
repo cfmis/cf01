@@ -275,6 +275,18 @@ namespace cf01.CLS
                 col_name2 = dtData.Rows[0]["col_name2"].ToString().Trim();
             return col_name2;
         }
+        public static string GetEmailAddr()
+        {
+            string strSql = "";
+            string emailAddr = "";
+            strSql += " Select remark From so_oc_import_df2 Where col_flag='M' ";
+            DataTable dtEmail = clsPublicOfCF01.GetDataTable(strSql);
+            if (dtEmail.Rows.Count > 0)
+                emailAddr = dtEmail.Rows[0]["remark"].ToString().Trim();
+            else
+                emailAddr = "leavy_lai@chingfung.com";
+            return emailAddr;
+        }
         public static DataTable GetColName1()
         {
             string strSql = "";

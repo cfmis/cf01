@@ -155,6 +155,29 @@ namespace cf01.Forms
                 if (tittle_flag)
                     break;
             }
+
+            //循環Excel的行，獲取HENNE公司的表頭內容
+            if (comp_name == "HENNE")
+            {
+                for (int i = 0; i < rowCount; i++)
+                {
+                    excelRow = sheet.GetRow(i);
+                    for (int col = 0; col < colCount; col++)//循環Excel的列
+                    {
+                        colName = GetCellValue(excelRow.GetCell(col));//欄的名稱
+                        if (colName.ToUpper().Contains("TJPO"))//"Metal Item"
+                        {
+                            txtPoNo.Text = colName;
+                        }
+                        if (colName.Contains("Date"))//"Metal Item"
+                        {
+                            txtOrderDate.Text = Convert.ToDateTime(GetCellValue(excelRow.GetCell(col+1))).ToString("yyyy/MM/dd");
+                        }
+                    }
+
+                }
+            }
+
             //循環Excel的內容行
             for (int i = startRow; i < rowCount; i++)
             {
@@ -811,6 +834,7 @@ namespace cf01.Forms
                 newRow["goods_name"] = drOc["goods_name"];
                 newRow["do_color"] = drOc["do_color"];
                 newRow["qty"] = drOc["dosage"];
+                newRow["new_flag"] = "";
                 newRow["primary_key"] = drOc["primary_key"];
                 if (newRow["primary_key"].ToString().Trim() == "1")
                     newRow["p_key"] = true;
