@@ -20,6 +20,7 @@ namespace cf01.Forms
 {
     public partial class frmOcImportS1 : Form
     {
+        public static string GetID = "";
         private DataTable dtOcDetails=new DataTable();
         private DataTable dtOcBom=new DataTable();
         frmProcessBarWindows processBarWindows;
@@ -100,13 +101,30 @@ namespace cf01.Forms
             gcOcDetails.DataSource = dtOcDetails;
             dtOcBom = frmOcImportS.dtOcBom.Copy();
 
+            txtID.Text = GetID;
+
         }
         private void GetOcData(string select_flag)
         {
-            string id = "FD-20261214162223";
-            dtOcDetails = clsOcImport.GetOcData(select_flag, id, "2026/12/02");
+            string id = txtID.Text;
+            string import_date = "";
+            if(select_flag=="2")
+            {
+                id = "";
+                import_date = System.DateTime.Now.ToString("yyyy/MM/dd");
+            }
+            //這裡不直接賦值給：dtOcDetails，是為了防止dtOcDetails有臨時的記錄，會被覆蓋
+            DataTable dtOcDetailsFind = clsOcImport.GetOcData(select_flag, id, import_date);
+            if(dtOcDetailsFind.Rows.Count==0)
+            {
+                MessageBox.Show("記錄不存在或未儲存，不能使用查找!");
+                return;
+            }
+            dtOcDetails = dtOcDetailsFind;
             gcOcDetails.DataSource = dtOcDetails;
             dtOcBom = clsOcImport.GetOcBom(id);
+            if (gvOcDetails.RowCount > 0)
+                FindOcBom(0);
             //dtOcDetails.Clear();
             //foreach (DataRow row in dtOc.Rows)
             //{
@@ -116,30 +134,73 @@ namespace cf01.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            //Save();
-            SendMail();
-        }
-        private void Save()
-        {
+
             if (!ValidSave())
                 return;
-            progressBar_Cnt2 = 0;
-            processBarWindows = new frmProcessBarWindows(0, Coun, "正在儲存配件數據，請稍候。。。");
 
-            ShowProcessBar();
-            string Result = clsOcImport.Save(dtOcDetails, dtOcBom);
-            HideProcessBar();
+            frmProgress wForm = new frmProgress();
+            new Thread((ThreadStart)delegate
+            {
+                wForm.TopMost = true;
+                wForm.ShowDialog();
+            }).Start();
+            string sl_group = "S";
+            string Result = clsOcImport.Save(dtOcDetails, dtOcBom, sl_group);
+
+            if (Result!="")
+            {
+                string new_goods_id = "F0-???????";
+                new_goods_id = System.Text.RegularExpressions.Regex.Replace(new_goods_id.ToString(), @"\s+", "");
+
+                DataRow[] selRows = dtOcDetails.AsEnumerable()
+                    .Where(r => r.RowState != DataRowState.Deleted &&
+                                System.Text.RegularExpressions.Regex.Replace(
+                                    r["goods_id"].ToString(), @"\s+", "") == new_goods_id)
+                    .ToArray();
+
+                if (selRows.Length > 0)
+                {
+                    string doc_id = txtID.Text.Trim();//
+
+                    int Result1 = clsOcImport.SaveOcGoods(doc_id);
+                    if (Result1 > 0)
+                    {
+                        SendMail();
+                    }
+                    else
+                        Result = "";
+                }
+            }
+
+            wForm.Invoke((EventHandler)delegate { wForm.Close(); });
 
             if (Result != "")
             {
                 //txtDocId.Text = Result;
-                GetOcData("1");
                 MessageBox.Show("記錄已儲存成功!");
+                GetOcData("1");
             }
+            else
+                MessageBox.Show("記錄已儲存失敗!");
+
         }
+
         private void SendMail()
         {
-            DataRow[] selRows = dtOcBom.Select("new_flag = 'Y'");
+
+            string new_flag = "Y";
+            ////DataRow[] selRows = dtOcBom.Select("TRIM(new_flag) = 'Y'");//"TRIM(new_flag) = '" + new_flag1 + "'"
+            //DataRow[] selRows = dtOcBom.Select("new_flag ='Y'");
+            //DataRow[] selRows = dtOcBom.Select("new_flag IS NOT NULL");
+
+            string flag = System.Text.RegularExpressions.Regex.Replace(new_flag.ToString(), @"\s+", "");
+
+            DataRow[] selRows = dtOcBom.AsEnumerable()
+                .Where(r => r.RowState != DataRowState.Deleted &&
+                            System.Text.RegularExpressions.Regex.Replace(
+                                r["new_flag"].ToString(), @"\s+", "") == flag)
+                .ToArray();
+
             if (selRows.Length == 0)
                 return;
             string emailAddr = clsOcImport.GetEmailAddr();
@@ -184,7 +245,7 @@ namespace cf01.Forms
             {
                 MessageBox.Show("发送失败: " + ex.Message);
             }
-            MessageBox.Show("郵件已發送！");
+            //MessageBox.Show("郵件已發送！");
         }
 
         // 将 DataTable 转换为 HTML 表格
@@ -284,17 +345,24 @@ namespace cf01.Forms
                 return;
             if (!ValidConfirm())
                 return;
-            progressBar_Cnt2 = 0;
-            processBarWindows = new frmProcessBarWindows(0, Coun, "正在生成OC記錄，請稍候。。。");
 
-            ShowProcessBar();
-            int Result=clsOcImport.GenOC();
 
-            HideProcessBar();
+            frmProgress wForm = new frmProgress();
+            new Thread((ThreadStart)delegate
+            {
+                wForm.TopMost = true;
+                wForm.ShowDialog();
+            }).Start();
+
+            string sl_group = "S";
+            string doc_id = txtID.Text.Trim();
+            int Result = clsOcImport.GenOC(sl_group,doc_id);
+
+            wForm.Invoke((EventHandler)delegate { wForm.Close(); });
 
             if (Result > 0)
             {
-                GetOcData("2");
+                GetOcData("1");
                 MessageBox.Show("已成功生成OC記錄!");
             }
             else
@@ -314,18 +382,18 @@ namespace cf01.Forms
             return true;
         }
 
-        private void btnFind_Click(object sender, EventArgs e)
-        {
-            GetOcData("3");
-        }
+
 
         private void btnShow_Click(object sender, EventArgs e)
         {
             if(btnShow.Text==">>")
             {
+                panel2.Visible = true;
                 btnShow.Text = "<<";
-            }else
+            }
+            else
             {
+                panel2.Visible = false;
                 btnShow.Text = ">>";
             }
         }
@@ -486,7 +554,10 @@ namespace cf01.Forms
 
         private void gvOcDetails_SelectionChanged(object sender, DevExpress.Data.SelectionChangedEventArgs e)
         {
-            int rowIndex = gvOcDetails.FocusedRowHandle;
+            FindOcBom(gvOcDetails.FocusedRowHandle);
+        }
+        private void FindOcBom(int row)
+        {
             //DataRow drOcDetails = gvOcDetails.GetDataRow(rowIndex);
             string doc_id = gvOcDetails.GetFocusedRowCellValue("doc_id").ToString().Trim();
             string upper_sequence = gvOcDetails.GetFocusedRowCellValue("sequence_id").ToString().Trim();
@@ -701,7 +772,7 @@ namespace cf01.Forms
             return dt.Rows.IndexOf(dr);
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnFind_Click(object sender, EventArgs e)
         {
             GetOcData("1");
         }

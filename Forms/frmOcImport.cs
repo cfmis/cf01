@@ -338,7 +338,8 @@ namespace cf01.Forms
             processBarWindows = new frmProcessBarWindows(0, Coun, "正在儲存配件數據，請稍候。。。");
 
             ShowProcessBar();
-            string Result = clsOcImport.Save(dtOcImport, dtOcBom);
+            string sl_group = "L";
+            string Result = clsOcImport.Save(dtOcImport, dtOcBom, sl_group);
             HideProcessBar();
 
             if (Result != "")
@@ -491,7 +492,9 @@ namespace cf01.Forms
             processBarWindows = new frmProcessBarWindows(0, Coun, "正在生成OC記錄，請稍候。。。");
 
             ShowProcessBar();
-            int Result=clsOcImport.GenOC();
+            string sl_group = "L";
+            string doc_id = txtDocId.Text.Trim();
+            int Result=clsOcImport.GenOC(sl_group, doc_id);
 
             HideProcessBar();
 

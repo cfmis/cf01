@@ -88,6 +88,7 @@
             this.dataGridViewTextBoxColumn40 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gcOcDetails = new DevExpress.XtraGrid.GridControl();
             this.gvOcDetails = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridColumn23 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclGoods_id = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclGoods_name = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gclQty = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -124,6 +125,7 @@
             this.gridColumn20 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn21 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn22 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn24 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemTextEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemLookUpEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
@@ -177,8 +179,12 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnDeleteBom = new System.Windows.Forms.Button();
             this.btnAddBom = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.gridColumn23 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.btnFind = new System.Windows.Forms.Button();
+            this.txtID = new DevExpress.XtraEditors.TextEdit();
+            this.label7 = new System.Windows.Forms.Label();
+            this.gclCs_req_date = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclHk_req_date = new DevExpress.XtraGrid.Columns.GridColumn();
             this.toolstrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gcOcDetails)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvOcDetails)).BeginInit();
@@ -234,6 +240,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).BeginInit();
             this.panel4.SuspendLayout();
+            this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.txtID.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // toolstrip1
@@ -311,7 +319,7 @@
             this.btnConfirm.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnConfirm.Name = "btnConfirm";
             this.btnConfirm.Size = new System.Drawing.Size(65, 35);
-            this.btnConfirm.Text = "生成OC";
+            this.btnConfirm.Text = "導入到OC";
             this.btnConfirm.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
@@ -591,7 +599,7 @@
             gridLevelNode1,
             gridLevelNode2,
             gridLevelNode3});
-            this.gcOcDetails.Location = new System.Drawing.Point(0, 38);
+            this.gcOcDetails.Location = new System.Drawing.Point(0, 95);
             this.gcOcDetails.MainView = this.gvOcDetails;
             this.gcOcDetails.Name = "gcOcDetails";
             this.gcOcDetails.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
@@ -621,7 +629,7 @@
             this.rlkUnit,
             this.rlkUnit1,
             this.rlkCurr});
-            this.gcOcDetails.Size = new System.Drawing.Size(1397, 392);
+            this.gcOcDetails.Size = new System.Drawing.Size(1397, 335);
             this.gcOcDetails.TabIndex = 39;
             this.gcOcDetails.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvOcDetails});
@@ -659,7 +667,10 @@
             this.gridColumn19,
             this.gridColumn20,
             this.gridColumn21,
-            this.gridColumn22});
+            this.gridColumn22,
+            this.gridColumn24,
+            this.gclCs_req_date,
+            this.gclHk_req_date});
             this.gvOcDetails.FooterPanelHeight = 30;
             this.gvOcDetails.GridControl = this.gcOcDetails;
             this.gvOcDetails.IndicatorWidth = 40;
@@ -678,6 +689,15 @@
             this.gvOcDetails.CustomDrawRowIndicator += new DevExpress.XtraGrid.Views.Grid.RowIndicatorCustomDrawEventHandler(this.gvOcDetails_CustomDrawRowIndicator);
             this.gvOcDetails.SelectionChanged += new DevExpress.Data.SelectionChangedEventHandler(this.gvOcDetails_SelectionChanged);
             this.gvOcDetails.CellValueChanged += new DevExpress.XtraGrid.Views.Base.CellValueChangedEventHandler(this.gvOcDetails_CellValueChanged);
+            // 
+            // gridColumn23
+            // 
+            this.gridColumn23.Caption = "命中";
+            this.gridColumn23.FieldName = "right_flag";
+            this.gridColumn23.Name = "gridColumn23";
+            this.gridColumn23.Visible = true;
+            this.gridColumn23.VisibleIndex = 7;
+            this.gridColumn23.Width = 33;
             // 
             // gclGoods_id
             // 
@@ -881,6 +901,8 @@
             // 
             // gridColumn8
             // 
+            this.gridColumn8.AppearanceHeader.Options.UseTextOptions = true;
+            this.gridColumn8.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.gridColumn8.Caption = "屬於產品";
             this.gridColumn8.FieldName = "p_sequence_id";
             this.gridColumn8.Name = "gridColumn8";
@@ -1028,6 +1050,14 @@
             this.gridColumn22.Name = "gridColumn22";
             this.gridColumn22.Visible = true;
             this.gridColumn22.VisibleIndex = 29;
+            // 
+            // gridColumn24
+            // 
+            this.gridColumn24.Caption = "新OC編號";
+            this.gridColumn24.FieldName = "oc_id";
+            this.gridColumn24.Name = "gridColumn24";
+            this.gridColumn24.Visible = true;
+            this.gridColumn24.VisibleIndex = 30;
             // 
             // repositoryItemLookUpEdit4
             // 
@@ -1541,32 +1571,68 @@
             this.btnAddBom.UseVisualStyleBackColor = true;
             this.btnAddBom.Click += new System.EventHandler(this.btnAddBom_Click);
             // 
-            // button1
+            // panel2
             // 
-            this.button1.Location = new System.Drawing.Point(480, 9);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 41;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel2.Controls.Add(this.btnFind);
+            this.panel2.Controls.Add(this.txtID);
+            this.panel2.Controls.Add(this.label7);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(0, 38);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1397, 57);
+            this.panel2.TabIndex = 42;
+            this.panel2.Visible = false;
             // 
-            // gridColumn23
+            // btnFind
             // 
-            this.gridColumn23.Caption = "命中";
-            this.gridColumn23.FieldName = "right_flag";
-            this.gridColumn23.Name = "gridColumn23";
-            this.gridColumn23.Visible = true;
-            this.gridColumn23.VisibleIndex = 7;
-            this.gridColumn23.Width = 33;
+            this.btnFind.Location = new System.Drawing.Point(295, 21);
+            this.btnFind.Name = "btnFind";
+            this.btnFind.Size = new System.Drawing.Size(75, 23);
+            this.btnFind.TabIndex = 12;
+            this.btnFind.Text = "查找(&F)";
+            this.btnFind.UseVisualStyleBackColor = true;
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
+            // 
+            // txtID
+            // 
+            this.txtID.Location = new System.Drawing.Point(95, 24);
+            this.txtID.Name = "txtID";
+            this.txtID.Size = new System.Drawing.Size(194, 20);
+            this.txtID.TabIndex = 9;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(33, 28);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(56, 12);
+            this.label7.TabIndex = 10;
+            this.label7.Text = "文件編號:";
+            // 
+            // gclCs_req_date
+            // 
+            this.gclCs_req_date.Caption = "客人要求交貨期";
+            this.gclCs_req_date.FieldName = "delivery";
+            this.gclCs_req_date.Name = "gclCs_req_date";
+            this.gclCs_req_date.Visible = true;
+            this.gclCs_req_date.VisibleIndex = 31;
+            // 
+            // gclHk_req_date
+            // 
+            this.gclHk_req_date.Caption = "計劃回港期";
+            this.gclHk_req_date.FieldName = "hk_req_date";
+            this.gclHk_req_date.Name = "gclHk_req_date";
+            this.gclHk_req_date.Visible = true;
+            this.gclHk_req_date.VisibleIndex = 32;
             // 
             // frmOcImportS1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1397, 673);
-            this.Controls.Add(this.button1);
             this.Controls.Add(this.gcOcDetails);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.toolstrip1);
             this.Name = "frmOcImportS1";
@@ -1629,6 +1695,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemButtonEdit1)).EndInit();
             this.panel4.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.txtID.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1777,7 +1846,13 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn20;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn21;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn22;
-        private System.Windows.Forms.Button button1;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn23;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button btnFind;
+        private DevExpress.XtraEditors.TextEdit txtID;
+        private System.Windows.Forms.Label label7;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn24;
+        private DevExpress.XtraGrid.Columns.GridColumn gclCs_req_date;
+        private DevExpress.XtraGrid.Columns.GridColumn gclHk_req_date;
     }
 }

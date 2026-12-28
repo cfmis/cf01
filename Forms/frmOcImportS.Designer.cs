@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmOcImportS));
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode2 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode3 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode4 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode5 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode6 = new DevExpress.XtraGrid.GridLevelNode();
             this.toolstrip1 = new System.Windows.Forms.ToolStrip();
             this.btnExit = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
@@ -148,6 +148,8 @@
             this.luePrdGroup = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemTextEdit11 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.btnPrdItemFind = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
+            this.gclPo_date = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gclOrder_date = new DevExpress.XtraGrid.Columns.GridColumn();
             this.toolstrip1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderDate.Properties)).BeginInit();
@@ -234,7 +236,7 @@
             this.btnConfirm.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnConfirm.Name = "btnConfirm";
             this.btnConfirm.Size = new System.Drawing.Size(65, 35);
-            this.btnConfirm.Text = "生成OC";
+            this.btnConfirm.Text = "預生成OC";
             this.btnConfirm.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
@@ -858,13 +860,13 @@
             // gcOcDetails
             // 
             this.gcOcDetails.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridLevelNode1.RelationName = "Level1";
-            gridLevelNode2.RelationName = "Level2";
-            gridLevelNode3.RelationName = "Level3";
+            gridLevelNode4.RelationName = "Level1";
+            gridLevelNode5.RelationName = "Level2";
+            gridLevelNode6.RelationName = "Level3";
             this.gcOcDetails.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode1,
-            gridLevelNode2,
-            gridLevelNode3});
+            gridLevelNode4,
+            gridLevelNode5,
+            gridLevelNode6});
             this.gcOcDetails.Location = new System.Drawing.Point(0, 150);
             this.gcOcDetails.MainView = this.gvOcDetails;
             this.gcOcDetails.Name = "gcOcDetails";
@@ -908,7 +910,9 @@
             this.gclQty,
             this.gclsec_unit,
             this.gclCf_brand_id,
-            this.gclBrand_id});
+            this.gclBrand_id,
+            this.gclPo_date,
+            this.gclOrder_date});
             this.gvOcDetails.FooterPanelHeight = 30;
             this.gvOcDetails.GridControl = this.gcOcDetails;
             this.gvOcDetails.IndicatorWidth = 40;
@@ -1195,6 +1199,22 @@
             new DevExpress.XtraEditors.Controls.EditorButton()});
             this.btnPrdItemFind.Name = "btnPrdItemFind";
             // 
+            // gclPo_date
+            // 
+            this.gclPo_date.Caption = "PO日期";
+            this.gclPo_date.FieldName = "po_date";
+            this.gclPo_date.Name = "gclPo_date";
+            this.gclPo_date.Visible = true;
+            this.gclPo_date.VisibleIndex = 12;
+            // 
+            // gclOrder_date
+            // 
+            this.gclOrder_date.Caption = "東莞接單日期";
+            this.gclOrder_date.FieldName = "order_date";
+            this.gclOrder_date.Name = "gclOrder_date";
+            this.gclOrder_date.Visible = true;
+            this.gclOrder_date.VisibleIndex = 13;
+            // 
             // frmOcImportS
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1356,5 +1376,7 @@
         private DevExpress.XtraGrid.Columns.GridColumn gclCf_brand_id;
         private DevExpress.XtraGrid.Columns.GridColumn gclSize_id;
         private DevExpress.XtraGrid.Columns.GridColumn gclColor_id;
+        private DevExpress.XtraGrid.Columns.GridColumn gclPo_date;
+        private DevExpress.XtraGrid.Columns.GridColumn gclOrder_date;
     }
 }

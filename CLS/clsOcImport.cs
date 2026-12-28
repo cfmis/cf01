@@ -46,7 +46,7 @@ namespace cf01.CLS
             dtMo.Columns["right_flag"].DefaultValue = "";
             return dtMo;
         }
-        public static string Save(DataTable dtOc,DataTable dtOcBom)
+        public static string Save(DataTable dtOc,DataTable dtOcBom,string sl_group)
         {
             int Result = 0;
             string strSql = "";
@@ -62,13 +62,16 @@ namespace cf01.CLS
                 string ref_oc_id = "";
                 int ref_oc_ver = 0;
                 string ref_oc_seq = "";
-                DataTable dtRefOc = GetRefOc(drOc["item_code"].ToString().Trim(), drOc["mo_group"].ToString().Trim());
-                if (dtRefOc.Rows.Count > 0)
+                if (sl_group == "L")//L組的直接從OC歷史記錄中查找，得到參考OC
                 {
-                    DataRow drRefOc = dtRefOc.Rows[0];
-                    ref_oc_id = drRefOc["id"].ToString().Trim();
-                    ref_oc_ver = Convert.ToInt32(drRefOc["ver"]);
-                    ref_oc_seq = drRefOc["sequence_id"].ToString().Trim();
+                    DataTable dtRefOc = GetRefOc(drOc["item_code"].ToString().Trim(), drOc["mo_group"].ToString().Trim());
+                    if (dtRefOc.Rows.Count > 0)
+                    {
+                        DataRow drRefOc = dtRefOc.Rows[0];
+                        ref_oc_id = drRefOc["id"].ToString().Trim();
+                        ref_oc_ver = Convert.ToInt32(drRefOc["ver"]);
+                        ref_oc_seq = drRefOc["sequence_id"].ToString().Trim();
+                    }
                 }
                 else
                 {
@@ -103,13 +106,14 @@ namespace cf01.CLS
                         ,product_date=@product_date,po=@po,po_batch=@po_batch,po_date=@po_date
                         ,ship_to=@ship_to,delivery=@delivery,color_confirm=@color_confirm,rm_no=@rm_no,revise_date=@revise_date,remarks=@remarks
                         ,season1=@season1,division=@division,order_purpose=@order_purpose,size_name=@size_name,size_id=@size_id,table_head=@table_head
-                        ,brand_id=@brand_id,brand_id=@cf_brand_id,season_id=@season_id,mo_type=@mo_type,mo_dep=@mo_dep,mo_group=@mo_group
+                        ,brand_id=@brand_id,cf_brand_id=@cf_brand_id,season_id=@season_id,mo_type=@mo_type,mo_dep=@mo_dep,mo_group=@mo_group
                         ,oc_type=@oc_type,order_date=@order_date,hk_req_date=@hk_req_date,state=@state,import_flag=@import_flag
                         ,doc_id=@doc_id,ref_oc_id=@ref_oc_id,ref_oc_ver=@ref_oc_ver,ref_oc_seq=@ref_oc_seq,ref_oc_id_base=@ref_oc_id_base
                         ,sequence_id=@sequence_id,ref_mo_id=@ref_mo_id,goods_id=@goods_id,goods_name=@goods_name,p_unit=@p_unit
                         ,p_sequence_id=@p_sequence_id,create_user=@create_user,create_time=@create_time
                         Where id=@id ";
                 }
+                string goods_id1 = drOc["goods_id"].ToString().Trim();
                 SqlParameter[] paras = new SqlParameter[]{
                         new SqlParameter("@cust_code",drOc["cust_code"].ToString().Trim()),
                         new SqlParameter("@cs_order",drOc["cs_order"].ToString().Trim()),
@@ -162,9 +166,8 @@ namespace cf01.CLS
                         new SqlParameter("@ref_oc_id",ref_oc_id),
                         new SqlParameter("@ref_oc_ver",ref_oc_ver),
                         new SqlParameter("@ref_oc_seq",ref_oc_seq),
-                        new SqlParameter("@ref_oc_id",ref_oc_id),
                         new SqlParameter("@ref_oc_id_base",drOc["ref_oc_id_base"].ToString().Trim()),
-
+                        
                         new SqlParameter("@sequence_id",drOc["sequence_id"].ToString().Trim()),
                         new SqlParameter("@ref_mo_id",drOc["ref_mo_id"].ToString().Trim()),
                         new SqlParameter("@goods_id",drOc["goods_id"].ToString().Trim()),
@@ -177,15 +180,19 @@ namespace cf01.CLS
                         new SqlParameter("@id",id)
                     };
                 Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, false);
+                if (Result == 0)
+                    break;
             }
-            strSql = " Delete From so_oc_import_bom Where doc_id='" + doc_id + "'";
-            string Resultd = clsPublicOfCF01.ExecuteSqlUpdate(strSql);
-            for (int i = 0; i < dtOcBom.Rows.Count; i++)
+            if (sl_group == "S" && Result > 0)
             {
-                DataRow drOcBom = dtOcBom.Rows[i];
-                strSql = @"insert into so_oc_import_bom (doc_id,upper_sequence,sequence_id,goods_id,qty,primary_key,new_flag)
+                strSql = " Delete From so_oc_import_bom Where doc_id='" + doc_id + "'";
+                string Resultd = clsPublicOfCF01.ExecuteSqlUpdate(strSql);
+                for (int i = 0; i < dtOcBom.Rows.Count; i++)
+                {
+                    DataRow drOcBom = dtOcBom.Rows[i];
+                    strSql = @"insert into so_oc_import_bom (doc_id,upper_sequence,sequence_id,goods_id,qty,primary_key,new_flag)
                     Values ( @doc_id,@upper_sequence,@sequence_id,@goods_id,@qty,@primary_key,@new_flag )";
-                SqlParameter[] paras = new SqlParameter[]{
+                    SqlParameter[] paras = new SqlParameter[]{
                         new SqlParameter("@doc_id",doc_id),
                         new SqlParameter("@upper_sequence",drOcBom["upper_sequence"].ToString().Trim()),
                         new SqlParameter("@sequence_id",drOcBom["sequence_id"].ToString().Trim()),
@@ -194,8 +201,13 @@ namespace cf01.CLS
                         new SqlParameter("@primary_key",drOcBom["primary_key"].ToString().Trim()),
                         new SqlParameter("@new_flag",drOcBom["new_flag"].ToString().Trim())
                     };
-                Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, false);
+                    Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, false);
+                    if (Result == 0)
+                        break;
+                }
             }
+            if (Result == 0)
+                doc_id = "";
             return doc_id;
         }
 
@@ -225,22 +237,46 @@ namespace cf01.CLS
             return dtRefOc;
         }
 
-        public static int GenOC()
+        public static int GenOC(string sl_group, string doc_id)
         {
             string strSql = "";
 
-            strSql += remote_db + "z_import_oc";
-            string sl_group = "L";
+            if (sl_group == "L")
+            {
+                strSql += remote_db + "z_import_oc";
+
+            }
+            else
+            {
+                strSql += "dgerp5.cferp.dbo.z_import_oc";
+            }
             SqlParameter[] paras = new SqlParameter[] {
                 new SqlParameter("@user_id",userid),
-                new SqlParameter("@sl_group",sl_group)
+                new SqlParameter("@sl_group",sl_group),
+                new SqlParameter("@doc_id_org",doc_id)
+                };
+            int Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, true);
+            //DataTable dtOcUpdate = clsPublicOfCF01.ExecuteProcedureReturnTable(strSql, paras);
+
+            return Result;
+        }
+
+        public static int SaveOcGoods(string doc_id)
+        {
+            string strSql = "";
+
+            strSql += "dgerp5.cferp.dbo.z_import_oc_goods";//remote_db + 
+            SqlParameter[] paras = new SqlParameter[] {
+                new SqlParameter("@user_id",userid),
+                new SqlParameter("@doc_id_org",doc_id)
             };
 
             int Result = clsPublicOfCF01.ExecuteNonQuery(strSql, paras, true);
             //DataTable dtOcUpdate = clsPublicOfCF01.ExecuteProcedureReturnTable(strSql, paras);
-            
+
             return Result;
         }
+
         public static DataTable GetOcBom(string id)
         {
             string strSql = "";

@@ -46,45 +46,49 @@ namespace cf01.Forms
             dtOcDetails.Clear();
             dtOcBom.Clear();
             txtDocId.Text = "";
-            OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "Excel 文件|*.xlsx;*.xls";
-            ofd.Title = "选择 Excel 文件";
-
-            if (ofd.ShowDialog() == DialogResult.OK)
+            string filePath = "";
+            //OpenFileDialog ofd = new OpenFileDialog();
+            // 第一步：选择文件
+            using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                string filePath = ofd.FileName;
-                txtDocId.Text = Path.GetFileName(filePath);
-                for (int i=0;i<dtDefaultData1.Rows.Count;i++)
-                {
-                    DataRow dr = dtDefaultData1.Rows[i];
-                    if (filePath.ToUpper().Contains(dr["file_name"].ToString().Trim().ToUpper()))//"Metal Item"
-                    {
-                        txtCust.Text = dr["cust_code"].ToString().Trim();
-                        cmbOcType.SelectedValue = dr["oc_type"].ToString().Trim();
-                        cmbMoGroup.SelectedValue = dr["mo_group"].ToString().Trim();
-                        cmbGoods_unit.SelectedValue= dr["goods_unit"].ToString().Trim();
-                        cmbP_unit.SelectedValue = dr["p_unit"].ToString().Trim();
-                        cmbM_id.SelectedValue = dr["m_id"].ToString().Trim();
-                        txtRef_oc.Text = dr["ref_oc"].ToString().Trim();
-                        qty_col_name= dr["qty_col_name"].ToString().Trim();
-                        break;
-                    }
-                }
-                //匯入Excel訂單
-                //ImportExcelToDataTable(filePath);
+                ofd.Title = "选择 Excel 文件";
+                ofd.Filter = "Excel 文件|*.xlsx;*.xls";
 
-                ReadExcel1(ofd.FileName);
+                if (ofd.ShowDialog() != DialogResult.OK)
+                    return;
 
-                if (dtOcImport != null)
+                filePath = ofd.FileName;
+            }
+
+            txtDocId.Text = Path.GetFileName(filePath);
+            for (int i = 0; i < dtDefaultData1.Rows.Count; i++)
+            {
+                DataRow dr = dtDefaultData1.Rows[i];
+                if (filePath.ToUpper().Contains(dr["file_name"].ToString().Trim().ToUpper()))//"Metal Item"
                 {
-                    gcOcDetails.DataSource = dtOcImport; // 显示到 DataGridView
+                    txtCust.Text = dr["cust_code"].ToString().Trim();
+                    cmbOcType.SelectedValue = dr["oc_type"].ToString().Trim();
+                    cmbMoGroup.SelectedValue = dr["mo_group"].ToString().Trim();
+                    cmbGoods_unit.SelectedValue = dr["goods_unit"].ToString().Trim();
+                    cmbP_unit.SelectedValue = dr["p_unit"].ToString().Trim();
+                    cmbM_id.SelectedValue = dr["m_id"].ToString().Trim();
+                    txtRef_oc.Text = dr["ref_oc"].ToString().Trim();
+                    qty_col_name = dr["qty_col_name"].ToString().Trim();
+                    break;
                 }
-                else
-                {
-                    MessageBox.Show("Excel 文件中没有工作表！");
-                }
-                //string fileName = Path.GetFileName(ofd.FileName);
-                
+            }
+            //匯入Excel訂單
+            //ImportExcelToDataTable(filePath);
+
+            ReadExcel1(filePath);
+
+            if (dtOcImport != null)
+            {
+                gcOcDetails.DataSource = dtOcImport; // 显示到 DataGridView
+            }
+            else
+            {
+                MessageBox.Show("Excel 文件中没有工作表！");
             }
         }
 
@@ -201,12 +205,38 @@ namespace cf01.Forms
                                 newRow[fName] = colVal;
                             newRow["cust_code"] = txtCust.Text;
                             newRow["po"] = txtPoNo.Text;
-                            newRow["mo_type"] = txtMoType.Text;
+                            newRow["mo_type"] = txtMoType.Text;//
                             newRow["mo_dep"] = cmbMoDep.SelectedValue != null ? cmbMoDep.SelectedValue.ToString().Trim() : "B";
                             newRow["mo_group"] = cmbMoGroup.SelectedValue.ToString().Trim();
                             newRow["season_id"] = cmbSeason.SelectedValue != null ? cmbSeason.SelectedValue.ToString().Trim() : "";
                             newRow["oc_type"] = cmbOcType.SelectedValue != null ? cmbOcType.SelectedValue.ToString().Trim() : "E";
-                            newRow["order_date"] = txtOrderDate.Text;
+                            newRow["order_date"] = System.DateTime.Now.ToString("yyyy/MM/dd");//東莞接單日期
+                            newRow["po_date"] = txtOrderDate.Text;//客人訂單日期
+                            //客人要求交貨期 避開星期六、日
+                            newRow["delivery"] = newRow["order_date"].ToString() != "" ? Convert.ToDateTime(newRow["order_date"].ToString()).AddDays(30).ToString("yyyy/MM/dd") : "";
+                            if (newRow["delivery"].ToString()!="")
+                            {
+                                DateTime d_date = Convert.ToDateTime(newRow["delivery"].ToString());
+                                int week = (int)d_date.DayOfWeek;
+                                if (week == 6)
+                                    newRow["delivery"] = d_date.AddDays(-1).ToString("yyyy/MM/dd");
+                                else
+                                {
+                                    if (week == 0)
+                                        newRow["delivery"] = d_date.AddDays(1).ToString("yyyy/MM/dd");
+                                }
+                                //計劃回港期
+                                d_date = Convert.ToDateTime(newRow["delivery"].ToString()).AddDays(-3);
+                                week = (int)d_date.DayOfWeek;
+                                if (week == 6)
+                                    newRow["hk_req_date"] = d_date.AddDays(-1).ToString("yyyy/MM/dd");
+                                else
+                                {
+                                    if (week == 0)
+                                        newRow["hk_req_date"] = d_date.AddDays(1).ToString("yyyy/MM/dd");
+                                }
+                            }
+                            
                             newRow["unit"] = cmbGoods_unit.SelectedValue != null ? cmbGoods_unit.SelectedValue.ToString().Trim() : "PCS";
                             newRow["p_unit"] = cmbP_unit.SelectedValue != null ? cmbP_unit.SelectedValue.ToString().Trim() : "PCS";
                             newRow["curr"] = cmbM_id.SelectedValue != null ? cmbM_id.SelectedValue.ToString().Trim() : "HKD";
@@ -705,6 +735,7 @@ namespace cf01.Forms
 
         private void btnConfirm_Click(object sender, EventArgs e)
         {
+            string doc_id = "";
             if (dtOcDetails.Rows.Count == 0)
             {
                 frmProgress wForm = new frmProgress();
@@ -713,16 +744,20 @@ namespace cf01.Forms
                     wForm.TopMost = true;
                     wForm.ShowDialog();
                 }).Start();
-                GenOc();//生成OC
+                doc_id = GenOc();//生成OC
                 wForm.Invoke((EventHandler)delegate { wForm.Close(); });
             }
+            else
+                doc_id = dtOcDetails.Rows[0]["doc_id"].ToString();
             if (frmOcImportS1 == null)
             {
                 frmOcImportS1 = new frmOcImportS1();
+                
             }
+            frmOcImportS1.GetID = doc_id;
             frmOcImportS1.ShowDialog();
         }
-        private void GenOc()
+        private string GenOc()
         {
             int rows = dtOcImport.Rows.Count;
             string create_time = System.DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -744,7 +779,7 @@ namespace cf01.Forms
                 //    color_id = "";
                 //}
                 string md_flag = "0";
-                string right_flag = "";
+                string right_flag = "";//是否命中
                 DataTable dtOcOrg = clsOrderHistory.LoadOcDataTop(md_flag, cust_item, cust_code, cust_style, size_id, color_id);
                 if (dtOcOrg.Rows.Count > 0)
                     right_flag = "Y";
@@ -796,6 +831,7 @@ namespace cf01.Forms
                 rec_id++;
             }
             //MessageBox.Show("記錄已儲存成功!");
+            return doc_id;
         }
         private void FillRowData(DataRow newRow, DataRow drOrg)
         {
